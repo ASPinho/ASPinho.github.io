@@ -60,7 +60,7 @@
 }
 
 .justify-content-end {
-  justify-content: end;
+  justify-content: flex-end;
   -webkit-justify-content: flex-end;
   -ms-justify-content: flex-end;
 }

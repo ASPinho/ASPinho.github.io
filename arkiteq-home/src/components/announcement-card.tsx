@@ -2,7 +2,7 @@ import React, {useEffect, useState} from "react";
 import {convertAndPadTime} from "../scripts/utilities";
 import moment from "moment";
 
-export interface AnnouncementCard {
+export interface AnnouncementCardProps {
     title: string;
     description: string;
     dateTime: string;
@@ -15,7 +15,7 @@ type countdownTimer = {
     seconds: string;
 }
 
-function AnnouncementCard (props: AnnouncementCard) {
+function AnnouncementCard (props: AnnouncementCardProps) {
 
     const targetDate = new Date(props.dateTime)
 
