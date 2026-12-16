@@ -1,5 +1,5 @@
 import {getGames} from "../scripts/games";
-import {getHomePageMenus} from "../scripts/menus";
+import {getProjects} from "../scripts/portfolio";
 import {getKittensTabs} from "../scripts/kittens";
 
 describe("game library data", () => {
@@ -23,10 +23,12 @@ describe("game library data", () => {
     });
 });
 
-describe("home page menus", () => {
-    it("only uses absolute routes", () => {
-        for (const menu of getHomePageMenus()) {
-            expect(menu.route.startsWith("/")).toBe(true);
+describe("portfolio projects", () => {
+    it("link to absolute or https URLs", () => {
+        for (const project of getProjects()) {
+            for (const url of [project.liveUrl, project.repoUrl]) {
+                if (url) expect(url.startsWith("/") || url.startsWith("https://")).toBe(true);
+            }
         }
     });
 });

@@ -18,7 +18,7 @@ function SmartLink(props: { url: string; className?: string; children: React.Rea
 
 function ProjectCard({project}: { project: Project }) {
     return (
-        <article className={"project-card" + (project.placeholder ? " is-placeholder" : "")}>
+        <article className="project-card">
             <div className="project-shot">
                 {project.screenshot
                     ? <img src={project.screenshot} alt={`Screenshot of ${project.title}`} loading="lazy"/>
@@ -46,16 +46,18 @@ function Portfolio() {
     return (
         <div className="portfolio">
             <header className="portfolio-hero retro-console">
-                <p className="hero-prompt">&gt; whoami</p>
-                <h1 className={profile.placeholder.name ? "is-placeholder" : ""}>{profile.name}</h1>
-                <h2 className={profile.placeholder.role ? "is-placeholder" : ""}>{profile.role}</h2>
-                <div className={"hero-bio" + (profile.placeholder.bio ? " is-placeholder" : "")}>
+                <p className="hero-prompt">
+                    &gt; whoami
+                    {profile.workInProgress && <span className="wip-badge">Work in progress</span>}
+                </p>
+                <h1>{profile.name}</h1>
+                <h2>{profile.role}</h2>
+                <div className="hero-bio">
                     {profile.bio.map((line, i) => <p key={i}>{line}</p>)}
                 </div>
                 <nav className="hero-links" aria-label="Profile links">
                     {profile.links.map((link) => (
-                        <SmartLink key={link.label} url={link.url}
-                                   className={"button" + (link.placeholder ? " is-placeholder" : "")}>
+                        <SmartLink key={link.label} url={link.url} className="button">
                             {link.label}
                         </SmartLink>
                     ))}
