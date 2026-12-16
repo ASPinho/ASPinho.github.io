@@ -1,3 +1,4 @@
+import {expect, test} from "vitest";
 import {EMPTY_FILTERS, filterGames, getAllGenres, getGames, pickRandomGame} from "./games";
 
 const games = getGames();

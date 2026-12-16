@@ -1,3 +1,4 @@
+import {describe, expect, it} from "vitest";
 import React from "react";
 import {render, screen, within} from "@testing-library/react";
 import Table from "../components/simple-table";
