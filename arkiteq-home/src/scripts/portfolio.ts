@@ -55,7 +55,7 @@ export function getProjects(): Project[] {
     return [
         {
             title: "Game Picker",
-            description: "A library of board games for game night. Pick a game and get a setup helper for the number of players at the table.",
+            description: "A board game shelf for game night. Filter by player count, duration and genre, or hit \"Pick for me\" and let the app choose.",
             stack: ["React 18", "TypeScript", "React Router", "GitHub Pages"],
             screenshot: "/screenshots/game-picker.png",
             liveUrl: "/game-picker",
