@@ -1,7 +1,7 @@
 import React from "react";
 import RetroConsole from "../retro-console";
 import BackChevron from "../back-chevron";
-import {useNavigate} from "react-router-dom";
+import {useNavigate} from "react-router";
 
 export interface HeaderProps {
     pageTitle: string;
