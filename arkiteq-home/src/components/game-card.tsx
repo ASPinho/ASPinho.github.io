@@ -8,8 +8,13 @@ export interface TheButtonProps {
     highlighted?: boolean;
     disabled?: boolean;
     disabledNote?: string;
+    /** Shorthand for a card that isn't ready yet: disabled with a 'Coming soon' note. */
+    comingSoon?: boolean;
 }
-function GameCard (props : TheButtonProps) {
+function GameCard (cardProps : TheButtonProps) {
+    const props = cardProps.comingSoon
+        ? {...cardProps, disabled: true, disabledNote: cardProps.disabledNote ?? "Coming soon"}
+        : cardProps;
     const classes = ["game-card"];
     if (props.highlighted) classes.push("is-highlighted");
     if (props.disabled) classes.push("is-disabled");
