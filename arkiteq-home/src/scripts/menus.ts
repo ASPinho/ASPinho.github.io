@@ -1,18 +1,22 @@
 export interface Menu {
     title: string;
     route: string;
+    comingSoon?: boolean;
 }
 
 export function getHomePageMenus() {
 
-    return [
+    const menus : Menu[] = [
         {
             title: "GamePicker",
             route: "/game-picker"
         },
         {
             title: "Resume",
-            route: "/resume"
+            route: "/resume",
+            comingSoon: true
         }
     ];
+
+    return menus;
 }
