@@ -1,7 +1,7 @@
 import {describe, expect, it} from "vitest";
 import React from "react";
 import {fireEvent, render, screen, within} from "@testing-library/react";
-import {createMemoryRouter, RouterProvider} from "react-router-dom";
+import {createMemoryRouter, RouterProvider} from "react-router";
 import Portfolio from "../routes/portfolio";
 import GameSelection from "../routes/game-selection";
 import ExplodingKittens from "../routes/exploding-kittens";

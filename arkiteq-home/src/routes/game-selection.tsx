@@ -2,7 +2,7 @@ import React, {useMemo, useState} from "react";
 import DefaultLayout from "../components/layouts/default-layout";
 import PageTitleBar from "../components/page-structure/page-title-bar";
 import PageContent from "../components/page-structure/page-content";
-import {useNavigate} from "react-router-dom";
+import {useNavigate} from "react-router";
 import GameCard from "../components/game-card";
 import {
     EMPTY_FILTERS,
