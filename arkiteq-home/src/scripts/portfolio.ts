@@ -43,7 +43,7 @@ export function getProjects(): Project[] {
         {
             title: "Game Picker",
             description: "A board game shelf for game night. Filter by player count, duration and genre, or hit \"Pick for me\" and let the app choose.",
-            stack: ["React 18", "TypeScript", "React Router", "GitHub Pages"],
+            stack: ["React 18", "TypeScript", "React Router", "Vite", "GitHub Pages"],
             screenshot: "/screenshots/game-picker.png",
             liveUrl: "/game-picker",
             repoUrl: "https://github.com/ASPinho/ASPinho.github.io",
