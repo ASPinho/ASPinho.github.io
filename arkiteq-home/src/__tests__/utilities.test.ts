@@ -1,3 +1,4 @@
+import {describe, expect, it} from "vitest";
 import {convertAndPadTime} from "../scripts/utilities";
 
 describe("convertAndPadTime", () => {

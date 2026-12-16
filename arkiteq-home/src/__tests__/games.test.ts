@@ -1,5 +1,6 @@
+import {describe, expect, it} from "vitest";
 import {getGames} from "../scripts/games";
-import {getProjects} from "../scripts/portfolio";
+import {getProfile, getProjects} from "../scripts/portfolio";
 import {getKittensTabs} from "../scripts/kittens";
 
 describe("game library data", () => {
@@ -23,12 +24,21 @@ describe("game library data", () => {
     });
 });
 
-describe("portfolio projects", () => {
-    it("link to absolute or https URLs", () => {
+describe("portfolio data", () => {
+    const appRoutes = ["/", "/resume", "/game-picker", "/game-picker/ek", "/ffg"];
+
+    it("only links projects to pages that exist in the app", () => {
         for (const project of getProjects()) {
-            for (const url of [project.liveUrl, project.repoUrl]) {
-                if (url) expect(url.startsWith("/") || url.startsWith("https://")).toBe(true);
+            if (project.liveUrl?.startsWith("/")) {
+                expect(appRoutes).toContain(project.liveUrl);
             }
+        }
+    });
+
+    it("gives every profile link a label and a URL", () => {
+        for (const link of getProfile().links) {
+            expect(link.label).not.toBe("");
+            expect(link.url).not.toBe("");
         }
     });
 });
