@@ -1,13 +1,13 @@
 import React from "react";
 import {fireEvent, render, screen} from "@testing-library/react";
 import {createMemoryRouter, RouterProvider} from "react-router-dom";
-import HomePage from "../routes/home-page";
+import Portfolio from "../routes/portfolio";
 import GameSelection from "../routes/game-selection";
 import ExplodingKittens from "../routes/exploding-kittens";
 
 function renderAt(path: string) {
     const router = createMemoryRouter([
-        {path: "/", element: <HomePage/>},
+        {path: "/", element: <Portfolio/>},
         {path: "game-picker", element: <GameSelection/>},
         {path: "game-picker/ek", element: <ExplodingKittens/>},
     ], {initialEntries: [path]});
@@ -16,9 +16,9 @@ function renderAt(path: string) {
 }
 
 describe("routes", () => {
-    it("navigates from the home page to the game picker", async () => {
+    it("navigates from the portfolio page to the game picker", async () => {
         const router = renderAt("/");
-        fireEvent.click(screen.getByText("GamePicker"));
+        fireEvent.click(screen.getAllByText("Live")[0]);
         expect(await screen.findByText("Pick a game")).toBeInTheDocument();
         expect(router.state.location.pathname).toBe("/game-picker");
     });

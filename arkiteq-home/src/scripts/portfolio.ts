@@ -1,11 +1,10 @@
 // Content for the portfolio landing page (route "/").
-// Every value marked `placeholder: true` or containing "PLACEHOLDER" is a guess
-// and must be replaced with real content before this goes live.
+// The page is a work in progress: bio, LinkedIn and CV links are still to come.
+// While `workInProgress` is true, a small "Work in progress" badge is shown.
 
 export interface ProfileLink {
     label: string;
     url: string;
-    placeholder?: boolean;
 }
 
 export interface Profile {
@@ -13,11 +12,7 @@ export interface Profile {
     role: string;
     bio: string[];
     links: ProfileLink[];
-    placeholder: {
-        name?: boolean;
-        role?: boolean;
-        bio?: boolean;
-    };
+    workInProgress?: boolean;
 }
 
 export interface Project {
@@ -27,7 +22,6 @@ export interface Project {
     screenshot?: string;       // path under /public, e.g. "/screenshots/game-picker.png"
     liveUrl?: string;
     repoUrl?: string;
-    placeholder?: boolean;     // whole card is a placeholder
 }
 
 export function getProfile(): Profile {
@@ -35,19 +29,12 @@ export function getProfile(): Profile {
         name: "André Pinho",
         role: "Software Developer",
         bio: [
-            "PLACEHOLDER: two or three sentences about who you are, what you build and what you are looking for.",
-            "PLACEHOLDER: e.g. years of experience, main technologies, the kind of team or role you want next.",
+            "This page is still being built. In the meantime, have a look at the projects below or at my GitHub.",
         ],
         links: [
             {label: "GitHub", url: "https://github.com/ASPinho"},
-            {label: "LinkedIn", url: "https://www.linkedin.com/in/PLACEHOLDER", placeholder: true},
-            {label: "CV (PDF)", url: "/cv.pdf", placeholder: true},
         ],
-        placeholder: {
-            name: true,
-            role: true,
-            bio: true,
-        },
+        workInProgress: true,
     };
 }
 
@@ -68,12 +55,6 @@ export function getProjects(): Project[] {
             screenshot: "/screenshots/exploding-kittens.png",
             liveUrl: "/game-picker/ek",
             repoUrl: "https://github.com/ASPinho/ASPinho.github.io",
-        },
-        {
-            title: "PLACEHOLDER: next project",
-            description: "PLACEHOLDER: one of the apps you are building next. Replace or remove this card.",
-            stack: ["PLACEHOLDER"],
-            placeholder: true,
         },
     ];
 }
