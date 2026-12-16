@@ -16,7 +16,7 @@ Personal site and small web apps by André Pinho, live at **[arkiteq.dev](https:
 ## Tech stack
 
 - React 18 + TypeScript
-- React Router v6
+- React Router v7
 - Vite (dev server and build)
 - Vitest + React Testing Library
 - GitHub Actions + GitHub Pages for CI/CD

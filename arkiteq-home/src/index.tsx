@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import {createBrowserRouter, RouterProvider} from "react-router-dom";
+import {createBrowserRouter} from "react-router";
+import {RouterProvider} from "react-router/dom";
 import './styles/teriyarki-theme.css';
 import './styles/flex-rules.css'
 import HomePage from './routes/home-page';
