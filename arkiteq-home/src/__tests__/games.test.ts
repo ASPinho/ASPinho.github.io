@@ -1,6 +1,6 @@
 import {describe, expect, it} from "vitest";
 import {getGames} from "../scripts/games";
-import {getHomePageMenus} from "../scripts/menus";
+import {getProfile, getProjects} from "../scripts/portfolio";
 import {getKittensTabs} from "../scripts/kittens";
 
 describe("game library data", () => {
@@ -24,10 +24,21 @@ describe("game library data", () => {
     });
 });
 
-describe("home page menus", () => {
-    it("only uses absolute routes", () => {
-        for (const menu of getHomePageMenus()) {
-            expect(menu.route.startsWith("/")).toBe(true);
+describe("portfolio data", () => {
+    const appRoutes = ["/", "/resume", "/game-picker", "/game-picker/ek", "/ffg"];
+
+    it("only links projects to pages that exist in the app", () => {
+        for (const project of getProjects()) {
+            if (project.liveUrl?.startsWith("/")) {
+                expect(appRoutes).toContain(project.liveUrl);
+            }
+        }
+    });
+
+    it("gives every profile link a label and a URL", () => {
+        for (const link of getProfile().links) {
+            expect(link.label).not.toBe("");
+            expect(link.url).not.toBe("");
         }
     });
 });
