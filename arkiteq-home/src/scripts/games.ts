@@ -230,3 +230,57 @@ export function getGames() {
 
     return games
 }
+/** Routes (relative to /game-picker) that already have a dedicated page. */
+export const AVAILABLE_GAME_ROUTES: string[] = ["ek"];
+
+export function hasGamePage(game: Game) {
+    return AVAILABLE_GAME_ROUTES.includes(game.route);
+}
+
+export interface GameFilters {
+    /** Number of people playing; null means any. */
+    players: number | null;
+    /** Maximum average duration in minutes; null means any. */
+    maxDuration: number | null;
+    /** A game matches if it has at least one of these genres; empty means any. */
+    genres: string[];
+}
+
+export const EMPTY_FILTERS: GameFilters = { players: null, maxDuration: null, genres: [] };
+
+export function filterGames(games: Game[], filters: GameFilters) {
+    return games.filter(game => {
+        if (filters.players !== null &&
+            (filters.players < game.minPlayers || filters.players > game.maxPlayers)) {
+            return false;
+        }
+        if (filters.maxDuration !== null && game.averageDuration > filters.maxDuration) {
+            return false;
+        }
+        if (filters.genres.length > 0 &&
+            !game.genres.some(genre => filters.genres.includes(genre))) {
+            return false;
+        }
+        return true;
+    });
+}
+
+export function getAllGenres(games: Game[]) {
+    return Array.from(new Set(games.flatMap(game => game.genres))).sort();
+}
+
+export function getPlayerRange(games: Game[]) {
+    return {
+        min: Math.min(...games.map(game => game.minPlayers)),
+        max: Math.max(...games.map(game => game.maxPlayers)),
+    };
+}
+
+/** Picks a random game, avoiding `previous` when there is another option. */
+export function pickRandomGame(games: Game[], previous?: Game | null, random: () => number = Math.random) {
+    if (games.length === 0) {
+        return null;
+    }
+    const pool = games.length > 1 && previous ? games.filter(game => game !== previous) : games;
+    return pool[Math.floor(random() * pool.length)];
+}
