@@ -1,3 +1,4 @@
+import {describe, expect, it} from "vitest";
 import {getGames} from "../scripts/games";
 import {getHomePageMenus} from "../scripts/menus";
 import {getKittensTabs} from "../scripts/kittens";
