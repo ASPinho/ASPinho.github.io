@@ -18,7 +18,7 @@ function ExplodingKittens () {
     return (
         <>
             <DefaultLayout pageTitle={"Kittens"} hasBackNavigation={true}>
-                <PageTitleBar title="Setting up Kittens" subtitle="For your next game night">
+                <PageTitleBar title="Setting up Kittens" subtitle="A quick guide to getting the game started">
                     <PageTitleTabs tabs={getKittensTabs()} activeTab={activeTitleTab} setActiveTab={changeActiveTab}/>
                 </PageTitleBar>
                 <PageContent>
