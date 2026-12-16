@@ -533,6 +533,19 @@ p {
   transition: color 0.25s;
 }
 
+.game-card--disabled {
+  flex-direction: column;
+  gap: var(--size-s);
+  cursor: default;
+  opacity: 0.5;
+}
+
+.game-card__badge {
+  font-size: 0.6em;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
 /*====== Announcement Card ======*/
 
 .announcement-card {
