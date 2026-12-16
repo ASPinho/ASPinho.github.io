@@ -14,7 +14,7 @@ function GameSelection () {
     return (
         <>
             <DefaultLayout pageTitle={"Game Picker"} hasBackNavigation={true}>
-                <PageTitleBar title="Pick a game" subtitle="To play with your bitch ass friends"/>
+                <PageTitleBar title="Pick a game" subtitle="For your next game night"/>
                 <PageContent>
                     <div className={"display-flex flex-row-wrap row-gap-l column-gap-xl"}>
                         {games.map((game,index) => (
