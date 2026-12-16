@@ -189,10 +189,16 @@
   padding-bottom: var(--size-l);
 }
 
-/* ===== Placeholders (remove once real content is in) ===== */
-.portfolio .is-placeholder {
-  outline: dashed 2px #f2b84b;
-  outline-offset: 4px;
+/* ===== Work in progress badge ===== */
+.wip-badge {
+  margin-left: var(--size-m);
+  padding: var(--size-2xs) var(--size-s);
+  border: dashed 1px var(--main-green-3);
+  border-radius: 999px;
+  font-size: var(--font-xs);
+  color: var(--main-green-3);
+  letter-spacing: 1px;
+  vertical-align: middle;
 }
 
 @media (max-width: 600px) {
