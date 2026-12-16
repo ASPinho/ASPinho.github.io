@@ -20,7 +20,7 @@ function HomePage() {
               <PageContent>
                   <div className={"display-flex flex-row-wrap row-gap-l column-gap-xl"}>
                       {menus.map((menu, index) => (
-                          <GameCard key={index+1} label={menu.title} onclick={() => navigate(menu.route)}/>
+                          <GameCard key={index+1} label={menu.title} onclick={() => navigate(menu.route)} comingSoon={menu.comingSoon}/>
                           ))}
                   </div>
               </PageContent>
