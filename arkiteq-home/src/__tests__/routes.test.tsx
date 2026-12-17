@@ -34,10 +34,11 @@ describe("routes", () => {
         expect(screen.queryByText(/Exploding Kittens/)).not.toBeInTheDocument();
     });
 
-    it("does not navigate from a game that has no page yet", () => {
+    it("does not navigate from a game that has no page", () => {
         const router = renderAt("/game-picker");
-        const comingSoon = screen.getAllByText("Guide coming soon")[0].closest(".game-card")!;
-        fireEvent.click(comingSoon);
+        expect(screen.queryByText(/coming soon/i)).not.toBeInTheDocument();
+        const card = screen.getByText("Spirit Island").closest(".game-card")!;
+        fireEvent.click(card);
         expect(router.state.location.pathname).toBe("/game-picker");
     });
 

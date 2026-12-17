@@ -569,6 +569,8 @@ p {
 
 .game-card {
   flex-direction: column;
+  /* Content starts at the top, so cards stretched to the row height don't get extra space above the title. */
+  justify-content: flex-start;
   gap: var(--size-xs);
 }
 
@@ -607,13 +609,13 @@ p {
 
 /* External link (e.g. BGG) pinned to the card's bottom-right corner. */
 .game-card.has-link {
-  padding-bottom: var(--size-l);
+  padding-bottom: calc(var(--size-l) + var(--size-s));
 }
 
 .game-card__link {
   position: absolute;
-  right: var(--size-s);
-  bottom: var(--size-xs);
+  right: var(--size-m);
+  bottom: var(--size-s);
   font-size: 0.55em;
   color: var(--main-green-2);
   cursor: pointer;

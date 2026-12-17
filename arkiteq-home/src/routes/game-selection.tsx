@@ -171,7 +171,6 @@ function GameSelection () {
                                     link={getBggUrl(game) ? {href: getBggUrl(game)!, label: "BGG ↗"} : undefined}
                                     highlighted={picked === game}
                                     disabled={!hasGamePage(game)}
-                                    disabledNote="Guide coming soon"
                                     onclick={() => navigate(game.route)}/>
                             ))}
                           </div>
