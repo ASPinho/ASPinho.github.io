@@ -102,6 +102,9 @@ p {
 
 #root {
   width: 100%;
+  /* With viewport-fit=cover (home-screen app), keep content clear of notches and system bars. */
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
   display: flex;
   flex-direction: column;
 }
@@ -225,7 +228,7 @@ p {
 
 #header {
   position: fixed;
-  top: var(--size-m);
+  top: calc(var(--size-m) + env(safe-area-inset-top));
   left: 50%;
   transform: translateX(-50%);
   text-align: center;
@@ -867,7 +870,7 @@ p {
   align-items: center;
   justify-content: space-between;
   gap: var(--size-s);
-  padding: var(--size-s) 0;
+  padding: var(--size-s) 0 calc(var(--size-s) + env(safe-area-inset-bottom));
   font-size: var(--font-xs);
   color: var(--main-green-3);
 }
