@@ -567,6 +567,12 @@ p {
   padding: 0 var(--size-s);
 }
 
+.game-card__link {
+  font-size: 0.55em;
+  color: var(--main-green-2);
+  cursor: pointer;
+}
+
 .game-card__note {
   font-size: 0.55em;
   font-style: italic;

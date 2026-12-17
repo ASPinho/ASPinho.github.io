@@ -5,6 +5,8 @@ export interface TheButtonProps {
     onclick?(): void;
     details?: string;
     tags?: string[];
+    /** External link shown on the card, e.g. the game's BoardGameGeek page. */
+    link?: { href: string; label: string };
     highlighted?: boolean;
     disabled?: boolean;
     disabledNote?: string;
@@ -43,6 +45,12 @@ function GameCard (cardProps : TheButtonProps) {
                     {props.tags.map(tag => <span key={tag} className="game-card__tag">{tag}</span>)}
                 </span>
             }
+            {props.link &&
+                <a className="game-card__link" href={props.link.href} target="_blank" rel="noreferrer"
+                   onClick={event => event.stopPropagation()}
+                   onKeyDown={event => event.stopPropagation()}>
+                    {props.link.label}
+                </a>}
             {props.disabled && props.disabledNote &&
                 <span className="game-card__note">{props.disabledNote}</span>}
         </div>

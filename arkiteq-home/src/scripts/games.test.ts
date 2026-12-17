@@ -1,5 +1,5 @@
 import {expect, test} from "vitest";
-import {EMPTY_FILTERS, filterGames, getAllGenres, getGames, pickRandomGame} from "./games";
+import {EMPTY_FILTERS, formatPlayerCounts, formatPlayers, GAME_TAGS, filterGames, getBggUrl, getGames, getUsedTags, pickRandomGame} from "./games";
 
 const games = getGames();
 
@@ -20,16 +20,34 @@ test("max duration excludes longer games", () => {
     expect(result.map(g => g.title)).toContain("Exploding Kittens");
 });
 
-test("genres match any selected genre", () => {
-    const result = filterGames(games, {...EMPTY_FILTERS, genres: ["Racing", "Economic"]});
-    result.forEach(g => expect(g.genres.some(x => x === "Racing" || x === "Economic")).toBe(true));
-    expect(result.map(g => g.title)).toEqual(expect.arrayContaining(["Downforce", "Splendor"]));
+test("tags match any selected tag", () => {
+    const result = filterGames(games, {...EMPTY_FILTERS, tags: ["Cooperative", "Bluffing"]});
+    result.forEach(g => expect(g.tags.some(x => x === "Cooperative" || x === "Bluffing")).toBe(true));
+    expect(result.map(g => g.title)).toEqual(expect.arrayContaining(["DorfRomantik", "Skull"]));
 });
 
-test("genres are unique and sorted", () => {
-    const genres = getAllGenres(games);
-    expect(new Set(genres).size).toBe(genres.length);
-    expect([...genres].sort()).toEqual(genres);
+test("used tags follow GAME_TAGS order without duplicates", () => {
+    const tags = getUsedTags(games);
+    expect(new Set(tags).size).toBe(tags.length);
+    expect(GAME_TAGS.filter(t => tags.includes(t))).toEqual(tags);
+});
+
+test("every game is either cooperative or competitive", () => {
+    games.forEach(g => expect(g.tags.includes("Cooperative") || g.tags.includes("Competitive")).toBe(true));
+});
+
+test("player counts and best counts are formatted", () => {
+    expect(formatPlayerCounts([4, 2, 3, 6])).toBe("2–4, 6");
+    expect(formatPlayerCounts([2])).toBe("2");
+    const base = games[0];
+    expect(formatPlayers({...base, minPlayers: 1, maxPlayers: 4, bestPlayers: [2]})).toBe("1–4 players · Best: 2");
+    expect(formatPlayers({...base, minPlayers: 2, maxPlayers: 2, bestPlayers: undefined})).toBe("2 players");
+});
+
+test("BGG link is built from the id", () => {
+    const base = games[0];
+    expect(getBggUrl({...base, bggId: 162886})).toBe("https://boardgamegeek.com/boardgame/162886");
+    expect(getBggUrl({...base, bggId: undefined})).toBeNull();
 });
 
 test("pickRandomGame handles empty lists and avoids repeating", () => {

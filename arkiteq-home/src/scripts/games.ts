@@ -1,9 +1,29 @@
+/**
+ * Broad tags people actually filter by (agreed with André, 17 Dec 2026).
+ * The order here is the order of the filter chips.
+ */
+export const GAME_TAGS = [
+    "Cooperative",
+    "Competitive",
+    "Victory point win",
+    "Card Game",
+    "Bluffing",
+    "Deduction",
+    "Campaign",
+] as const;
+
+export type GameTag = typeof GAME_TAGS[number];
+
 export interface Game {
     title: string;
-    genres: string[];
+    tags: GameTag[];
     averageDuration: number;
     minPlayers: number;
     maxPlayers: number;
+    /** Player counts voted "Best" in the BoardGameGeek community poll. */
+    bestPlayers?: number[];
+    /** BoardGameGeek id, used to link to the game's page. */
+    bggId?: number;
     route: string;
 }
 
@@ -12,7 +32,7 @@ export function getGames() {
     const games : Game[] = [
         {
             title: "Exploding Kittens",
-            genres: ["Card Battle"],
+            tags: ["Competitive", "Card Game"],
             averageDuration: 15,
             minPlayers: 2,
             maxPlayers: 10,
@@ -20,7 +40,7 @@ export function getGames() {
         },
         {
             title: "DorfRomantik",
-            genres: ["Cooperative","City Building","Puzzle"],
+            tags: ["Cooperative", "Campaign"],
             averageDuration: 60,
             minPlayers: 1,
             maxPlayers: 6,
@@ -28,7 +48,7 @@ export function getGames() {
         },
         {
             title: "Ticket to Ride: Europe",
-            genres: ["Cooperative","Route Building","Puzzle","Campaign"],
+            tags: ["Competitive", "Victory point win"],
             averageDuration: 60,
             minPlayers: 2,
             maxPlayers: 5,
@@ -36,7 +56,7 @@ export function getGames() {
         },
         {
             title: "Ticket to Ride: Amsterdam",
-            genres: ["Cooperative","Route Building","Puzzle"],
+            tags: ["Competitive", "Victory point win"],
             averageDuration: 30,
             minPlayers: 2,
             maxPlayers: 4,
@@ -44,7 +64,7 @@ export function getGames() {
         },
         {
             title: "Century Golem - Eastern Mountains",
-            genres: ["Economic"],
+            tags: ["Competitive", "Victory point win"],
             averageDuration: 45,
             minPlayers: 2,
             maxPlayers: 4,
@@ -52,7 +72,7 @@ export function getGames() {
         },
         {
             title: "Night Of The Ninja",
-            genres: ["Bluffing", "Team Play"],
+            tags: ["Competitive", "Bluffing", "Deduction"],
             averageDuration: 30,
             minPlayers: 4,
             maxPlayers: 11,
@@ -60,7 +80,7 @@ export function getGames() {
         },
         {
             title: "5 Minute Dungeon",
-            genres: ["Role Playing", "Cooperative", "Fast Pace"],
+            tags: ["Cooperative", "Card Game"],
             averageDuration: 30,
             minPlayers: 2,
             maxPlayers: 5,
@@ -68,7 +88,7 @@ export function getGames() {
         },
         {
             title: "Here To Slay",
-            genres: ["Role Playing", "Card Battle"],
+            tags: ["Competitive", "Card Game"],
             averageDuration: 45,
             minPlayers: 2,
             maxPlayers: 6,
@@ -76,7 +96,7 @@ export function getGames() {
         },
         {
             title: "Unstable Unicorns",
-            genres: ["Card Battle"],
+            tags: ["Competitive", "Card Game"],
             averageDuration: 30,
             minPlayers: 2,
             maxPlayers: 8,
@@ -84,7 +104,7 @@ export function getGames() {
         },
         {
             title: "Mantis",
-            genres: ["Card Battle"],
+            tags: ["Competitive", "Card Game"],
             averageDuration: 20,
             minPlayers: 2,
             maxPlayers: 6,
@@ -92,7 +112,7 @@ export function getGames() {
         },
         {
             title: "Skull",
-            genres: ["Bluffing"],
+            tags: ["Competitive", "Bluffing"],
             averageDuration: 45,
             minPlayers: 3,
             maxPlayers: 6,
@@ -100,7 +120,7 @@ export function getGames() {
         },
         {
             title: "Skull King",
-            genres: ["Trick Taking"],
+            tags: ["Competitive", "Card Game", "Victory point win"],
             averageDuration: 45,
             minPlayers: 2,
             maxPlayers: 8,
@@ -108,7 +128,7 @@ export function getGames() {
         },
         {
             title: "Splendor",
-            genres: ["Economic"],
+            tags: ["Competitive", "Victory point win"],
             averageDuration: 45,
             minPlayers: 2,
             maxPlayers: 4,
@@ -116,7 +136,7 @@ export function getGames() {
         },
         {
             title: "Istanbul",
-            genres: ["Economic"],
+            tags: ["Competitive"],
             averageDuration: 45,
             minPlayers: 2,
             maxPlayers: 4,
@@ -124,7 +144,7 @@ export function getGames() {
         },
         {
             title: "Dobble - Harry Potter",
-            genres: ["Card Matching", "Fast Pace"],
+            tags: ["Competitive", "Card Game"],
             averageDuration: 15,
             minPlayers: 2,
             maxPlayers: 8,
@@ -132,7 +152,7 @@ export function getGames() {
         },
         {
             title: "Jungle Speed",
-            genres: ["Card Matching", "Fast Pace"],
+            tags: ["Competitive", "Card Game"],
             averageDuration: 20,
             minPlayers: 2,
             maxPlayers: 10,
@@ -140,7 +160,7 @@ export function getGames() {
         },
         {
             title: "Santa Cookie Elf Candy Snowman",
-            genres: ["Card Matching", "Fast Pace"],
+            tags: ["Competitive", "Card Game"],
             averageDuration: 30,
             minPlayers: 3,
             maxPlayers: 8,
@@ -148,7 +168,7 @@ export function getGames() {
         },
         {
             title: "Secret Hitler",
-            genres: ["Bluffing", "Team Play"],
+            tags: ["Competitive", "Bluffing", "Deduction"],
             averageDuration: 60,
             minPlayers: 5,
             maxPlayers: 10,
@@ -156,7 +176,7 @@ export function getGames() {
         },
         {
             title: "Ten",
-            genres: ["Set Collection"],
+            tags: ["Competitive", "Card Game"],
             averageDuration: 30,
             minPlayers: 2,
             maxPlayers: 5,
@@ -164,7 +184,7 @@ export function getGames() {
         },
         {
             title: "Skyjo",
-            genres: ["Set Collection"],
+            tags: ["Competitive", "Card Game"],
             averageDuration: 30,
             minPlayers: 2,
             maxPlayers: 8,
@@ -172,7 +192,7 @@ export function getGames() {
         },
         {
             title: "Sushi Go",
-            genres: ["Set Collection"],
+            tags: ["Competitive", "Card Game", "Victory point win"],
             averageDuration: 20,
             minPlayers: 2,
             maxPlayers: 5,
@@ -180,7 +200,7 @@ export function getGames() {
         },
         {
             title: "Virus",
-            genres: ["Set Collection", "Fast Pace"],
+            tags: ["Competitive", "Card Game"],
             averageDuration: 20,
             minPlayers: 2,
             maxPlayers: 6,
@@ -188,7 +208,7 @@ export function getGames() {
         },
         {
             title: "Panic Lab",
-            genres: ["Card Matching", "Fast Pace"],
+            tags: ["Competitive"],
             averageDuration: 30,
             minPlayers: 2,
             maxPlayers: 10,
@@ -196,7 +216,7 @@ export function getGames() {
         },
         {
             title: "Sherlock",
-            genres: ["Clue Deduction"],
+            tags: ["Cooperative", "Card Game", "Deduction"],
             averageDuration: 30,
             minPlayers: 2,
             maxPlayers: 10,
@@ -204,7 +224,7 @@ export function getGames() {
         },
         {
             title: "Sagrada",
-            genres: ["Set Collection"],
+            tags: ["Competitive", "Victory point win"],
             averageDuration: 45,
             minPlayers: 1,
             maxPlayers: 6,
@@ -212,7 +232,7 @@ export function getGames() {
         },
         {
             title: "Secret Code",
-            genres: ["Clue Deduction", "Team Play"],
+            tags: ["Competitive", "Deduction"],
             averageDuration: 45,
             minPlayers: 4,
             maxPlayers: 8,
@@ -220,7 +240,7 @@ export function getGames() {
         },
         {
             title: "Downforce",
-            genres: ["Racing"],
+            tags: ["Competitive"],
             averageDuration: 30,
             minPlayers: 2,
             maxPlayers: 6,
@@ -245,11 +265,11 @@ export interface GameFilters {
     players: number | null;
     /** Maximum average duration in minutes; null means any. */
     maxDuration: number | null;
-    /** A game matches if it has at least one of these genres; empty means any. */
-    genres: string[];
+    /** A game matches if it has at least one of these tags; empty means any. */
+    tags: GameTag[];
 }
 
-export const EMPTY_FILTERS: GameFilters = { players: null, maxDuration: null, genres: [] };
+export const EMPTY_FILTERS: GameFilters = { players: null, maxDuration: null, tags: [] };
 
 export function filterGames(games: Game[], filters: GameFilters) {
     return games.filter(game => {
@@ -260,16 +280,45 @@ export function filterGames(games: Game[], filters: GameFilters) {
         if (filters.maxDuration !== null && game.averageDuration > filters.maxDuration) {
             return false;
         }
-        if (filters.genres.length > 0 &&
-            !game.genres.some(genre => filters.genres.includes(genre))) {
+        if (filters.tags.length > 0 &&
+            !game.tags.some(tag => filters.tags.includes(tag))) {
             return false;
         }
         return true;
     });
 }
 
-export function getAllGenres(games: Game[]) {
-    return Array.from(new Set(games.flatMap(game => game.genres))).sort();
+/** Tags used by at least one game, in GAME_TAGS order. */
+export function getUsedTags(games: Game[]) {
+    const used = new Set(games.flatMap(game => game.tags));
+    return GAME_TAGS.filter(tag => used.has(tag));
+}
+
+export function getBggUrl(game: Game) {
+    return game.bggId === undefined ? null : `https://boardgamegeek.com/boardgame/${game.bggId}`;
+}
+
+/** Formats a list of player counts, joining consecutive numbers into ranges: [2, 3, 4, 6] -> "2–4, 6". */
+export function formatPlayerCounts(counts: number[]) {
+    const sorted = Array.from(new Set(counts)).sort((a, b) => a - b);
+    const parts: string[] = [];
+    let start = 0;
+    for (let i = 1; i <= sorted.length; i++) {
+        if (i === sorted.length || sorted[i] !== sorted[i - 1] + 1) {
+            parts.push(i - 1 === start ? `${sorted[start]}` : `${sorted[start]}–${sorted[i - 1]}`);
+            start = i;
+        }
+    }
+    return parts.join(", ");
+}
+
+export function formatPlayers(game: Game) {
+    const range = game.minPlayers === game.maxPlayers
+        ? `${game.minPlayers} players`
+        : `${game.minPlayers}–${game.maxPlayers} players`;
+    return game.bestPlayers && game.bestPlayers.length > 0
+        ? `${range} · Best: ${formatPlayerCounts(game.bestPlayers)}`
+        : range;
 }
 
 export function getPlayerRange(games: Game[]) {
