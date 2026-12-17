@@ -131,6 +131,8 @@ function GamePicker() {
                                 Match {results.length > 0 ? position + 1 : 0} / {results.length}
                             </span>}
                         {current && <span className="picker-display__mode">{formatGameMode(current)}</span>}
+                        {/* Phone landscape shows the duration in the top row, to leave room for the name. */}
+                        {current && <span className="picker-display__top-duration">~{current.averageDuration} min</span>}
                         {neutral
                             ? <>
                                 <div className="picker-display__name picker-display__gear">N</div>
@@ -140,7 +142,7 @@ function GamePicker() {
                             ? <>
                                 <div className="picker-display__name">{current.title}</div>
                                 {current.subtitle && <div className="picker-display__subtitle">{current.subtitle}</div>}
-                                <div className="picker-display__duration">~{current.averageDuration} min</div>
+                                <div className="picker-display__duration picker-display__main-duration">~{current.averageDuration} min</div>
                                 {getDisplayTags(current).length > 0 &&
                                     <div className="picker-display__tags">
                                         {getDisplayTags(current).map((tag, i) => (

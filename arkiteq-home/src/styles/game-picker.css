@@ -145,6 +145,10 @@
   letter-spacing: .1em;
 }
 .picker-display__count { left: 12px; }
+
+.picker-display__top-duration {
+  display: none;
+}
 .picker-display__mode { right: 12px; }
 
 .picker-display__name {
@@ -599,10 +603,21 @@
 
   .picker-display { min-height: 104px; padding: 24px 12px 8px; gap: 2px; }
   .picker-display__count, .picker-display__mode { font-size: 10px; top: 5px; }
-  .picker-display__name { font-size: 20px; }
+  .picker-display__name { font-size: 24px; }
   .picker-display__subtitle { font-size: 12px; }
   .picker-display__duration { font-size: 14px; margin-top: 0; }
   .picker-display__tags { font-size: 9px; margin-top: 2px; }
+  .picker-display__main-duration { display: none; }
+  .picker-display__top-duration {
+    display: block;
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    letter-spacing: .1em;
+    color: var(--main-green-1);
+  }
   .picker-display .picker-display__gear { font-size: 40px; }
 
   .picker-lever__caption { display: none; }
