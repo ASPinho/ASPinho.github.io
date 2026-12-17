@@ -15,6 +15,8 @@ import {
     PickerFilters,
 } from "../scripts/games";
 import "../styles/game-picker.css";
+import {getProfile} from "../scripts/portfolio";
+import poweredByBgg from "../images/bgg/powered-by-bgg-reversed-rgb.svg";
 
 const PLAYER_OPTIONS: DialOption<number | null>[] = [
     {label: "Any", value: null},
@@ -190,6 +192,14 @@ function GamePicker() {
 
                     <div className="picker-export-only">arkiteq.dev // game picker</div>
                 </div>
+
+                {/* Required by the BGG XML API terms once BGG data (e.g. "Best" player counts) feeds the picker. */}
+                <footer className="game-picker__footer">
+                    <span>© {new Date().getFullYear()} {getProfile().name}</span>
+                    <a className="powered-by-bgg" href="https://boardgamegeek.com" target="_blank" rel="noreferrer">
+                        <img src={poweredByBgg} alt="Powered by BGG"/>
+                    </a>
+                </footer>
             </div>
         </DefaultLayout>
     );

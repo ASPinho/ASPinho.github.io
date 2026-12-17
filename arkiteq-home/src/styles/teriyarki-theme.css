@@ -68,6 +68,10 @@
 
 html {
   height: 100vh;
+  /* Mobile browsers: the visible height, so nothing hides under the toolbar. */
+  height: 100dvh;
+  /* Paints any area outside the page (e.g. behind Android's navigation bar) in the page colour. */
+  background-color: var(--main-green-9);
 }
 
 html, body, p {
