@@ -569,8 +569,6 @@ p {
 
 .game-card {
   flex-direction: column;
-  /* Content starts at the top, so cards stretched to the row height don't get extra space above the title. */
-  justify-content: flex-start;
   gap: var(--size-xs);
 }
 
@@ -636,6 +634,17 @@ p {
 .game-card.is-highlighted {
   border-color: var(--main-green-2);
   box-shadow: var(--app-glow-strong);
+}
+
+.powered-by-bgg {
+  display: block;
+  width: fit-content;
+  margin: var(--size-xl) auto var(--size-l);
+}
+
+.powered-by-bgg img {
+  display: block;
+  height: 32px;
 }
 
 /*====== Buttons ======*/

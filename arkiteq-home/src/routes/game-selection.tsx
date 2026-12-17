@@ -4,6 +4,7 @@ import PageTitleBar from "../components/page-structure/page-title-bar";
 import PageContent from "../components/page-structure/page-content";
 import {useNavigate} from "react-router";
 import GameCard from "../components/game-card";
+import poweredByBgg from "../images/bgg/powered-by-bgg-reversed-rgb.svg";
 import {
     EMPTY_FILTERS,
     filterGames,
@@ -175,6 +176,10 @@ function GameSelection () {
                             ))}
                           </div>
                     }
+                    {/* Required by the BGG XML API terms: a legible "Powered by BGG" logo linking back to BGG. */}
+                    <a className="powered-by-bgg" href="https://boardgamegeek.com" target="_blank" rel="noreferrer">
+                        <img src={poweredByBgg} alt="Powered by BGG"/>
+                    </a>
                 </PageContent>
             </DefaultLayout>
         </>
