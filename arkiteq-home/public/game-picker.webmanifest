@@ -23,6 +23,5 @@
   "theme_color": "#04211A",
   "background_color": "#04211A",
   "id": "/game-picker",
-  "scope": "/",
-  "orientation": "landscape"
+  "scope": "/"
 }
