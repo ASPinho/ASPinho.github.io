@@ -42,7 +42,7 @@ export function getGames() {
     const games : Game[] = [
         {title: "The Lord of the Rings", subtitle: "Fate of the Fellowship", tags: ["Cooperative", "Pandemic"], averageDuration: 90, minPlayers: 1, maxPlayers: 5, bggId: 436217, route: "fate-of-the-fellowship"},
         {title: "The Hobbit", subtitle: "There and Back Again", tags: ["Competitive", "Victory point win"], averageDuration: 45, minPlayers: 1, maxPlayers: 4, bggId: 436215, route: "hobbit-there-and-back-again"},
-        {title: "The Lord of the Rings", subtitle: "The Card Game", tags: ["Cooperative", "Card Game", "Campaign"], averageDuration: 90, minPlayers: 1, maxPlayers: 4, bggId: 77423, route: "lotr-lcg"},
+        {title: "The Lord of the Rings", subtitle: "The Card Game", tags: ["Cooperative", "Card Game", "Campaign"], averageDuration: 90, minPlayers: 1, maxPlayers: 4, bggId: 349067, route: "lotr-lcg"},
         {title: "The Lord of the Rings", subtitle: "Duel for Middle-earth", tags: ["Competitive"], averageDuration: 30, minPlayers: 2, maxPlayers: 2, bggId: 421006, route: "lotr-duel"},
         {title: "The Fellowship of the Ring", subtitle: "Trick-Taking Game", tags: ["Cooperative", "Card Game", "Campaign", "Trick Taking"], averageDuration: 20, minPlayers: 1, maxPlayers: 4, bggId: 429293, route: "fellowship-trick-taking"},
         {title: "The Two Towers", subtitle: "Trick-Taking Game", tags: ["Cooperative", "Card Game", "Campaign", "Trick Taking"], averageDuration: 20, minPlayers: 1, maxPlayers: 4, bggId: 448271, route: "two-towers-trick-taking"},
