@@ -42,6 +42,11 @@ function Portfolio() {
 
             <footer className="portfolio-footer">
                 <span>© {new Date().getFullYear()} {profile.name}</span>
+                <span>
+                    Built with{" "}
+                    <a href="https://claude.com/claude-code" target="_blank" rel="noopener noreferrer">Claude Code</a>
+                    {" "}and passion.
+                </span>
             </footer>
         </div>
     );

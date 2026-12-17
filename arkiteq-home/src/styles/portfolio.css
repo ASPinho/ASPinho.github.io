@@ -130,6 +130,11 @@
   padding-bottom: var(--size-l);
 }
 
+.portfolio-footer a {
+  color: var(--main-green-2);
+  text-underline-offset: 3px;
+}
+
 @media (max-width: 600px) {
   .portfolio {
     padding: var(--size-m);
