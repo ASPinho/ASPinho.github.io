@@ -10,6 +10,8 @@ export const GAME_TAGS = [
     "Bluffing",
     "Deduction",
     "Campaign",
+    /** Light games for groups: must support 5 or more players. */
+    "Party",
 ] as const;
 
 export type GameTag = typeof GAME_TAGS[number];
@@ -32,7 +34,7 @@ export function getGames() {
     const games : Game[] = [
         {
             title: "Exploding Kittens",
-            tags: ["Competitive", "Card Game"],
+            tags: ["Competitive", "Card Game", "Party"],
             averageDuration: 15,
             minPlayers: 2,
             maxPlayers: 10,
@@ -72,7 +74,7 @@ export function getGames() {
         },
         {
             title: "Night Of The Ninja",
-            tags: ["Competitive", "Bluffing", "Deduction"],
+            tags: ["Competitive", "Bluffing", "Deduction", "Party"],
             averageDuration: 30,
             minPlayers: 4,
             maxPlayers: 11,
@@ -96,7 +98,7 @@ export function getGames() {
         },
         {
             title: "Unstable Unicorns",
-            tags: ["Competitive", "Card Game"],
+            tags: ["Competitive", "Card Game", "Party"],
             averageDuration: 30,
             minPlayers: 2,
             maxPlayers: 8,
@@ -104,7 +106,7 @@ export function getGames() {
         },
         {
             title: "Mantis",
-            tags: ["Competitive", "Card Game"],
+            tags: ["Competitive", "Card Game", "Party"],
             averageDuration: 20,
             minPlayers: 2,
             maxPlayers: 6,
@@ -112,7 +114,7 @@ export function getGames() {
         },
         {
             title: "Skull",
-            tags: ["Competitive", "Bluffing"],
+            tags: ["Competitive", "Bluffing", "Party"],
             averageDuration: 45,
             minPlayers: 3,
             maxPlayers: 6,
@@ -120,7 +122,7 @@ export function getGames() {
         },
         {
             title: "Skull King",
-            tags: ["Competitive", "Card Game", "Victory point win"],
+            tags: ["Competitive", "Card Game", "Victory point win", "Party"],
             averageDuration: 45,
             minPlayers: 2,
             maxPlayers: 8,
@@ -144,7 +146,7 @@ export function getGames() {
         },
         {
             title: "Dobble - Harry Potter",
-            tags: ["Competitive", "Card Game"],
+            tags: ["Competitive", "Card Game", "Party"],
             averageDuration: 15,
             minPlayers: 2,
             maxPlayers: 8,
@@ -152,7 +154,7 @@ export function getGames() {
         },
         {
             title: "Jungle Speed",
-            tags: ["Competitive", "Card Game"],
+            tags: ["Competitive", "Card Game", "Party"],
             averageDuration: 20,
             minPlayers: 2,
             maxPlayers: 10,
@@ -160,7 +162,7 @@ export function getGames() {
         },
         {
             title: "Santa Cookie Elf Candy Snowman",
-            tags: ["Competitive", "Card Game"],
+            tags: ["Competitive", "Card Game", "Party"],
             averageDuration: 30,
             minPlayers: 3,
             maxPlayers: 8,
@@ -168,7 +170,7 @@ export function getGames() {
         },
         {
             title: "Secret Hitler",
-            tags: ["Competitive", "Bluffing", "Deduction"],
+            tags: ["Competitive", "Bluffing", "Deduction", "Party"],
             averageDuration: 60,
             minPlayers: 5,
             maxPlayers: 10,
@@ -184,7 +186,7 @@ export function getGames() {
         },
         {
             title: "Skyjo",
-            tags: ["Competitive", "Card Game"],
+            tags: ["Competitive", "Card Game", "Party"],
             averageDuration: 30,
             minPlayers: 2,
             maxPlayers: 8,
@@ -200,7 +202,7 @@ export function getGames() {
         },
         {
             title: "Virus",
-            tags: ["Competitive", "Card Game"],
+            tags: ["Competitive", "Card Game", "Party"],
             averageDuration: 20,
             minPlayers: 2,
             maxPlayers: 6,
@@ -208,7 +210,7 @@ export function getGames() {
         },
         {
             title: "Panic Lab",
-            tags: ["Competitive"],
+            tags: ["Competitive", "Party"],
             averageDuration: 30,
             minPlayers: 2,
             maxPlayers: 10,
@@ -232,7 +234,7 @@ export function getGames() {
         },
         {
             title: "Secret Code",
-            tags: ["Competitive", "Deduction"],
+            tags: ["Competitive", "Deduction", "Party"],
             averageDuration: 45,
             minPlayers: 4,
             maxPlayers: 8,

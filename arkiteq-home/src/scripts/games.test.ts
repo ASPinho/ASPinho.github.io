@@ -36,6 +36,12 @@ test("every game is either cooperative or competitive", () => {
     games.forEach(g => expect(g.tags.includes("Cooperative") || g.tags.includes("Competitive")).toBe(true));
 });
 
+test("party games support 5 or more players", () => {
+    const party = games.filter(g => g.tags.includes("Party"));
+    expect(party.length).toBeGreaterThan(0);
+    party.forEach(g => expect(g.maxPlayers).toBeGreaterThanOrEqual(5));
+});
+
 test("player counts and best counts are formatted", () => {
     expect(formatPlayerCounts([4, 2, 3, 6])).toBe("2–4, 6");
     expect(formatPlayerCounts([2])).toBe("2");

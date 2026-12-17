@@ -266,6 +266,33 @@ p {
   flex: 1;
 }
 
+/*====== Scrollbars ======*/
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--main-green-6) var(--main-green-9);
+}
+
+/* Older WebKit/Blink without scrollbar-color support */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--main-green-9);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--main-green-6);
+  border: 2px solid var(--main-green-9);
+  border-radius: var(--app-border-radius);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--main-green-1);
+}
+
 #page-content {
   overflow-y: auto;
   flex: 1;
