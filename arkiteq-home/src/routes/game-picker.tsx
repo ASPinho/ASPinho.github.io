@@ -180,8 +180,16 @@ function GamePicker() {
         }
     };
 
+    // A tag that would leave no games with the current settings can't be turned on.
+    const blockedTags = useMemo(() => new Set(TAG_BUTTONS
+        .map(({tag}) => tag)
+        .filter(tag => !filters.tags.includes(tag)
+            && pickGames(games, {...filters, tags: [...filters.tags, tag]}).length === 0)),
+    [games, filters]);
+
     const tagButton = ({tag, code}: {tag: GameTag; code: string}) => (
-        <LitButton key={tag} code={code} label={tag} active={filters.tags.includes(tag)} onClick={() => toggleTag(tag)}/>
+        <LitButton key={tag} code={code} label={tag} active={filters.tags.includes(tag)}
+                   disabled={blockedTags.has(tag)} onClick={() => toggleTag(tag)}/>
     );
 
     return (

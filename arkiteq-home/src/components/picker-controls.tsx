@@ -169,17 +169,21 @@ interface LitButtonProps {
     code: string;
     label: string;
     active: boolean;
+    /** Off and greyed out: turning it on would leave no games. */
+    disabled?: boolean;
     onClick: () => void;
 }
 
 /** Round button that lights up when on, with its full name underneath. */
-export function LitButton({code, label, active, onClick}: LitButtonProps) {
+export function LitButton({code, label, active, disabled = false, onClick}: LitButtonProps) {
     return (
         <button
             type="button"
             className={"picker-lit" + (active ? " is-active" : "")}
             aria-pressed={active}
             aria-label={label}
+            disabled={disabled}
+            title={disabled ? "No games with this and the current settings" : undefined}
             onClick={onClick}>
             <span className="picker-lit__cap" aria-hidden="true">{code}</span>
             <span className="picker-lit__label" aria-hidden="true">{label}</span>

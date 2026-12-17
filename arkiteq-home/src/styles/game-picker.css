@@ -437,6 +437,15 @@
   box-shadow: 0 0 6px rgba(189, 255, 63, .35);
 }
 
+.picker-lit:disabled {
+  cursor: not-allowed;
+  opacity: .3;
+}
+
+.picker-lit:disabled:hover .picker-lit__cap {
+  border-color: var(--main-green-7);
+}
+
 .picker-lit__label {
   font-size: 12px;
   line-height: 1.1;
