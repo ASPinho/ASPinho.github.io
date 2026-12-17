@@ -607,6 +607,56 @@
   .picker-actions { gap: 12px; }
 }
 
+/*=== Phone, portrait: compact, so the whole panel fits the visible height ===*/
+@media (max-width: 759px) and (orientation: portrait) {
+  .game-picker {
+    --dial-size: 128px;
+    --dial-font: 11px;
+    --lit-size: 40px;
+  }
+
+  .picker-panel {
+    /* Set from the page when the visible height is still smaller than the panel. */
+    zoom: var(--picker-zoom, 1);
+    padding: 12px 12px 14px;
+    row-gap: 10px;
+  }
+
+  .picker-panel__leds { margin-bottom: -4px; }
+
+  .picker-display { height: 128px; padding: 32px 10px 6px; gap: 0; }
+  .picker-display__subtitle { font-size: 13px; }
+  .picker-display__tags { margin-top: 4px; }
+  .picker-display__name { font-size: 24px; }
+  .picker-display .picker-display__name.is-long { font-size: 19px; }
+  .picker-display__duration { font-size: 16px; }
+  .picker-display .picker-display__gear { font-size: 48px; }
+  .picker-display__gear + .picker-display__duration { font-size: 13px; }
+
+  /* Lever and RESET share one row; the MODE caption goes (the labels say it). */
+  .picker-panel__mode {
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .picker-lever__caption { display: none; }
+  .picker-lever { gap: 4px; }
+  .picker-lever__track { width: 190px; height: 38px; }
+  .picker-reset { padding-top: 2px; }
+
+  .picker-dial { gap: 0; }
+  .picker-dial .picker-caption { margin-top: -6px; }
+
+  .picker-tags { padding-top: 10px; gap: 4px; }
+  .picker-lit { width: 74px; gap: 2px; }
+  .picker-lit__cap { font-size: 12px; }
+  .picker-lit__label { font-size: 11px; }
+
+  .picker-paddle svg { width: 74px; height: 48px; }
+  .picker-plate svg { width: 108px; height: 56px; }
+}
+
 /*=== Phone, landscape: laid out like the wheel itself, without the page header ===*/
 @media (orientation: landscape) and (max-height: 500px) {
   #root:has(.game-picker) #header {
