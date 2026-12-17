@@ -57,7 +57,7 @@ export function getGames() {
         {title: "Vantage", tags: ["Cooperative"], averageDuration: 150, minPlayers: 1, maxPlayers: 6, bggId: 420033, route: "vantage"},
         {title: "Scythe", tags: ["Cooperative", "Competitive", "Victory points"], averageDuration: 115, minPlayers: 1, maxPlayers: 5, bggId: 169786, route: "scythe"},
         {title: "The Siege of Runedar", tags: ["Cooperative"], averageDuration: 60, minPlayers: 1, maxPlayers: 4, bggId: 333539, route: "siege-of-runedar"},
-        {title: "Sherlock Holmes Consulting Detective", subtitle: "The Thames Murders", tags: ["Cooperative", "Deduction"], averageDuration: 90, minPlayers: 1, maxPlayers: 8, bggId: 2511, route: "sherlock-holmes-thames-murders"},
+        {title: "Sherlock Holmes Consulting Detective", subtitle: "The Thames Murders", tags: ["Cooperative", "Competitive", "Deduction"], averageDuration: 90, minPlayers: 1, maxPlayers: 8, bggId: 2511, route: "sherlock-holmes-thames-murders"},
         {title: "Leviathan Wilds", tags: ["Cooperative"], averageDuration: 60, minPlayers: 1, maxPlayers: 4, bggId: 358737, route: "leviathan-wilds"},
         {title: "A Gest of Robin Hood", tags: ["Competitive"], averageDuration: 90, minPlayers: 1, maxPlayers: 2, bggId: 338376, route: "gest-of-robin-hood"},
         {title: "World of Warcraft", subtitle: "Wrath of the Lich King", tags: ["Cooperative", "Pandemic"], averageDuration: 75, minPlayers: 1, maxPlayers: 5, bggId: 342848, route: "wow-wrath-of-the-lich-king"},
