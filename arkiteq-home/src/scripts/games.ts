@@ -217,6 +217,12 @@ export interface PickerFilters {
 
 export const DEFAULT_PICKER_FILTERS: PickerFilters = { players: null, maxDuration: null, mode: "both", weight: "any", tags: [] };
 
+/** The weight band a game falls in, or undefined when its weight is unknown. */
+export function getWeightBand(game: Game): Exclude<WeightBand, "any"> | undefined {
+    if (game.weight === undefined) return undefined;
+    return game.weight < 2 ? "light" : game.weight < 3 ? "medium" : "heavy";
+}
+
 export function matchesWeight(game: Game, band: WeightBand) {
     if (band === "any") return true;
     // Without a known weight a game can't be placed in a band.

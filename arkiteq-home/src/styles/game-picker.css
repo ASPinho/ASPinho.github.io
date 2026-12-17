@@ -175,7 +175,15 @@
   letter-spacing: .1em;
   color: var(--main-green-1);
 }
-.picker-display__mode { right: 12px; }
+.picker-display__mode { right: 12px; text-align: right; }
+
+/* Weight under the mode, in the weight lever's red. */
+.picker-display__weight {
+  display: block;
+  margin-top: 2px;
+  color: #FF6B6B;
+  text-transform: uppercase;
+}
 
 .picker-display__name {
   font-size: clamp(24px, 4vw, 40px);
