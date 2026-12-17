@@ -5,13 +5,13 @@ import {RouterProvider} from "react-router/dom";
 import './styles/teriyarki-theme.css';
 import './styles/flex-rules.css'
 import Portfolio from './routes/portfolio';
-import GameSelection from "./routes/game-selection";
+import GameLibrary from "./routes/game-library";
 import Ffg from "./routes/ffg";
 
 const router = createBrowserRouter([
     {
-        path: "game-picker",
-        element: <GameSelection />
+        path: "game-library",
+        element: <GameLibrary />
     },
     {
         path: "ffg",
