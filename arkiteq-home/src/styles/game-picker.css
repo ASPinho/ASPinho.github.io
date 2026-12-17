@@ -250,7 +250,6 @@
   border: 3px solid var(--main-green-1);
   border-radius: var(--app-border-radius);
   background: #031711;
-  box-shadow: var(--app-glow);
 }
 
 .picker-lever__slot {
@@ -276,7 +275,7 @@
 .picker-lever__thumb {
   position: absolute;
   top: 50%;
-  width: 62px;
+  width: 44px;
   height: 14px;
   transform: translate(-50%, -50%);
   border-radius: 2px;
