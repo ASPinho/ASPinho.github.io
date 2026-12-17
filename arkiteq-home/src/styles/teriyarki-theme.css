@@ -249,6 +249,26 @@ p {
   font-size: 1.1em;
 }
 
+/* On app pages the site name is the back control, with the chevron in front of it. */
+.the-title--back {
+  display: flex;
+  align-items: center;
+  gap: var(--size-2xs);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.1em;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.the-title--back .back-chevron {
+  display: inline-block;
+  margin-left: calc(-1 * var(--size-2xs));
+}
+
 #main-content {
   width: 100%;
   max-width: var(--view-width);

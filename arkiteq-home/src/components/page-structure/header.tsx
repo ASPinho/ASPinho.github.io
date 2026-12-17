@@ -1,6 +1,5 @@
 import React from "react";
 import RetroConsole from "../retro-console";
-import BackChevron from "../back-chevron";
 import {useNavigate} from "react-router";
 
 export interface HeaderProps {
@@ -16,13 +15,24 @@ function PageHeader (props : HeaderProps)  {
         <div id="header">
             <RetroConsole>
                 <div id={"header-content"}>
-                    <div id="the-title">
-                        Arkiteq Apps
-                    </div>
-                    <div className={"vertical-align"}>
-                        {props.hasBackButton && <BackChevron onClick={() => {navigate("..", {relative: "path"})}}/>}
-                        <span>{props.pageTitle}</span>
-                    </div>
+                    {props.hasBackButton ? (
+                        // The chevron and the site name go back together, as one control.
+                        <button
+                            type="button"
+                            id="the-title"
+                            className="the-title--back"
+                            aria-label="Back to Arkiteq Apps"
+                            onClick={() => {navigate("..", {relative: "path"})}}
+                        >
+                            <span className="back-chevron" aria-hidden="true"/>
+                            <span>Arkiteq Apps</span>
+                        </button>
+                    ) : (
+                        <div id="the-title">
+                            Arkiteq Apps
+                        </div>
+                    )}
+                    <span>{props.pageTitle}</span>
                 </div>
             </RetroConsole>
         </div>
