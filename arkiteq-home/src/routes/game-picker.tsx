@@ -126,14 +126,15 @@ function GamePicker() {
                     </div>
 
                     <div className="picker-display" aria-live="polite">
-                        <span className="picker-display__count">
-                            {neutral ? "Neutral" : `Match ${results.length > 0 ? position + 1 : 0} / ${results.length}`}
-                        </span>
+                        {!neutral &&
+                            <span className="picker-display__count">
+                                Match {results.length > 0 ? position + 1 : 0} / {results.length}
+                            </span>}
                         {current && <span className="picker-display__mode">{formatGameMode(current)}</span>}
                         {neutral
                             ? <>
                                 <div className="picker-display__name picker-display__gear">N</div>
-                                <div className="picker-display__duration">Shift into gear to find a game</div>
+                                <div className="picker-display__duration">Turn a dial to engage</div>
                               </>
                             : current
                             ? <>

@@ -72,7 +72,7 @@ describe("Game Picker page", () => {
     it("starts in neutral, with nothing to browse", () => {
         renderPicker();
         expect(screen.getByText("N")).toBeInTheDocument();
-        expect(screen.getByText("Neutral")).toBeInTheDocument();
+        expect(screen.getByText("N")).toBeInTheDocument();
         expect(screen.getByRole("button", {name: "Next game"})).toBeDisabled();
         expect(screen.getByRole("button", {name: "Reset all settings"})).toBeDisabled();
     });
@@ -82,7 +82,7 @@ describe("Game Picker page", () => {
         shiftIntoGear();
         fireEvent.click(screen.getByRole("button", {name: "Deduction"}));
         fireEvent.click(screen.getByRole("button", {name: "Reset all settings"}));
-        expect(screen.getByText("Neutral")).toBeInTheDocument();
+        expect(screen.getByText("N")).toBeInTheDocument();
         expect(screen.getByRole("button", {name: "Deduction"})).toHaveAttribute("aria-pressed", "false");
     });
 

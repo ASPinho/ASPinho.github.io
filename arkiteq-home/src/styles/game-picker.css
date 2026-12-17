@@ -597,11 +597,13 @@
   .picker-leds { gap: 6px; }
   .picker-led { width: 10px; height: 10px; }
 
-  .picker-display { min-height: 96px; padding: 22px 12px 8px; }
-  .picker-display__count, .picker-display__mode { font-size: 11px; top: 5px; }
-  .picker-display__name { font-size: 26px; }
-  .picker-display__subtitle { font-size: 13px; }
-  .picker-display__duration { font-size: 16px; margin-top: 0; }
+  .picker-display { min-height: 104px; padding: 24px 12px 8px; gap: 2px; }
+  .picker-display__count, .picker-display__mode { font-size: 10px; top: 5px; }
+  .picker-display__name { font-size: 20px; }
+  .picker-display__subtitle { font-size: 12px; }
+  .picker-display__duration { font-size: 14px; margin-top: 0; }
+  .picker-display__tags { font-size: 9px; margin-top: 2px; }
+  .picker-display .picker-display__gear { font-size: 40px; }
 
   .picker-lever__caption { display: none; }
   .picker-lever { gap: 4px; }
