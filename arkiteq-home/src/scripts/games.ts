@@ -230,8 +230,11 @@ export function getGames() {
 
     return games
 }
-/** Routes (relative to /game-picker) that already have a dedicated page. */
-export const AVAILABLE_GAME_ROUTES: string[] = ["ek"];
+/**
+ * Routes (relative to /game-picker) that already have a dedicated page.
+ * Empty for now: the Exploding Kittens helper is no longer published (see routes/exploding-kittens.tsx).
+ */
+export const AVAILABLE_GAME_ROUTES: string[] = [];
 
 export function hasGamePage(game: Game) {
     return AVAILABLE_GAME_ROUTES.includes(game.route);
