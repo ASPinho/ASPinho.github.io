@@ -117,7 +117,7 @@ describe("Game Picker page", () => {
         const total = () => Number(screen.getByText(/^Match \d+ \/ \d+$/).textContent!.split("/ ")[1]);
         const before = total();
         fireEvent.click(screen.getByRole("button", {name: "Next game"}));
-        const duration = screen.getByRole("radiogroup", {name: "Max minutes"});
+        const duration = screen.getByRole("radiogroup", {name: "Avg minutes"});
         fireEvent.click(within(duration).getByRole("radio", {name: "≤30"}));
         expect(total()).toBeLessThan(before);
         expect(screen.getByText(/^Match 1 \//)).toBeInTheDocument();

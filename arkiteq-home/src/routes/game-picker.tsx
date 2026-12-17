@@ -28,7 +28,7 @@ const PLAYER_OPTIONS: DialOption<number | null>[] = [
 
 const DURATION_OPTIONS: DialOption<number | null>[] = [
     {label: "Any", value: null},
-    ...[30, 45, 60, 90, 120, 180].map(n => ({label: `≤${n}`, value: n})),
+    ...[180, 120, 90, 60, 45, 30].map(n => ({label: `≤${n}`, value: n})),
 ];
 
 const MODE_OPTIONS: DialOption<GameMode>[] = [
@@ -282,7 +282,7 @@ function GamePicker() {
                         </div>
                     </div>
                     <div className="picker-panel__duration">
-                        <Dial label="Max minutes" options={durationOptions} value={filters.maxDuration}
+                        <Dial label="Avg minutes" options={durationOptions} value={filters.maxDuration}
                               onChange={maxDuration => updateFilters({maxDuration})}/>
                     </div>
 
