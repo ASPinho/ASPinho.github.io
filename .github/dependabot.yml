@@ -5,9 +5,25 @@ updates:
     schedule:
       interval: weekly
     groups:
+      # React, React DOM, React Router and their types must move together
+      # (e.g. React Router 8 requires React 19), so they come in one PR.
+      react:
+        patterns:
+          - react
+          - react-dom
+          - react-router
+          - "@types/react"
+          - "@types/react-dom"
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # Keep @types/node on the same major as the Node version used in CI (22).
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
