@@ -1,6 +1,11 @@
 /*====== Game Picker ======*/
 /* A flat, retro take on a racing steering wheel. Approved with André, 17 Dec 2026. */
 
+/* Like the Game Library, use a wider column so the panel never squeezes its controls. */
+:root:has(.game-picker) {
+  --view-width: max(min(1100px, calc(100vw - 2 * var(--size-l))), calc(100vw - var(--view-width-padding)));
+}
+
 #main-content:has(> .game-picker) {
   margin-top: 96px;
   overflow-y: auto;
@@ -447,12 +452,14 @@
   display: block;
 }
 
-/*=== Phone, portrait ===*/
 @media (max-width: 599px) {
   #main-content:has(> .game-picker) {
     margin-top: 72px;
   }
+}
 
+/*=== Phone and narrow tablet, portrait: controls stack so nothing overlaps ===*/
+@media (max-width: 759px) {
   .game-picker {
     --dial-size: 150px;
     --dial-font: 12px;
