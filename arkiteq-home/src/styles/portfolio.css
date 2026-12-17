@@ -84,8 +84,6 @@
 
 .app-link {
   display: grid;
-  grid-template-columns: 1fr auto;
-  column-gap: var(--size-l);
   row-gap: var(--size-xs);
   padding: var(--size-l);
   font-size: var(--font-m);
@@ -107,16 +105,7 @@
 }
 
 .app-link__description {
-  grid-column: 1;
   line-height: 1.4;
-}
-
-.app-link__cta {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  align-self: center;
-  color: var(--main-green-1);
-  font-weight: bold;
 }
 
 /* ===== Footer ===== */
@@ -141,12 +130,5 @@
   }
   .portfolio-hero {
     padding: var(--size-l);
-  }
-  .app-link {
-    grid-template-columns: 1fr;
-  }
-  .app-link__cta {
-    grid-column: 1;
-    grid-row: auto;
   }
 }
