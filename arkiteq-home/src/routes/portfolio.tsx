@@ -42,9 +42,6 @@ function Portfolio() {
 
             <footer className="portfolio-footer">
                 <span>© {new Date().getFullYear()} {profile.name}</span>
-                <a href="https://github.com/ASPinho/ASPinho.github.io" target="_blank" rel="noopener noreferrer">
-                    Source code
-                </a>
             </footer>
         </div>
     );

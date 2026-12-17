@@ -130,10 +130,6 @@
   padding-bottom: var(--size-l);
 }
 
-.portfolio-footer a {
-  color: inherit;
-}
-
 @media (max-width: 600px) {
   .portfolio {
     padding: var(--size-m);
