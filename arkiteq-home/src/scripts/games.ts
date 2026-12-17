@@ -12,6 +12,8 @@ export const GAME_TAGS = [
     "Campaign",
     /** Light games for groups: must support 5 or more players. */
     "Party",
+    /** Built on the Pandemic system: spreading threats, outbreaks and cures. */
+    "Pandemic",
 ] as const;
 
 export type GameTag = typeof GAME_TAGS[number];
@@ -36,7 +38,7 @@ export function getGames() {
     // Rebuilt from André's shelves (17 Dec 2026). Expansions that need a base game are left out,
     // except Ticket to Ride: Japan, which plays as its own variant.
     const games : Game[] = [
-        {title: "The Lord of the Rings", subtitle: "Fate of the Fellowship", tags: ["Cooperative"], averageDuration: 90, minPlayers: 1, maxPlayers: 5, route: "fate-of-the-fellowship"},
+        {title: "The Lord of the Rings", subtitle: "Fate of the Fellowship", tags: ["Cooperative", "Pandemic"], averageDuration: 90, minPlayers: 1, maxPlayers: 5, route: "fate-of-the-fellowship"},
         {title: "The Hobbit", subtitle: "There and Back Again", tags: ["Competitive", "Victory point win"], averageDuration: 45, minPlayers: 1, maxPlayers: 4, route: "hobbit-there-and-back-again"},
         {title: "The Lord of the Rings", subtitle: "The Card Game", tags: ["Cooperative", "Card Game", "Campaign"], averageDuration: 90, minPlayers: 1, maxPlayers: 4, route: "lotr-lcg"},
         {title: "The Lord of the Rings", subtitle: "Duel for Middle-earth", tags: ["Competitive"], averageDuration: 30, minPlayers: 2, maxPlayers: 2, route: "lotr-duel"},
@@ -49,14 +51,14 @@ export function getGames() {
         {title: "Mage Knight", tags: ["Competitive", "Victory point win"], averageDuration: 180, minPlayers: 1, maxPlayers: 4, route: "mage-knight"},
         {title: "Earthborne Rangers", tags: ["Cooperative", "Card Game", "Campaign"], averageDuration: 90, minPlayers: 1, maxPlayers: 4, route: "earthborne-rangers"},
         {title: "Spirit Island", tags: ["Cooperative"], averageDuration: 120, minPlayers: 1, maxPlayers: 4, route: "spirit-island"},
-        {title: "Pandemic Legacy", subtitle: "Season 1", tags: ["Cooperative", "Campaign"], averageDuration: 60, minPlayers: 2, maxPlayers: 4, route: "pandemic-legacy-s1"},
+        {title: "Pandemic Legacy", subtitle: "Season 1", tags: ["Cooperative", "Campaign", "Pandemic"], averageDuration: 60, minPlayers: 2, maxPlayers: 4, route: "pandemic-legacy-s1"},
         {title: "Vantage", tags: ["Cooperative"], averageDuration: 150, minPlayers: 1, maxPlayers: 6, route: "vantage"},
         {title: "Scythe", tags: ["Competitive", "Victory point win"], averageDuration: 115, minPlayers: 1, maxPlayers: 5, route: "scythe"},
         {title: "The Siege of Runedar", tags: ["Cooperative"], averageDuration: 60, minPlayers: 1, maxPlayers: 4, route: "siege-of-runedar"},
         {title: "Sherlock Holmes Consulting Detective", subtitle: "The Thames Murders", tags: ["Cooperative", "Deduction"], averageDuration: 90, minPlayers: 1, maxPlayers: 8, route: "sherlock-holmes-thames-murders"},
         {title: "Leviathan Wilds", tags: ["Cooperative"], averageDuration: 60, minPlayers: 1, maxPlayers: 4, route: "leviathan-wilds"},
         {title: "A Gest of Robin Hood", tags: ["Competitive"], averageDuration: 90, minPlayers: 1, maxPlayers: 2, route: "gest-of-robin-hood"},
-        {title: "World of Warcraft", subtitle: "Wrath of the Lich King", tags: ["Cooperative"], averageDuration: 75, minPlayers: 1, maxPlayers: 5, route: "wow-wrath-of-the-lich-king"},
+        {title: "World of Warcraft", subtitle: "Wrath of the Lich King", tags: ["Cooperative", "Pandemic"], averageDuration: 75, minPlayers: 1, maxPlayers: 5, route: "wow-wrath-of-the-lich-king"},
         {title: "Earth", tags: ["Competitive", "Victory point win", "Card Game"], averageDuration: 70, minPlayers: 1, maxPlayers: 5, route: "earth"},
         {title: "Terraforming Mars", subtitle: "Ares Expedition", tags: ["Competitive", "Victory point win", "Card Game"], averageDuration: 60, minPlayers: 1, maxPlayers: 4, route: "terraforming-mars-ares"},
         {title: "Wyrmspan", tags: ["Competitive", "Victory point win", "Card Game"], averageDuration: 90, minPlayers: 1, maxPlayers: 5, route: "wyrmspan"},
@@ -87,7 +89,7 @@ export function getGames() {
         {title: "Sail", tags: ["Cooperative", "Card Game"], averageDuration: 30, minPlayers: 2, maxPlayers: 2, route: "sail"},
         {title: "Tiny Epic Dungeons", tags: ["Cooperative"], averageDuration: 60, minPlayers: 1, maxPlayers: 4, route: "tiny-epic-dungeons"},
         {title: "Tiny Epic Mechs", tags: ["Competitive", "Victory point win"], averageDuration: 45, minPlayers: 1, maxPlayers: 4, route: "tiny-epic-mechs"},
-        {title: "Tiny Epic Zombies", tags: ["Cooperative"], averageDuration: 45, minPlayers: 1, maxPlayers: 5, route: "tiny-epic-zombies"},
+        {title: "Tiny Epic Zombies", tags: ["Cooperative", "Pandemic"], averageDuration: 45, minPlayers: 1, maxPlayers: 5, route: "tiny-epic-zombies"},
         {title: "Sky Team", tags: ["Cooperative"], averageDuration: 20, minPlayers: 2, maxPlayers: 2, route: "sky-team"},
         {title: "Exploding Kittens", tags: ["Competitive", "Card Game", "Party"], averageDuration: 15, minPlayers: 2, maxPlayers: 10, route: "ek"},
         {title: "Skull", tags: ["Competitive", "Bluffing", "Party"], averageDuration: 30, minPlayers: 3, maxPlayers: 6, route: "skull"},
@@ -167,7 +169,7 @@ export function formatPlayerCounts(counts: number[]) {
 
 export function formatPlayerRange(game: Game) {
     return game.minPlayers === game.maxPlayers
-        ? `${game.minPlayers} players`
+        ? `${game.minPlayers} ${game.minPlayers === 1 ? "player" : "players"}`
         : `${game.minPlayers}–${game.maxPlayers} players`;
 }
 

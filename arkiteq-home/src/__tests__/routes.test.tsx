@@ -1,7 +1,7 @@
 import {describe, expect, it} from "vitest";
 import React from "react";
 import {fireEvent, render, screen} from "@testing-library/react";
-import {createMemoryRouter, MemoryRouter, Navigate, RouterProvider} from "react-router";
+import {createMemoryRouter, MemoryRouter, RouterProvider} from "react-router";
 import Portfolio from "../routes/portfolio";
 import GameLibrary from "../routes/game-library";
 import ExplodingKittens from "../routes/exploding-kittens";
@@ -11,7 +11,6 @@ function renderAt(path: string) {
         {path: "/", element: <Portfolio/>},
         {path: "resume", element: <Portfolio/>},
         {path: "game-library", element: <GameLibrary/>},
-        {path: "game-picker", element: <Navigate to="/game-library" replace/>},
     ], {initialEntries: [path]});
     render(<RouterProvider router={router}/>);
     return router;
@@ -21,12 +20,6 @@ describe("routes", () => {
     it("opens the game library from the app list on the home page", async () => {
         const router = renderAt("/");
         fireEvent.click(screen.getByRole("link", {name: /Game Library/}));
-        expect(await screen.findByLabelText("Game filters")).toBeInTheDocument();
-        expect(router.state.location.pathname).toBe("/game-library");
-    });
-
-    it("redirects the old game picker address to the game library", async () => {
-        const router = renderAt("/game-picker");
         expect(await screen.findByLabelText("Game filters")).toBeInTheDocument();
         expect(router.state.location.pathname).toBe("/game-library");
     });

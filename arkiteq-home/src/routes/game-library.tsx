@@ -2,6 +2,7 @@ import React, {useMemo, useState} from "react";
 import DefaultLayout from "../components/layouts/default-layout";
 import {useNavigate} from "react-router";
 import GameCard from "../components/game-card";
+import {getProfile} from "../scripts/portfolio";
 import poweredByBgg from "../images/bgg/powered-by-bgg-reversed-rgb.svg";
 import {
     EMPTY_FILTERS,
@@ -133,6 +134,7 @@ function GameLibrary () {
 
                 {/* Required by the BGG XML API terms: a legible "Powered by BGG" logo linking back to BGG. */}
                 <footer className="game-library__footer">
+                    <span>© {new Date().getFullYear()} {getProfile().name}</span>
                     <a className="powered-by-bgg" href="https://boardgamegeek.com" target="_blank" rel="noreferrer">
                         <img src={poweredByBgg} alt="Powered by BGG"/>
                     </a>

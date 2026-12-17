@@ -249,6 +249,12 @@ p {
   min-height: 0;
 }
 
+/* The Game Library uses a wider column so three cards fit side by side
+   on desktops and landscape tablets. Phones keep their usual width. */
+:root:has(.game-library) {
+  --view-width: max(min(1200px, calc(100vw - 2 * var(--size-l))), calc(100vw - var(--view-width-padding)));
+}
+
 /* The Game Library has no title bar, so it sits closer to the header. */
 #main-content:has(> .game-library) {
   margin-top: 86px;
@@ -276,29 +282,39 @@ p {
 
 /*====== Scrollbars ======*/
 
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--main-green-6) var(--main-green-9);
+/* Firefox only: it can colour the scrollbar but not add a glow.
+   Chrome, Edge and Safari use the ::-webkit-scrollbar rules below, which
+   they ignore when scrollbar-color is set, so it stays out of their way. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--main-green-1) var(--main-green-9);
+  }
 }
 
-/* Older WebKit/Blink without scrollbar-color support */
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
 }
 
 ::-webkit-scrollbar-track {
   background: var(--main-green-9);
 }
 
+::-webkit-scrollbar-button {
+  display: none;
+}
+
+/* Same look as the panel borders: bright green with a soft glow. */
 ::-webkit-scrollbar-thumb {
-  background: var(--main-green-6);
-  border: 2px solid var(--main-green-9);
-  border-radius: var(--app-border-radius);
+  background: var(--main-green-1);
+  border: 3px solid var(--main-green-9);
+  border-radius: 6px;
+  box-shadow: inset 0 0 4px var(--main-green-0), 0 0 6px var(--main-green-1);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--main-green-1);
+  background: var(--main-green-0);
 }
 
 #page-content {
@@ -649,7 +665,6 @@ p {
 .powered-by-bgg {
   display: block;
   width: fit-content;
-  margin: 0 auto;
 }
 
 .powered-by-bgg img {
@@ -806,13 +821,31 @@ p {
 /* Every card gets the same width. */
 .game-library__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--size-l) var(--size-xl);
+}
+
+@media (max-width: 899px) {
+  .game-library__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599px) {
+  .game-library__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .game-library__footer {
   flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-s);
   padding: var(--size-s) 0;
+  font-size: var(--font-xs);
+  color: var(--main-green-3);
 }
 
 /*====== Announcement Card ======*/

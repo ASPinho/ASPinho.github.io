@@ -1,6 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import {createBrowserRouter, Navigate} from "react-router";
+import {createBrowserRouter} from "react-router";
 import {RouterProvider} from "react-router/dom";
 import './styles/teriyarki-theme.css';
 import './styles/flex-rules.css'
@@ -12,11 +12,6 @@ const router = createBrowserRouter([
     {
         path: "game-library",
         element: <GameLibrary />
-    },
-    {
-        // Old name of the game library; keep links working.
-        path: "game-picker",
-        element: <Navigate to="/game-library" replace />
     },
     {
         path: "ffg",
