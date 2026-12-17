@@ -178,7 +178,7 @@ export function formatBestPlayers(game: Game) {
 
 export function formatPlayers(game: Game) {
     const best = formatBestPlayers(game);
-    return best ? `${formatPlayerRange(game)} · ${best}` : formatPlayerRange(game);
+    return best ? `${formatPlayerRange(game)} // ${best}` : formatPlayerRange(game);
 }
 
 export function getPlayerRange(games: Game[]) {

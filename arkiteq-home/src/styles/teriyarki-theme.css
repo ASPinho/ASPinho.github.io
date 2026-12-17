@@ -600,6 +600,10 @@ p {
   color: var(--main-green-2);
 }
 
+.detail-sep {
+  color: var(--main-green-3);
+}
+
 /* Keep "1–4 players", "Best: 2" and "~60 min" each on one line. */
 .game-card__nowrap {
   white-space: nowrap;

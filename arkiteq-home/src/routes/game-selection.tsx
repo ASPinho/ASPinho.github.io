@@ -25,7 +25,12 @@ import {
 const DURATION_OPTIONS = [15, 30, 45, 60];
 
 function formatDetails(game: Game) {
-    return `${formatPlayers(game)} · ~${game.averageDuration} min`;
+    return `${formatPlayers(game)} // ~${game.averageDuration} min`;
+}
+
+/** Retro separator between details, shown dimmer than the text. */
+function Sep() {
+    return <> <span className="detail-sep" aria-hidden="true">//</span> </>;
 }
 
 /** Card details: player range, the BGG "Best" count highlighted, and duration. */
@@ -34,8 +39,8 @@ function GameDetails({game}: {game: Game}) {
     return (
         <>
             <span className="game-card__nowrap">{formatPlayerRange(game)}</span>
-            {best && <> · <span className="game-card__nowrap game-card__best">{best}</span></>}
-            {" · "}<span className="game-card__nowrap">~{game.averageDuration} min</span>
+            {best && <><Sep/><span className="game-card__nowrap game-card__best">{best}</span></>}
+            <Sep/><span className="game-card__nowrap">~{game.averageDuration} min</span>
         </>
     );
 }
@@ -138,7 +143,7 @@ function GameSelection () {
                             <div>
                                 <div className="game-pick__label">You're playing</div>
                                 <div className="game-pick__title">{picked.title}</div>
-                                <div>{formatDetails(picked)} · {picked.tags.join(", ")}</div>
+                                <div>{formatDetails(picked)} // {picked.tags.join(", ")}</div>
                             </div>
                             <div className="game-pick__actions">
                                 {hasGamePage(picked) &&
