@@ -25,7 +25,7 @@ describe("game library data", () => {
 });
 
 describe("portfolio data", () => {
-    const appRoutes = ["/", "/resume", "/game-library", "/ffg"];
+    const appRoutes = ["/", "/resume", "/game-library", "/game-picker", "/ffg"];
 
     it("only links apps to pages that exist in the app", () => {
         for (const app of getApps()) {

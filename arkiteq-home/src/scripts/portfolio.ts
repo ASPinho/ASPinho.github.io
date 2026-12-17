@@ -40,5 +40,10 @@ export function getApps(): App[] {
             description: "My board game shelf, with filters for player count, duration and tags to find the right game for game night.",
             url: "/game-library",
         },
+        {
+            title: "Game Picker",
+            description: "A steering-wheel style control panel: set players, time and mood, and it suggests what to play from my shelf.",
+            url: "/game-picker",
+        },
     ];
 }
