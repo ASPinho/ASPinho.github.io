@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useRef} from "react";
 
 /*
  * Controls for the Game Picker panel, styled after a racing steering wheel:
@@ -30,9 +30,34 @@ export function Dial<T>({label, options, value, onChange, sweep = 270}: DialProp
     };
     const turn = (by: number) => onChange(options[(index + by + options.length) % options.length].value);
 
+    // Dragging the knob turns it to the nearest position; a plain click still turns it one step.
+    const faceRef = useRef<HTMLDivElement>(null);
+    const drag = useRef({active: false, moved: false, x: 0, y: 0});
+    const indexAtPointer = (e: React.PointerEvent) => {
+        const rect = faceRef.current!.getBoundingClientRect();
+        const dx = e.clientX - (rect.left + rect.width / 2);
+        const dy = e.clientY - (rect.top + rect.height / 2);
+        const angle = Math.atan2(dx, -dy) * 180 / Math.PI;
+        const clamped = Math.min(sweep / 2, Math.max(-sweep / 2, angle));
+        return step === 0 ? 0 : Math.round((clamped + sweep / 2) / step);
+    };
+    const onPointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
+        drag.current = {active: true, moved: false, x: e.clientX, y: e.clientY};
+        e.currentTarget.setPointerCapture?.(e.pointerId);
+    };
+    const onPointerMove = (e: React.PointerEvent) => {
+        const state = drag.current;
+        if (!state.active) return;
+        if (!state.moved && Math.hypot(e.clientX - state.x, e.clientY - state.y) < 6) return;
+        state.moved = true;
+        const next = indexAtPointer(e);
+        if (next !== index) onChange(options[next].value);
+    };
+    const onPointerUp = () => { drag.current.active = false; };
+
     return (
         <div className="picker-dial">
-            <div className="picker-dial__face" role="radiogroup" aria-label={label}>
+            <div className="picker-dial__face" role="radiogroup" aria-label={label} ref={faceRef}>
                 {options.map((option, i) => (
                     <React.Fragment key={option.label}>
                         <span
@@ -54,7 +79,15 @@ export function Dial<T>({label, options, value, onChange, sweep = 270}: DialProp
                     type="button"
                     className="picker-dial__knob"
                     aria-label={`Turn ${label}`}
-                    onClick={() => turn(1)}
+                    onPointerDown={onPointerDown}
+                    onPointerMove={onPointerMove}
+                    onPointerUp={onPointerUp}
+                    onPointerCancel={onPointerUp}
+                    onClick={() => {
+                        // A drag already chose the position.
+                        if (drag.current.moved) { drag.current.moved = false; return; }
+                        turn(1);
+                    }}
                     onKeyDown={e => {
                         if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); turn(1); }
                         if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); turn(-1); }
@@ -79,10 +112,28 @@ export function Lever<T>({label, options, value, onChange}: LeverProps<T>) {
     const index = Math.max(0, options.findIndex(option => option.value === value));
     const share = 100 / options.length;
 
+    // The thumb can be dragged along the track; it snaps to the nearest detent.
+    const trackRef = useRef<HTMLDivElement>(null);
+    const dragging = useRef(false);
+    const moveTo = (e: React.PointerEvent) => {
+        const rect = trackRef.current!.getBoundingClientRect();
+        const ratio = (e.clientX - rect.left) / rect.width;
+        const next = Math.min(options.length - 1, Math.max(0, Math.floor(ratio * options.length)));
+        if (next !== index) onChange(options[next].value);
+    };
+
     return (
         <div className="picker-lever">
             <div className="picker-caption picker-lever__caption">{label}</div>
-            <div className="picker-lever__track" role="radiogroup" aria-label={label}>
+            <div
+                className="picker-lever__track"
+                role="radiogroup"
+                aria-label={label}
+                ref={trackRef}
+                onPointerDown={e => { dragging.current = true; e.currentTarget.setPointerCapture?.(e.pointerId); moveTo(e); }}
+                onPointerMove={e => { if (dragging.current) moveTo(e); }}
+                onPointerUp={() => { dragging.current = false; }}
+                onPointerCancel={() => { dragging.current = false; }}>
                 {options.map((option, i) => (
                     <button
                         key={option.label}
@@ -198,6 +249,18 @@ export function PlateButton({label, title, onClick, disabled}: {label: string; t
                 <circle cx="14" cy="14" r="3"/><circle cx="114" cy="14" r="3"/>
                 <circle cx="14" cy="52" r="3"/><circle cx="114" cy="52" r="3"/>
                 <text x="66" y="41" textAnchor="middle">{label}</text>
+            </svg>
+        </button>
+    );
+}
+
+/** Small octagonal plate, for secondary actions such as reset. */
+export function SmallPlateButton({label, title, onClick, disabled}: {label: string; title: string; onClick: () => void; disabled?: boolean}) {
+    return (
+        <button type="button" className="picker-plate picker-plate--small" onClick={onClick} disabled={disabled} aria-label={title} title={title}>
+            <svg viewBox="0 0 100 36" aria-hidden="true">
+                <path d="M9 2 H91 L98 9 V27 L91 34 H9 L2 27 V9 Z"/>
+                <text x="50" y="23" textAnchor="middle">{label}</text>
             </svg>
         </button>
     );

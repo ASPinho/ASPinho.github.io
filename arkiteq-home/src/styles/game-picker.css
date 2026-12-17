@@ -109,7 +109,8 @@
 .picker-display {
   grid-area: display;
   position: relative;
-  min-height: 170px;
+  /* Fixed height: the display never resizes; long names are clamped instead. */
+  height: 190px;
   box-sizing: border-box;
   padding: 30px 22px 18px;
   background: #020f0b;
@@ -125,6 +126,11 @@
   text-transform: uppercase;
   letter-spacing: .06em;
   overflow: hidden;
+}
+
+/* Lines keep their height; the fixed display has room for all of them. */
+.picker-display > * {
+  flex-shrink: 0;
 }
 
 /* Scanlines */
@@ -145,6 +151,16 @@
   letter-spacing: .1em;
 }
 .picker-display__count { left: 12px; }
+
+.picker-display__top-duration {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  letter-spacing: .1em;
+  color: var(--main-green-1);
+}
 .picker-display__mode { right: 12px; }
 
 .picker-display__name {
@@ -153,6 +169,12 @@
   line-height: 1.1;
   color: var(--main-green-2);
   text-shadow: 0 0 6px rgba(189, 255, 63, .35);
+  max-width: 100%;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
 }
 
 .picker-display__subtitle {
@@ -164,6 +186,36 @@
   margin-top: 4px;
   font-size: 22px;
   color: var(--main-green-1);
+}
+
+/* Long names get a smaller size so they fit the fixed display. */
+.picker-display .picker-display__name.is-long {
+  font-size: clamp(22px, 3vw, 32px);
+}
+
+/* Neutral gear, shown before anything is set. */
+.picker-display .picker-display__gear {
+  font-size: 56px;
+  line-height: 1;
+}
+
+.picker-display__gear + .picker-display__duration {
+  line-height: 1.2;
+}
+
+.picker-display__tags {
+  margin-top: 4px;
+  font-size: 13px;
+  letter-spacing: .1em;
+  color: var(--main-green-3);
+}
+
+.picker-display__tags .is-match {
+  color: var(--main-green-2);
+}
+
+.picker-display__sep {
+  color: var(--main-green-7);
 }
 
 /*=== Dials ===*/
@@ -221,6 +273,12 @@
   border: 3px solid var(--main-green-1);
   background: #0a3326;
   padding: 0;
+  touch-action: none;
+  cursor: grab;
+}
+
+.picker-dial__knob:active {
+  cursor: grabbing;
 }
 
 .picker-dial__pointer {
@@ -255,6 +313,8 @@
   border: 3px solid var(--main-green-1);
   border-radius: var(--app-border-radius);
   background: #031711;
+  touch-action: none;
+  cursor: pointer;
 }
 
 .picker-lever__slot {
@@ -389,6 +449,20 @@
 }
 
 .picker-paddle svg { width: 84px; height: 56px; display: block; }
+.picker-plate.picker-plate--small svg { width: 84px; height: 30px; }
+
+.picker-plate.picker-plate--small text {
+  font-size: 13px;
+  letter-spacing: .2em;
+  fill: var(--main-green-3);
+}
+
+.picker-panel__mode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
 .picker-plate svg { width: 128px; height: 66px; display: block; }
 
 .picker-paddle path,
@@ -489,7 +563,8 @@
   .picker-leds { gap: 5px; }
   .picker-led { width: 10px; height: 10px; }
 
-  .picker-display { min-height: 140px; padding: 30px 12px 12px; }
+  .picker-display { height: 190px; padding: 34px 12px 12px; gap: 2px; }
+  .picker-display .picker-display__name.is-long { font-size: 21px; }
   .picker-display__name { font-size: 28px; }
   .picker-display__duration { font-size: 20px; }
 
@@ -550,11 +625,15 @@
   .picker-leds { gap: 6px; }
   .picker-led { width: 10px; height: 10px; }
 
-  .picker-display { min-height: 96px; padding: 22px 12px 8px; }
-  .picker-display__count, .picker-display__mode { font-size: 11px; top: 5px; }
-  .picker-display__name { font-size: 26px; }
-  .picker-display__subtitle { font-size: 13px; }
-  .picker-display__duration { font-size: 16px; margin-top: 0; }
+  .picker-display { height: 104px; padding: 24px 12px 8px; gap: 2px; }
+  .picker-display__count, .picker-display__mode { font-size: 10px; top: 5px; }
+  .picker-display__name { font-size: 22px; -webkit-line-clamp: 1; line-clamp: 1; }
+  .picker-display .picker-display__name.is-long { font-size: 17px; }
+  .picker-display__subtitle { font-size: 12px; }
+  .picker-display__duration { font-size: 14px; margin-top: 0; }
+  .picker-display__tags { font-size: 9px; margin-top: 2px; }
+  .picker-display__top-duration { top: 5px; font-size: 10px; }
+  .picker-display .picker-display__gear { font-size: 40px; }
 
   .picker-lever__caption { display: none; }
   .picker-lever { gap: 4px; }

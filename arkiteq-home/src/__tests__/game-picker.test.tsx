@@ -64,8 +64,31 @@ describe("picker display helpers", () => {
 describe("Game Picker page", () => {
     const renderPicker = () => render(<MemoryRouter><GamePicker/></MemoryRouter>);
 
+    const shiftIntoGear = () => {
+        const mode = screen.getByRole("radiogroup", {name: "Mode"});
+        fireEvent.click(within(mode).getByRole("radio", {name: "Comp"}));
+    };
+
+    it("starts in neutral, with nothing to browse", () => {
+        renderPicker();
+        expect(screen.getByText("N")).toBeInTheDocument();
+        expect(screen.getByText("N")).toBeInTheDocument();
+        expect(screen.getByRole("button", {name: "Next game"})).toBeDisabled();
+        expect(screen.getByRole("button", {name: "Reset all settings"})).toBeDisabled();
+    });
+
+    it("resets every setting back to neutral", () => {
+        renderPicker();
+        shiftIntoGear();
+        fireEvent.click(screen.getByRole("button", {name: "Deduction"}));
+        fireEvent.click(screen.getByRole("button", {name: "Reset all settings"}));
+        expect(screen.getByText("N")).toBeInTheDocument();
+        expect(screen.getByRole("button", {name: "Deduction"})).toHaveAttribute("aria-pressed", "false");
+    });
+
     it("shows one game at a time and browses with the paddles", () => {
         renderPicker();
+        shiftIntoGear();
         expect(screen.getByText(/^Match 1 \/ \d+$/)).toBeInTheDocument();
         expect(screen.getByRole("button", {name: "Previous game"})).toBeDisabled();
         fireEvent.click(screen.getByRole("button", {name: "Next game"}));
@@ -82,6 +105,7 @@ describe("Game Picker page", () => {
 
     it("narrows the results with the dials and returns to the first match", () => {
         renderPicker();
+        shiftIntoGear();
         const total = () => Number(screen.getByText(/^Match \d+ \/ \d+$/).textContent!.split("/ ")[1]);
         const before = total();
         fireEvent.click(screen.getByRole("button", {name: "Next game"}));
@@ -96,5 +120,17 @@ describe("Game Picker page", () => {
         const button = screen.getByRole("button", {name: "Deduction"});
         fireEvent.click(button);
         expect(button).toHaveAttribute("aria-pressed", "true");
+    });
+});
+
+describe("Game Picker dragging", () => {
+    it("moves the lever to the position under the pointer", () => {
+        render(<MemoryRouter><GamePicker/></MemoryRouter>);
+        const track = screen.getByRole("radiogroup", {name: "Mode"});
+        track.getBoundingClientRect = () => ({left: 0, top: 0, width: 300, height: 40, right: 300, bottom: 40, x: 0, y: 0, toJSON: () => ({})});
+        fireEvent.pointerDown(track, {clientX: 290, clientY: 20, pointerId: 1});
+        expect(within(track).getByRole("radio", {name: "Comp"})).toHaveAttribute("aria-checked", "true");
+        fireEvent.pointerMove(track, {clientX: 10, clientY: 20, pointerId: 1});
+        expect(within(track).getByRole("radio", {name: "Coop"})).toHaveAttribute("aria-checked", "true");
     });
 });
