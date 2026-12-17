@@ -51,7 +51,7 @@ test("player counts and best counts are formatted", () => {
     expect(formatPlayerCounts([4, 2, 3, 6])).toBe("2–4, 6");
     expect(formatPlayerCounts([2])).toBe("2");
     const base = games[0];
-    expect(formatPlayers({...base, minPlayers: 1, maxPlayers: 4, bestPlayers: [2]})).toBe("1–4 players · Best: 2");
+    expect(formatPlayers({...base, minPlayers: 1, maxPlayers: 4, bestPlayers: [2]})).toBe("1–4 players // Best: 2");
     expect(formatPlayers({...base, minPlayers: 2, maxPlayers: 2, bestPlayers: undefined})).toBe("2 players");
 });
 
