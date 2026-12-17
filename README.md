@@ -8,9 +8,8 @@ Personal site and small web apps by André Pinho, live at **[arkiteq.dev](https:
 
 | Route | What it does |
 | --- | --- |
-| `/`, `/resume` | Portfolio landing page: profile, links and projects |
+| `/`, `/resume` | Home page: what the site is for and direct links to the apps |
 | `/game-picker` | Board game shelf with player, duration and genre filters, plus "Pick for me" |
-| `/game-picker/ek` | Exploding Kittens helper: setup tables per player count and expansion card interactions |
 | `/ffg` | Countdown for the Friendly Fire Games event |
 
 ## Tech stack

@@ -5,15 +5,10 @@ import {RouterProvider} from "react-router/dom";
 import './styles/teriyarki-theme.css';
 import './styles/flex-rules.css'
 import Portfolio from './routes/portfolio';
-import ExplodingKittens from "./routes/exploding-kittens";
 import GameSelection from "./routes/game-selection";
 import Ffg from "./routes/ffg";
 
 const router = createBrowserRouter([
-    {
-        path: "game-picker/ek",
-        element: <ExplodingKittens />
-    },
     {
         path: "game-picker",
         element: <GameSelection />

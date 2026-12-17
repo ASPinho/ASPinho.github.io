@@ -32,7 +32,7 @@
   --main-green-6: #3aab58;
   --main-green-7: #1b842c;
   --main-green-8: #1A4C39;
-  --main-green-9: #0F2C1F;
+  --main-green-9: #04211A; /* page background: deep emerald */
 
   --faded-green: rgba(27, 132, 44, 0.2);
 
@@ -53,7 +53,11 @@
   --size-l: 20px;
   --size-xl: 32px;
 
-  --app-border-radius: 6px;
+  --app-border-radius: 3px;
+  /* One border style for every panel and card (the retro console look). */
+  --app-border-width: 4px;
+  --app-glow: inset 0 0 12px var(--main-green-1);
+  --app-glow-strong: inset 0 0 16px var(--main-green-2), 0 0 12px var(--main-green-2);
   --view-width-padding: 720px;
 }
 
@@ -294,8 +298,9 @@ p {
   display: flex;
   background-color: var(--main-green-9);
   color: var(--main-green-0);
-  border: solid var(--size-xs) var(--main-green-1);
+  border: solid var(--app-border-width) var(--main-green-1);
   border-radius: var(--app-border-radius);
+  box-shadow: var(--app-glow);
   overflow: hidden;
   padding: var(--size-m) var(--size-l);
 }
@@ -358,9 +363,9 @@ p {
 .retro-console {
   background-color: var(--main-green-9);
   padding: var(--size-xs);
-  border: solid var(--main-green-1) 4px;;
+  border: solid var(--app-border-width) var(--main-green-1);
   border-radius: var(--app-border-radius);
-  box-shadow: inset 0 0 12px var(--main-green-1);
+  box-shadow: var(--app-glow);
   letter-spacing: 1px;
   font-size: 0.8em;
   color: var(--main-green-0);
@@ -522,9 +527,9 @@ p {
   letter-spacing: 1px;
   text-align: center;
   cursor: pointer;
-  border: solid var(--size-s) var(--main-green-1);
+  border: solid var(--app-border-width) var(--main-green-1);
   border-radius: var(--app-border-radius);
-  box-shadow: inset 0 0 12px var(--main-green-1);
+  box-shadow: var(--app-glow);
   padding: var(--size-l) var(--size-xl);
   flex: 1 1 20%;
   display: flex;
@@ -576,7 +581,7 @@ p {
 
 .game-card.is-highlighted {
   border-color: var(--main-green-2);
-  box-shadow: inset 0 0 16px var(--main-green-2), 0 0 16px var(--main-green-2);
+  box-shadow: var(--app-glow-strong);
 }
 
 /*====== Buttons ======*/

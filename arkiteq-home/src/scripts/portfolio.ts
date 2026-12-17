@@ -1,6 +1,5 @@
-// Content for the portfolio landing page (route "/").
-// The page is a work in progress: bio, LinkedIn and CV links are still to come.
-// While `workInProgress` is true, a small "Work in progress" badge is shown.
+// Content for the home page (route "/").
+// Kept short on purpose: what the site is, what you can find here, and direct links to the apps.
 
 export interface ProfileLink {
     label: string;
@@ -10,51 +9,36 @@ export interface ProfileLink {
 export interface Profile {
     name: string;
     role: string;
-    bio: string[];
+    intro: string[];
     links: ProfileLink[];
-    workInProgress?: boolean;
 }
 
-export interface Project {
+export interface App {
     title: string;
     description: string;
-    stack: string[];
-    screenshot?: string;       // path under /public, e.g. "/screenshots/game-picker.png"
-    liveUrl?: string;
-    repoUrl?: string;
+    url: string;
 }
 
 export function getProfile(): Profile {
     return {
         name: "André Pinho",
         role: "Software Developer",
-        bio: [
-            "This page is still being built. In the meantime, have a look at the projects below or at my GitHub.",
+        intro: [
+            "Arkiteq is where I build small web apps that I actually use, and where I try out ideas along the way.",
+            "Everything here is open source and still growing.",
         ],
         links: [
             {label: "GitHub", url: "https://github.com/ASPinho"},
         ],
-        workInProgress: true,
     };
 }
 
-export function getProjects(): Project[] {
+export function getApps(): App[] {
     return [
         {
             title: "Game Picker",
-            description: "A board game shelf for game night. Filter by player count, duration and genre, or hit \"Pick for me\" and let the app choose.",
-            stack: ["React 18", "TypeScript", "React Router", "GitHub Pages"],
-            screenshot: "/screenshots/game-picker.png",
-            liveUrl: "/game-picker",
-            repoUrl: "https://github.com/ASPinho/ASPinho.github.io",
-        },
-        {
-            title: "Exploding Kittens setup helper",
-            description: "Tells you which cards to put in the deck for each player count, with card interactions explained in a retro console style.",
-            stack: ["React 18", "TypeScript", "CSS"],
-            screenshot: "/screenshots/exploding-kittens.png",
-            liveUrl: "/game-picker/ek",
-            repoUrl: "https://github.com/ASPinho/ASPinho.github.io",
+            description: "Can't decide what to play on game night? Filter the board game shelf by players, duration and genre, or let the app pick for you.",
+            url: "/game-picker",
         },
     ];
 }

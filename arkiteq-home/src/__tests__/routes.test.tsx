@@ -1,7 +1,7 @@
 import {describe, expect, it} from "vitest";
 import React from "react";
-import {fireEvent, render, screen, within} from "@testing-library/react";
-import {createMemoryRouter, RouterProvider} from "react-router";
+import {fireEvent, render, screen} from "@testing-library/react";
+import {createMemoryRouter, MemoryRouter, RouterProvider} from "react-router";
 import Portfolio from "../routes/portfolio";
 import GameSelection from "../routes/game-selection";
 import ExplodingKittens from "../routes/exploding-kittens";
@@ -11,31 +11,27 @@ function renderAt(path: string) {
         {path: "/", element: <Portfolio/>},
         {path: "resume", element: <Portfolio/>},
         {path: "game-picker", element: <GameSelection/>},
-        {path: "game-picker/ek", element: <ExplodingKittens/>},
     ], {initialEntries: [path]});
     render(<RouterProvider router={router}/>);
     return router;
 }
 
 describe("routes", () => {
-    it("opens the game picker from its project card on the landing page", async () => {
+    it("opens the game picker from the app list on the home page", async () => {
         const router = renderAt("/");
-        const card = screen.getByRole("heading", {name: "Game Picker"}).closest("article")!;
-        fireEvent.click(within(card as HTMLElement).getByRole("link", {name: "Live"}));
+        fireEvent.click(screen.getByRole("link", {name: /Game Picker/}));
         expect(await screen.findByText("Pick a game")).toBeInTheDocument();
         expect(router.state.location.pathname).toBe("/game-picker");
     });
 
     it("shows the landing page on /resume", () => {
         renderAt("/resume");
-        expect(screen.getByRole("heading", {name: "> ls projects/"})).toBeInTheDocument();
+        expect(screen.getByRole("heading", {name: "Apps"})).toBeInTheDocument();
     });
 
-    it("opens the Exploding Kittens page from the game picker", async () => {
-        const router = renderAt("/game-picker");
-        fireEvent.click(screen.getByRole("button", {name: /^Exploding Kittens/}));
-        expect(await screen.findByText("Setting up Kittens")).toBeInTheDocument();
-        expect(router.state.location.pathname).toBe("/game-picker/ek");
+    it("no longer links to the Exploding Kittens helper", () => {
+        renderAt("/");
+        expect(screen.queryByText(/Exploding Kittens/)).not.toBeInTheDocument();
     });
 
     it("does not navigate from a game that has no page yet", () => {
@@ -45,8 +41,9 @@ describe("routes", () => {
         expect(router.state.location.pathname).toBe("/game-picker");
     });
 
+    // The Exploding Kittens page is unrouted but kept as a component reference.
     it("switches between the Exploding Kittens tabs", () => {
-        renderAt("/game-picker/ek");
+        render(<MemoryRouter><ExplodingKittens/></MemoryRouter>);
         expect(screen.getByText("Max Players / Symbol")).toBeInTheDocument();
 
         fireEvent.click(screen.getByText("Card Interactions"));

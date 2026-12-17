@@ -1,6 +1,6 @@
 import {describe, expect, it} from "vitest";
 import {getGames} from "../scripts/games";
-import {getProfile, getProjects} from "../scripts/portfolio";
+import {getApps, getProfile} from "../scripts/portfolio";
 import {getKittensTabs} from "../scripts/kittens";
 
 describe("game library data", () => {
@@ -25,13 +25,11 @@ describe("game library data", () => {
 });
 
 describe("portfolio data", () => {
-    const appRoutes = ["/", "/resume", "/game-picker", "/game-picker/ek", "/ffg"];
+    const appRoutes = ["/", "/resume", "/game-picker", "/ffg"];
 
-    it("only links projects to pages that exist in the app", () => {
-        for (const project of getProjects()) {
-            if (project.liveUrl?.startsWith("/")) {
-                expect(appRoutes).toContain(project.liveUrl);
-            }
+    it("only links apps to pages that exist in the app", () => {
+        for (const app of getApps()) {
+            expect(appRoutes).toContain(app.url);
         }
     });
 

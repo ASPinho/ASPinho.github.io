@@ -1,4 +1,4 @@
-/* Portfolio landing page. Reuses the colour tokens from teriyarki-theme.css.
+/* Home page. Reuses the colour tokens and .retro-console / .app-button from teriyarki-theme.css.
    The body has overflow: hidden in the theme, so this page scrolls itself. */
 
 .portfolio {
@@ -14,13 +14,12 @@
 
 .portfolio > * {
   width: 100%;
-  max-width: 1040px;
+  max-width: 760px;
   box-sizing: border-box;
 }
 
 .portfolio h1,
-.portfolio h2,
-.portfolio h3 {
+.portfolio h2 {
   margin: 0;
   font-weight: 400;
 }
@@ -29,32 +28,26 @@
   line-height: 1.5;
 }
 
-/* ===== Hero ===== */
+/* ===== Intro ===== */
 .portfolio-hero {
   padding: var(--size-xl);
   font-size: var(--font-m);
 }
 
-.hero-prompt {
-  color: var(--main-green-3);
-  margin-bottom: var(--size-s);
-}
-
 .portfolio-hero h1 {
-  font-family: 'Bornneo', 'Changa', sans-serif;
-  font-size: clamp(36px, 6vw, 56px);
+  font-size: var(--font-heading1);
+  font-weight: bold;
   color: var(--main-green-2);
   line-height: 1.1;
 }
 
 .portfolio-hero h2 {
-  font-size: var(--font-heading4);
-  color: var(--main-green-0);
-  margin-top: var(--size-s);
+  font-size: var(--font-l);
+  color: var(--main-green-3);
+  margin-top: var(--size-xs);
 }
 
-.hero-bio {
-  max-width: 680px;
+.hero-intro {
   margin-top: var(--size-l);
   display: flex;
   flex-direction: column;
@@ -68,114 +61,62 @@
   margin-top: var(--size-l);
 }
 
-/* ===== Buttons ===== */
-.portfolio .button {
-  display: inline-block;
-  padding: var(--size-s) var(--size-l);
-  border: solid 2px var(--main-green-1);
-  border-radius: var(--app-border-radius);
-  background-color: var(--main-green-1);
-  color: var(--main-green-9);
+.hero-links .app-button {
+  font-size: var(--font-s);
   text-decoration: none;
-  font-size: var(--font-s);
-  letter-spacing: 1px;
-  transition: background-color 0.15s, color 0.15s;
 }
 
-.portfolio .button.secondary {
-  background-color: transparent;
-  color: var(--main-green-0);
-}
-
-.portfolio .button:hover,
-.portfolio .button:focus-visible {
-  background-color: var(--main-green-2);
-  border-color: var(--main-green-2);
-  color: var(--main-green-9);
-  outline: none;
-}
-
-/* ===== Projects ===== */
-.portfolio-projects > h2 {
-  font-size: var(--font-heading3);
+/* ===== Apps ===== */
+.portfolio-apps > h2 {
+  font-size: var(--font-heading4);
   color: var(--main-green-2);
-  margin-bottom: var(--size-l);
+  margin-bottom: var(--size-m);
 }
 
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: var(--size-l);
-}
-
-.project-card {
-  display: flex;
-  flex-direction: column;
-  border: solid 2px var(--main-green-7);
-  border-radius: var(--app-border-radius);
-  background-color: var(--main-green-8);
-  overflow: hidden;
-}
-
-.project-shot {
-  aspect-ratio: 16 / 10;
-  background-color: var(--main-green-9);
-  border-bottom: solid 2px var(--main-green-7);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--main-green-3);
-  font-size: var(--font-s);
-}
-
-.project-shot img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-  display: block;
-}
-
-.project-body {
-  padding: var(--size-l);
+.app-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: var(--size-m);
-  flex: 1;
 }
 
-.project-body h3 {
-  font-size: var(--font-heading4);
-  color: var(--main-green-0);
+.app-link {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: var(--size-l);
+  row-gap: var(--size-xs);
+  padding: var(--size-l);
+  font-size: var(--font-m);
+  text-decoration: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.project-body p {
-  font-size: var(--font-s);
-  color: var(--gray);
+.app-link:hover,
+.app-link:focus-visible {
+  border-color: var(--main-green-2);
+  box-shadow: var(--app-glow-strong);
+  outline: none;
 }
 
-.project-stack {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--size-xs);
+.app-link__title {
+  font-size: var(--font-l);
+  font-weight: bold;
+  color: var(--main-green-2);
 }
 
-.project-stack li {
-  font-size: var(--font-xs);
-  padding: var(--size-2xs) var(--size-s);
-  border-radius: 999px;
-  background-color: var(--faded-green);
-  border: solid 1px var(--main-green-6);
-  color: var(--main-green-0);
+.app-link__description {
+  grid-column: 1;
+  line-height: 1.4;
 }
 
-.project-links {
-  display: flex;
-  gap: var(--size-s);
-  margin-top: auto;
+.app-link__cta {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  color: var(--main-green-1);
+  font-weight: bold;
 }
 
 /* ===== Footer ===== */
@@ -189,16 +130,8 @@
   padding-bottom: var(--size-l);
 }
 
-/* ===== Work in progress badge ===== */
-.wip-badge {
-  margin-left: var(--size-m);
-  padding: var(--size-2xs) var(--size-s);
-  border: dashed 1px var(--main-green-3);
-  border-radius: 999px;
-  font-size: var(--font-xs);
-  color: var(--main-green-3);
-  letter-spacing: 1px;
-  vertical-align: middle;
+.portfolio-footer a {
+  color: inherit;
 }
 
 @media (max-width: 600px) {
@@ -207,5 +140,12 @@
   }
   .portfolio-hero {
     padding: var(--size-l);
+  }
+  .app-link {
+    grid-template-columns: 1fr;
+  }
+  .app-link__cta {
+    grid-column: 1;
+    grid-row: auto;
   }
 }
