@@ -9,20 +9,17 @@ import {
     filterGames,
     Game,
     GameFilters,
-    getAllGenres,
+    GameTag,
+    formatPlayers,
+    getBggUrl,
     getGames,
     getPlayerRange,
+    getUsedTags,
     hasGamePage,
     pickRandomGame
 } from "../scripts/games";
 
 const DURATION_OPTIONS = [15, 30, 45, 60];
-
-function formatPlayers(game: Game) {
-    return game.minPlayers === game.maxPlayers
-        ? `${game.minPlayers} players`
-        : `${game.minPlayers}–${game.maxPlayers} players`;
-}
 
 function formatDetails(game: Game) {
     return `${formatPlayers(game)} · ~${game.averageDuration} min`;
@@ -31,7 +28,7 @@ function formatDetails(game: Game) {
 function GameSelection () {
 
     const games = useMemo(() => getGames(), []);
-    const genres = useMemo(() => getAllGenres(games), [games]);
+    const tags = useMemo(() => getUsedTags(games), [games]);
     const playerRange = useMemo(() => getPlayerRange(games), [games]);
     const navigate = useNavigate();
 
@@ -39,7 +36,7 @@ function GameSelection () {
     const [picked, setPicked] = useState<Game | null>(null);
 
     const filteredGames = useMemo(() => filterGames(games, filters), [games, filters]);
-    const hasActiveFilters = filters.players !== null || filters.maxDuration !== null || filters.genres.length > 0;
+    const hasActiveFilters = filters.players !== null || filters.maxDuration !== null || filters.tags.length > 0;
 
     const updateFilters = (changes: Partial<GameFilters>) => {
         const next = {...filters, ...changes};
@@ -50,11 +47,11 @@ function GameSelection () {
         }
     };
 
-    const toggleGenre = (genre: string) => {
+    const toggleTag = (tag: GameTag) => {
         updateFilters({
-            genres: filters.genres.includes(genre)
-                ? filters.genres.filter(g => g !== genre)
-                : [...filters.genres, genre]
+            tags: filters.tags.includes(tag)
+                ? filters.tags.filter(t => t !== tag)
+                : [...filters.tags, tag]
         });
     };
 
@@ -108,14 +105,14 @@ function GameSelection () {
                                     </button>}
                             </div>
                         </div>
-                        <div className="game-filters__genres" role="group" aria-label="Genres">
-                            {genres.map(genre => (
+                        <div className="game-filters__genres" role="group" aria-label="Tags">
+                            {tags.map(tag => (
                                 <button
-                                    key={genre}
-                                    className={"genre-chip" + (filters.genres.includes(genre) ? " is-active" : "")}
-                                    aria-pressed={filters.genres.includes(genre)}
-                                    onClick={() => toggleGenre(genre)}>
-                                    {genre}
+                                    key={tag}
+                                    className={"genre-chip" + (filters.tags.includes(tag) ? " is-active" : "")}
+                                    aria-pressed={filters.tags.includes(tag)}
+                                    onClick={() => toggleTag(tag)}>
+                                    {tag}
                                 </button>
                             ))}
                         </div>
@@ -126,13 +123,17 @@ function GameSelection () {
                             <div>
                                 <div className="game-pick__label">You're playing</div>
                                 <div className="game-pick__title">{picked.title}</div>
-                                <div>{formatDetails(picked)} · {picked.genres.join(", ")}</div>
+                                <div>{formatDetails(picked)} · {picked.tags.join(", ")}</div>
                             </div>
                             <div className="game-pick__actions">
                                 {hasGamePage(picked) &&
                                     <button className="app-button" onClick={() => navigate(picked.route)}>
                                         Open setup guide
                                     </button>}
+                                {getBggUrl(picked) &&
+                                    <a className="app-button app-button--secondary" href={getBggUrl(picked)!} target="_blank" rel="noreferrer">
+                                        View on BGG
+                                    </a>}
                                 {filteredGames.length > 1 &&
                                     <button className="app-button app-button--secondary" onClick={pickForMe}>
                                         Pick again
@@ -152,7 +153,8 @@ function GameSelection () {
                                     key={game.route}
                                     label={game.title}
                                     details={formatDetails(game)}
-                                    tags={game.genres}
+                                    tags={game.tags}
+                                    link={getBggUrl(game) ? {href: getBggUrl(game)!, label: "BGG"} : undefined}
                                     highlighted={picked === game}
                                     disabled={!hasGamePage(game)}
                                     disabledNote="Guide coming soon"

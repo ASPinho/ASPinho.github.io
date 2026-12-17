@@ -59,6 +59,8 @@
   --app-glow: inset 0 0 12px var(--main-green-1);
   --app-glow-strong: inset 0 0 16px var(--main-green-2), 0 0 12px var(--main-green-2);
   --view-width-padding: 720px;
+  /* Content column width: wide screens keep the side margins, mid-size screens never go below 680px. */
+  --view-width: max(calc(100vw - var(--view-width-padding)), min(680px, calc(100vw - 2 * var(--size-l))));
 }
 
 html {
@@ -222,7 +224,7 @@ p {
   text-align: center;
   font-size: 1.2em;
   letter-spacing: 1px;
-  width: calc(100vw - var(--view-width-padding));
+  width: var(--view-width);
 }
 
 #header-content {
@@ -239,7 +241,7 @@ p {
 
 #main-content {
   width: 100%;
-  max-width: calc(100vw - var(--view-width-padding));
+  max-width: var(--view-width);
   margin: 122px auto 0;
   display: flex;
   flex-direction: column;
@@ -264,6 +266,33 @@ p {
 
 #content-title-bar > div {
   flex: 1;
+}
+
+/*====== Scrollbars ======*/
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--main-green-6) var(--main-green-9);
+}
+
+/* Older WebKit/Blink without scrollbar-color support */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--main-green-9);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--main-green-6);
+  border: 2px solid var(--main-green-9);
+  border-radius: var(--app-border-radius);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--main-green-1);
 }
 
 #page-content {
@@ -565,6 +594,12 @@ p {
   border: dashed 1px var(--main-green-3);
   border-radius: var(--app-border-radius);
   padding: 0 var(--size-s);
+}
+
+.game-card__link {
+  font-size: 0.55em;
+  color: var(--main-green-2);
+  cursor: pointer;
 }
 
 .game-card__note {
