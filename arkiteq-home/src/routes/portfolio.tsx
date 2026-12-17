@@ -33,7 +33,6 @@ function Portfolio() {
                             <Link to={app.url} className="app-link retro-console">
                                 <span className="app-link__title">{app.title}</span>
                                 <span className="app-link__description">{app.description}</span>
-                                <span className="app-link__cta" aria-hidden="true">Open &gt;</span>
                             </Link>
                         </li>
                     ))}
