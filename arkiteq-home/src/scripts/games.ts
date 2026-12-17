@@ -42,7 +42,7 @@ export function getGames() {
     // Rebuilt from André's shelves (17 Dec 2026). Expansions that need a base game are left out,
     // except Ticket to Ride: Japan, which plays as its own variant.
     const games : Game[] = [
-        {title: "The Lord of the Rings", subtitle: "Fate of the Fellowship", tags: ["Cooperative", "Pandemic"], averageDuration: 90, minPlayers: 1, maxPlayers: 5, bggId: 436217, weight: 3.00, route: "fate-of-the-fellowship"},
+        {title: "Fate of the Fellowship", tags: ["Cooperative", "Pandemic"], averageDuration: 90, minPlayers: 1, maxPlayers: 5, bggId: 436217, weight: 3.00, route: "fate-of-the-fellowship"},
         {title: "The Hobbit", subtitle: "There and Back Again", tags: ["Competitive", "Victory points"], averageDuration: 45, minPlayers: 1, maxPlayers: 4, bggId: 436215, weight: 2.20, route: "hobbit-there-and-back-again"},
         {title: "The Lord of the Rings", subtitle: "The Card Game", tags: ["Cooperative", "Card Game", "Campaign"], averageDuration: 90, minPlayers: 1, maxPlayers: 4, bggId: 349067, weight: 3.60, route: "lotr-lcg"},
         {title: "The Lord of the Rings", subtitle: "Duel for Middle-earth", tags: ["Competitive"], averageDuration: 30, minPlayers: 2, maxPlayers: 2, bggId: 421006, weight: 2.10, route: "lotr-duel"},
