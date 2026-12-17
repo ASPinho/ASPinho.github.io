@@ -1,4 +1,4 @@
-import React, {useMemo, useRef, useState} from "react";
+import React, {useEffect, useMemo, useRef, useState} from "react";
 import {toBlob} from "html-to-image";
 import DefaultLayout from "../components/layouts/default-layout";
 import {Dial, DialOption, LED_COUNT, LedStrip, Lever, LitButton, Paddle, PlateButton, SmallPlateButton} from "../components/picker-controls";
@@ -70,12 +70,65 @@ async function shareOrDownload(blob: Blob, fileName: string) {
     URL.revokeObjectURL(url);
 }
 
+/** Phone landscape: the media query that switches the panel to its wide, low layout. */
+const PHONE_LANDSCAPE = "(orientation: landscape) and (max-height: 500px)";
+
+/**
+ * In phone landscape the visible height can be far smaller than the panel (e.g. Firefox's
+ * bottom address bar), so the panel is scaled down to fit the height the browser shows.
+ */
+function useFitPanelToHeight(panelRef: React.RefObject<HTMLDivElement | null>) {
+    useEffect(() => {
+        const panel = panelRef.current;
+        if (!panel || typeof window.matchMedia !== "function") return;
+        const query = window.matchMedia(PHONE_LANDSCAPE);
+        const fit = () => {
+            panel.style.removeProperty("--picker-zoom");
+            if (!query.matches) return;
+            const visible = window.visualViewport?.height ?? window.innerHeight;
+            const top = panel.getBoundingClientRect().top + window.scrollY;
+            const available = visible - top - 8;
+            const natural = panel.offsetHeight;
+            if (natural > 0 && available < natural) {
+                // Scaling down widens the columns, which can make the panel taller: settle in a few steps.
+                let zoom = available / natural;
+                for (let step = 0; step < 3; step++) {
+                    panel.style.setProperty("--picker-zoom", String(zoom));
+                    const shown = panel.offsetHeight * zoom;
+                    if (shown <= available) break;
+                    zoom *= available / shown;
+                }
+                panel.style.setProperty("--picker-zoom", String(Math.max(0.6, zoom)));
+            }
+        };
+        fit();
+        // Fit again when the content changes height, e.g. once the web font has loaded.
+        let lastHeight = panel.offsetHeight;
+        const observer = typeof ResizeObserver === "function" ? new ResizeObserver(() => {
+            if (Math.abs(panel.offsetHeight - lastHeight) < 3) return;
+            fit();
+            lastHeight = panel.offsetHeight;
+        }) : null;
+        observer?.observe(panel);
+        query.addEventListener?.("change", fit);
+        window.addEventListener("resize", fit);
+        window.visualViewport?.addEventListener("resize", fit);
+        return () => {
+            observer?.disconnect();
+            query.removeEventListener?.("change", fit);
+            window.removeEventListener("resize", fit);
+            window.visualViewport?.removeEventListener("resize", fit);
+        };
+    }, [panelRef]);
+}
+
 function GamePicker() {
     const games = useMemo(() => getGames(), []);
     const [filters, setFilters] = useState<PickerFilters>(DEFAULT_PICKER_FILTERS);
     const [position, setPosition] = useState(0);
     const [saving, setSaving] = useState(false);
     const panelRef = useRef<HTMLDivElement>(null);
+    useFitPanelToHeight(panelRef);
 
     // In neutral (nothing set yet) there are no results to browse.
     const neutral = isNeutral(filters);
