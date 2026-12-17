@@ -6,6 +6,7 @@ import {
     DEFAULT_PICKER_FILTERS,
     formatGameMode,
     GameMode,
+    WeightBand,
     GameTag,
     getDisplayTags,
     getGames,
@@ -33,6 +34,13 @@ const MODE_OPTIONS: DialOption<GameMode>[] = [
     {label: "Coop", value: "coop"},
     {label: "Both", value: "both"},
     {label: "Comp", value: "comp"},
+];
+
+const WEIGHT_OPTIONS: DialOption<WeightBand>[] = [
+    {label: "Any", value: "any"},
+    {label: "Light", value: "light"},
+    {label: "Medium", value: "medium"},
+    {label: "Heavy", value: "heavy"},
 ];
 
 /** Tag buttons, in panel order, with the short code printed on each button. */
@@ -190,7 +198,7 @@ function GamePicker() {
     [games, filters]);
 
     // Dial and lever positions that would leave no games are greyed out too (the current one never is).
-    const withAvailability = <K extends "players" | "maxDuration" | "mode">(
+    const withAvailability = <K extends "players" | "maxDuration" | "mode" | "weight">(
         key: K, options: DialOption<PickerFilters[K]>[],
     ) => options.map(option => ({
         ...option,
@@ -200,6 +208,7 @@ function GamePicker() {
     const playerOptions = useMemo(() => withAvailability("players", PLAYER_OPTIONS), [games, filters]);
     const durationOptions = useMemo(() => withAvailability("maxDuration", DURATION_OPTIONS), [games, filters]);
     const modeOptions = useMemo(() => withAvailability("mode", MODE_OPTIONS), [games, filters]);
+    const weightOptions = useMemo(() => withAvailability("weight", WEIGHT_OPTIONS), [games, filters]);
 
     const tagButton = ({tag, code}: {tag: GameTag; code: string}) => (
         <LitButton key={tag} code={code} label={tag} active={filters.tags.includes(tag)}
@@ -257,6 +266,8 @@ function GamePicker() {
                     <div className="picker-panel__mode">
                         <Lever label="Mode" options={modeOptions} value={filters.mode}
                                onChange={mode => updateFilters({mode})}/>
+                        <Lever label="Weight" className="picker-lever--weight" options={weightOptions}
+                               value={filters.weight} onChange={weight => updateFilters({weight})}/>
                         <div className="picker-reset">
                             <SmallPlateButton label="RESET" title="Reset all settings" disabled={neutral}
                                               onClick={() => { setFilters(DEFAULT_PICKER_FILTERS); setPosition(0); }}/>

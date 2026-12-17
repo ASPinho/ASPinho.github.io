@@ -170,3 +170,16 @@ describe("Game Picker incompatible dial positions", () => {
         expect(radios.find(r => r.getAttribute("aria-checked") === "true")!.disabled).toBe(false);
     });
 });
+
+describe("matchesWeight", () => {
+    it("places games in BGG weight bands and leaves unknown weights out of any band", async () => {
+        const {matchesWeight} = await import("../scripts/games");
+        const game = (weight?: number) => ({title: "X", tags: [], averageDuration: 30, minPlayers: 1, maxPlayers: 4, route: "x", weight});
+        expect(matchesWeight(game(1.5), "light")).toBe(true);
+        expect(matchesWeight(game(2), "medium")).toBe(true);
+        expect(matchesWeight(game(2.99), "heavy")).toBe(false);
+        expect(matchesWeight(game(3), "heavy")).toBe(true);
+        expect(matchesWeight(game(), "light")).toBe(false);
+        expect(matchesWeight(game(), "any")).toBe(true);
+    });
+});
