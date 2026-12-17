@@ -1,0 +1,174 @@
+import React, {useMemo, useRef, useState} from "react";
+import {toBlob} from "html-to-image";
+import DefaultLayout from "../components/layouts/default-layout";
+import {Dial, DialOption, LED_COUNT, LedStrip, Lever, LitButton, Paddle, PlateButton} from "../components/picker-controls";
+import {
+    DEFAULT_PICKER_FILTERS,
+    formatGameMode,
+    GameMode,
+    GameTag,
+    getGames,
+    getLitLeds,
+    pickGames,
+    PickerFilters,
+} from "../scripts/games";
+import "../styles/game-picker.css";
+
+const PLAYER_OPTIONS: DialOption<number | null>[] = [
+    {label: "Any", value: null},
+    ...[1, 2, 3, 4, 5, 6, 7].map(n => ({label: `${n}`, value: n})),
+    {label: "8+", value: 8},
+];
+
+const DURATION_OPTIONS: DialOption<number | null>[] = [
+    {label: "Any", value: null},
+    ...[30, 45, 60, 90, 120, 180].map(n => ({label: `≤${n}`, value: n})),
+];
+
+const MODE_OPTIONS: DialOption<GameMode>[] = [
+    {label: "Coop", value: "coop"},
+    {label: "Both", value: "both"},
+    {label: "Comp", value: "comp"},
+];
+
+/** Tag buttons, in panel order, with the short code printed on each button. */
+const TAG_BUTTONS: {tag: GameTag; code: string}[] = [
+    {tag: "Card Game", code: "CRD"},
+    {tag: "Bluffing", code: "BLF"},
+    {tag: "Deduction", code: "DED"},
+    {tag: "Campaign", code: "CMP"},
+    {tag: "Party", code: "PTY"},
+    {tag: "Pandemic", code: "PAN"},
+    {tag: "Trick Taking", code: "TRK"},
+    {tag: "Victory points", code: "VP"},
+];
+
+function slugify(text: string) {
+    return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
+
+/** Shares the image where the device can (WhatsApp on phones), otherwise downloads it. */
+async function shareOrDownload(blob: Blob, fileName: string) {
+    const file = new File([blob], fileName, {type: "image/png"});
+    if (navigator.canShare?.({files: [file]})) {
+        try {
+            await navigator.share({files: [file], title: "Game Picker"});
+            return;
+        } catch (error) {
+            if ((error as DOMException).name === "AbortError") return;
+        }
+    }
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = fileName;
+    link.click();
+    URL.revokeObjectURL(url);
+}
+
+function GamePicker() {
+    const games = useMemo(() => getGames(), []);
+    const [filters, setFilters] = useState<PickerFilters>(DEFAULT_PICKER_FILTERS);
+    const [position, setPosition] = useState(0);
+    const [saving, setSaving] = useState(false);
+    const panelRef = useRef<HTMLDivElement>(null);
+
+    const results = useMemo(() => pickGames(games, filters), [games, filters]);
+    const current = results[position];
+
+    const updateFilters = (changes: Partial<PickerFilters>) => {
+        setFilters({...filters, ...changes});
+        setPosition(0);
+    };
+
+    const toggleTag = (tag: GameTag) => updateFilters({
+        tags: filters.tags.includes(tag) ? filters.tags.filter(t => t !== tag) : [...filters.tags, tag],
+    });
+
+    const savePanel = async () => {
+        const panel = panelRef.current;
+        if (!panel || !current) return;
+        setSaving(true);
+        panel.classList.add("is-exporting");
+        try {
+            const blob = await toBlob(panel, {
+                pixelRatio: 2,
+                backgroundColor: "#04211A",
+                // The image shows the pick, not the controls used to browse and save it.
+                filter: node => !(node instanceof HTMLElement && node.classList.contains("picker-actions")),
+            });
+            if (blob) {
+                await shareOrDownload(blob, `game-picker-${slugify(current.title + " " + (current.subtitle ?? ""))}.png`);
+            }
+        } finally {
+            panel.classList.remove("is-exporting");
+            setSaving(false);
+        }
+    };
+
+    const tagButton = ({tag, code}: {tag: GameTag; code: string}) => (
+        <LitButton key={tag} code={code} label={tag} active={filters.tags.includes(tag)} onClick={() => toggleTag(tag)}/>
+    );
+
+    return (
+        <DefaultLayout pageTitle={"Game Picker"} hasBackNavigation={true}>
+            <div className="game-picker">
+                <div className="picker-panel" ref={panelRef}>
+                    <span className="picker-bolt picker-bolt--tl"/><span className="picker-bolt picker-bolt--tr"/>
+                    <span className="picker-bolt picker-bolt--bl"/><span className="picker-bolt picker-bolt--br"/>
+
+                    <div className="picker-panel__leds">
+                        <LedStrip lit={getLitLeds(current ? position + 1 : 0, results.length, LED_COUNT)}/>
+                    </div>
+
+                    <div className="picker-display" aria-live="polite">
+                        <span className="picker-display__count">
+                            {results.length > 0 ? `Match ${position + 1} / ${results.length}` : "Match 0 / 0"}
+                        </span>
+                        {current && <span className="picker-display__mode">{formatGameMode(current)}</span>}
+                        {current
+                            ? <>
+                                <div className="picker-display__name">{current.title}</div>
+                                {current.subtitle && <div className="picker-display__subtitle">{current.subtitle}</div>}
+                                <div className="picker-display__duration">~{current.averageDuration} min</div>
+                              </>
+                            : <>
+                                <div className="picker-display__name">No match</div>
+                                <div className="picker-display__duration">Try other settings</div>
+                              </>}
+                    </div>
+
+                    <div className="picker-panel__players">
+                        <Dial label="Players" options={PLAYER_OPTIONS} value={filters.players}
+                              onChange={players => updateFilters({players})}/>
+                    </div>
+                    <div className="picker-panel__mode">
+                        <Lever label="Mode" options={MODE_OPTIONS} value={filters.mode}
+                               onChange={mode => updateFilters({mode})}/>
+                    </div>
+                    <div className="picker-panel__duration">
+                        <Dial label="Max minutes" options={DURATION_OPTIONS} value={filters.maxDuration}
+                              onChange={maxDuration => updateFilters({maxDuration})}/>
+                    </div>
+
+                    <div className="picker-tags" role="group" aria-label="Tags">
+                        <div className="picker-tags__group picker-tags__group--a">{TAG_BUTTONS.slice(0, 4).map(tagButton)}</div>
+                        <div className="picker-tags__group picker-tags__group--b">{TAG_BUTTONS.slice(4).map(tagButton)}</div>
+                    </div>
+
+                    <div className="picker-actions">
+                        <Paddle side="left" label="PREV" title="Previous game" disabled={position === 0}
+                                onClick={() => setPosition(position - 1)}/>
+                        <PlateButton label="PICK" title="Save this pick as an image" disabled={!current || saving} onClick={savePanel}/>
+                        <Paddle side="right" label="NEXT" title="Next game" disabled={position >= results.length - 1}
+                                onClick={() => setPosition(position + 1)}/>
+                    </div>
+
+                    <div className="picker-export-only">arkiteq.dev // game picker</div>
+                </div>
+            </div>
+        </DefaultLayout>
+    );
+}
+
+export default GamePicker;

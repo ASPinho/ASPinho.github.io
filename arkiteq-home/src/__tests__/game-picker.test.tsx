@@ -1,0 +1,100 @@
+import {describe, expect, it} from "vitest";
+import React from "react";
+import {fireEvent, render, screen, within} from "@testing-library/react";
+import {MemoryRouter} from "react-router";
+import GamePicker from "../routes/game-picker";
+import {
+    DEFAULT_PICKER_FILTERS,
+    formatGameMode,
+    Game,
+    getLitLeds,
+    getMatchScore,
+    pickGames,
+} from "../scripts/games";
+
+const game = (title: string, tags: Game["tags"], extra: Partial<Game> = {}): Game => ({
+    title, tags, averageDuration: 60, minPlayers: 1, maxPlayers: 4, route: title, ...extra,
+});
+
+describe("pickGames", () => {
+    const games = [
+        game("Zeta", ["Cooperative", "Card Game"]),
+        game("Alpha", ["Competitive", "Card Game", "Deduction"]),
+        game("Beta", ["Cooperative", "Competitive", "Deduction"]),
+        game("Gamma", []),
+    ];
+
+    it("keeps every game in Both mode, sorted alphabetically when nothing is chosen", () => {
+        expect(pickGames(games, DEFAULT_PICKER_FILTERS).map(g => g.title)).toEqual(["Alpha", "Beta", "Gamma", "Zeta"]);
+    });
+
+    it("filters by mode, keeping games that are both coop and competitive", () => {
+        expect(pickGames(games, {...DEFAULT_PICKER_FILTERS, mode: "coop"}).map(g => g.title)).toEqual(["Beta", "Zeta"]);
+        expect(pickGames(games, {...DEFAULT_PICKER_FILTERS, mode: "comp"}).map(g => g.title)).toEqual(["Alpha", "Beta"]);
+    });
+
+    it("puts games matching more of the chosen tags first", () => {
+        const filters = {...DEFAULT_PICKER_FILTERS, tags: ["Card Game", "Deduction"] as Game["tags"]};
+        expect(pickGames(games, filters).map(g => g.title)).toEqual(["Alpha", "Beta", "Zeta"]);
+    });
+
+    it("scores a BGG Best player count", () => {
+        const best = game("Best", [], {bestPlayers: [3]});
+        expect(getMatchScore(best, {...DEFAULT_PICKER_FILTERS, players: 3})).toBe(1);
+        expect(getMatchScore(best, {...DEFAULT_PICKER_FILTERS, players: 2})).toBe(0);
+    });
+});
+
+describe("picker display helpers", () => {
+    it("names the game's own mode", () => {
+        expect(formatGameMode(game("A", ["Cooperative", "Competitive"]))).toBe("Coop / Comp");
+        expect(formatGameMode(game("B", ["Cooperative"]))).toBe("Coop");
+        expect(formatGameMode(game("C", ["Competitive"]))).toBe("Comp");
+        expect(formatGameMode(game("D", []))).toBe("");
+    });
+
+    it("lights LEDs by position in the results", () => {
+        expect(getLitLeds(0, 0, 15)).toBe(0);
+        expect(getLitLeds(1, 63, 15)).toBe(1);
+        expect(getLitLeds(4, 9, 15)).toBe(7);
+        expect(getLitLeds(9, 9, 15)).toBe(15);
+    });
+});
+
+describe("Game Picker page", () => {
+    const renderPicker = () => render(<MemoryRouter><GamePicker/></MemoryRouter>);
+
+    it("shows one game at a time and browses with the paddles", () => {
+        renderPicker();
+        expect(screen.getByText(/^Match 1 \/ \d+$/)).toBeInTheDocument();
+        expect(screen.getByRole("button", {name: "Previous game"})).toBeDisabled();
+        fireEvent.click(screen.getByRole("button", {name: "Next game"}));
+        expect(screen.getByText(/^Match 2 \/ \d+$/)).toBeInTheDocument();
+    });
+
+    it("always has exactly one mode selected", () => {
+        renderPicker();
+        const mode = screen.getByRole("radiogroup", {name: "Mode"});
+        fireEvent.click(within(mode).getByRole("radio", {name: "Coop"}));
+        expect(within(mode).getAllByRole("radio").filter(r => r.getAttribute("aria-checked") === "true")).toHaveLength(1);
+        expect(within(mode).getByRole("radio", {name: "Coop"})).toHaveAttribute("aria-checked", "true");
+    });
+
+    it("narrows the results with the dials and returns to the first match", () => {
+        renderPicker();
+        const total = () => Number(screen.getByText(/^Match \d+ \/ \d+$/).textContent!.split("/ ")[1]);
+        const before = total();
+        fireEvent.click(screen.getByRole("button", {name: "Next game"}));
+        const duration = screen.getByRole("radiogroup", {name: "Max minutes"});
+        fireEvent.click(within(duration).getByRole("radio", {name: "≤30"}));
+        expect(total()).toBeLessThan(before);
+        expect(screen.getByText(/^Match 1 \//)).toBeInTheDocument();
+    });
+
+    it("toggles tag buttons", () => {
+        renderPicker();
+        const button = screen.getByRole("button", {name: "Deduction"});
+        fireEvent.click(button);
+        expect(button).toHaveAttribute("aria-pressed", "true");
+    });
+});

@@ -193,3 +193,70 @@ export function getPlayerRange(games: Game[]) {
         max: Math.max(...games.map(game => game.maxPlayers)),
     };
 }
+
+/*====== Game Picker ======*/
+
+/** Coop/competitive switch on the Game Picker. "both" lets every game through. */
+export type GameMode = "coop" | "both" | "comp";
+
+/** Tags offered as buttons on the Game Picker; coop/competitive has its own switch. */
+export const PICKER_TAGS = GAME_TAGS.filter(tag => tag !== "Cooperative" && tag !== "Competitive");
+
+export interface PickerFilters {
+    players: number | null;
+    maxDuration: number | null;
+    mode: GameMode;
+    tags: GameTag[];
+}
+
+export const DEFAULT_PICKER_FILTERS: PickerFilters = { players: null, maxDuration: null, mode: "both", tags: [] };
+
+export function matchesMode(game: Game, mode: GameMode) {
+    if (mode === "coop") return game.tags.includes("Cooperative");
+    if (mode === "comp") return game.tags.includes("Competitive");
+    return true;
+}
+
+/**
+ * How well a game fits the picker filters: one point per chosen tag it has,
+ * plus one when the chosen player count is a BGG "Best" count.
+ */
+export function getMatchScore(game: Game, filters: PickerFilters) {
+    let score = game.tags.filter(tag => filters.tags.includes(tag)).length;
+    if (filters.players !== null && game.bestPlayers?.includes(filters.players)) {
+        score += 1;
+    }
+    return score;
+}
+
+function fullTitle(game: Game) {
+    return game.subtitle ? `${game.title}: ${game.subtitle}` : game.title;
+}
+
+/**
+ * Games that pass the picker filters, best match first, then alphabetical.
+ * Players, duration and mode must match; tags need at least one hit (as in the library).
+ */
+export function pickGames(games: Game[], filters: PickerFilters) {
+    return filterGames(games, { players: filters.players, maxDuration: filters.maxDuration, tags: filters.tags })
+        .filter(game => matchesMode(game, filters.mode))
+        .map(game => ({ game, score: getMatchScore(game, filters) }))
+        .sort((a, b) => b.score - a.score || fullTitle(a.game).localeCompare(fullTitle(b.game)))
+        .map(({ game }) => game);
+}
+
+/** "Coop", "Comp", "Coop / Comp" for games that support both, or "" for neither. */
+export function formatGameMode(game: Game) {
+    const coop = game.tags.includes("Cooperative");
+    const comp = game.tags.includes("Competitive");
+    if (coop && comp) return "Coop / Comp";
+    if (coop) return "Coop";
+    if (comp) return "Comp";
+    return "";
+}
+
+/** LEDs lit for the current match: progress through the results, at least one when there is a match. */
+export function getLitLeds(position: number, total: number, ledCount: number) {
+    if (total <= 0 || position <= 0) return 0;
+    return Math.max(1, Math.round(position / total * ledCount));
+}

@@ -6,12 +6,17 @@ import './styles/teriyarki-theme.css';
 import './styles/flex-rules.css'
 import Portfolio from './routes/portfolio';
 import GameLibrary from "./routes/game-library";
+import GamePicker from "./routes/game-picker";
 import Ffg from "./routes/ffg";
 
 const router = createBrowserRouter([
     {
         path: "game-library",
         element: <GameLibrary />
+    },
+    {
+        path: "game-picker",
+        element: <GamePicker />
     },
     {
         path: "ffg",

@@ -1,0 +1,579 @@
+/*====== Game Picker ======*/
+/* A flat, retro take on a racing steering wheel. Approved with André, 17 Dec 2026. */
+
+#main-content:has(> .game-picker) {
+  margin-top: 96px;
+  overflow-y: auto;
+}
+
+.game-picker {
+  --dial-size: 190px;
+  --dial-font: 14px;
+  --lit-size: 52px;
+  --picker-dim: #072a1f;
+  display: flex;
+  justify-content: center;
+  padding: var(--size-2xs) var(--size-2xs) var(--size-l);
+}
+
+.picker-panel {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  box-sizing: border-box;
+  padding: 26px 40px 30px;
+  border: var(--app-border-width) solid var(--main-green-1);
+  border-radius: var(--app-border-radius);
+  box-shadow: var(--app-glow);
+  background: linear-gradient(#062a20, var(--main-green-9));
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-areas:
+    "leds leds leds"
+    "display display display"
+    "players mode duration"
+    "tags tags tags"
+    "actions actions actions"
+    "export export export";
+  align-items: center;
+  row-gap: 22px;
+}
+
+.picker-panel button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.picker-panel button:focus-visible {
+  outline: 2px dashed var(--main-green-2);
+  outline-offset: 3px;
+}
+
+.picker-bolt {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #0d3326;
+  border: 2px solid var(--main-green-8);
+  box-sizing: border-box;
+}
+.picker-bolt--tl { top: 10px; left: 10px; }
+.picker-bolt--tr { top: 10px; right: 10px; }
+.picker-bolt--bl { bottom: 10px; left: 10px; }
+.picker-bolt--br { bottom: 10px; right: 10px; }
+
+.picker-caption {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--main-green-3);
+  text-align: center;
+}
+
+/*=== LEDs ===*/
+.picker-panel__leds { grid-area: leds; margin-bottom: -12px; }
+
+.picker-leds {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+}
+
+.picker-led {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--led) 35%, transparent);
+  background: color-mix(in srgb, var(--led) 14%, transparent);
+  box-sizing: border-box;
+}
+
+.picker-led.is-on {
+  background: var(--led);
+  border-color: var(--led);
+  box-shadow: 0 0 5px color-mix(in srgb, var(--led) 60%, transparent);
+}
+
+.picker-led.is-current {
+  box-shadow: 0 0 6px var(--led);
+}
+
+/*=== Display ===*/
+.picker-display {
+  grid-area: display;
+  position: relative;
+  min-height: 170px;
+  box-sizing: border-box;
+  padding: 30px 22px 18px;
+  background: #020f0b;
+  border: 3px solid var(--main-green-8);
+  border-radius: var(--app-border-radius);
+  box-shadow: inset 0 0 24px rgba(135, 208, 108, .25);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  overflow: hidden;
+}
+
+/* Scanlines */
+.picker-display::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .18) 0 2px, transparent 2px 4px);
+  pointer-events: none;
+}
+
+.picker-display__count,
+.picker-display__mode {
+  position: absolute;
+  top: 8px;
+  font-size: 13px;
+  color: var(--main-green-3);
+  letter-spacing: .1em;
+}
+.picker-display__count { left: 12px; }
+.picker-display__mode { right: 12px; }
+
+.picker-display__name {
+  font-size: clamp(24px, 4vw, 40px);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--main-green-2);
+  text-shadow: 0 0 6px rgba(189, 255, 63, .35);
+}
+
+.picker-display__subtitle {
+  font-size: 16px;
+  color: var(--main-green-4);
+}
+
+.picker-display__duration {
+  margin-top: 4px;
+  font-size: 22px;
+  color: var(--main-green-1);
+}
+
+/*=== Dials ===*/
+.picker-panel__players { grid-area: players; justify-self: start; }
+.picker-panel__duration { grid-area: duration; justify-self: end; }
+.picker-panel__mode { grid-area: mode; }
+
+.picker-dial {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.picker-dial__face {
+  position: relative;
+  width: var(--dial-size);
+  height: var(--dial-size);
+}
+
+.picker-dial__label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 2px 3px;
+  border: 0;
+  background: none;
+  color: var(--main-green-3);
+  font-size: var(--dial-font);
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.picker-dial__label.is-active,
+.picker-dial__label:hover {
+  color: var(--main-green-2);
+}
+
+.picker-dial__tick {
+  position: absolute;
+  width: 3px;
+  height: 9px;
+  background: var(--main-green-7);
+}
+
+.picker-dial__tick.is-active {
+  background: var(--main-green-2);
+}
+
+.picker-dial__knob {
+  position: absolute;
+  inset: 27%;
+  border-radius: 50%;
+  border: 3px solid var(--main-green-1);
+  background: #0a3326;
+  padding: 0;
+}
+
+.picker-dial__pointer {
+  position: absolute;
+  left: 50%;
+  top: 6%;
+  width: 5px;
+  height: 34%;
+  margin-left: -2.5px;
+  border-radius: 2px;
+  background: var(--main-green-2);
+  /* Rotate around the centre of the knob. */
+  transform-origin: 50% 129.4%;
+  transition: transform .15s ease-out;
+}
+
+/*=== Lever ===*/
+.picker-lever {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.picker-lever__track {
+  position: relative;
+  width: 220px;
+  height: 44px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 3px solid var(--main-green-1);
+  border-radius: var(--app-border-radius);
+  background: #031711;
+  box-shadow: var(--app-glow);
+}
+
+.picker-lever__slot {
+  position: relative;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+/* Detent mark */
+.picker-lever__slot::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 14px;
+  margin: -7px 0 0 -2px;
+  border-radius: 1px;
+  background: var(--main-green-7);
+}
+
+.picker-lever__thumb {
+  position: absolute;
+  top: 50%;
+  width: 62px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+  border-radius: 2px;
+  background: var(--main-green-2);
+  pointer-events: none;
+  transition: left .15s ease-out;
+}
+
+.picker-lever__labels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 220px;
+}
+
+.picker-lever__labels button {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--main-green-3);
+}
+
+.picker-lever__labels button.is-active {
+  color: var(--main-green-2);
+}
+
+/*=== Tag buttons ===*/
+.picker-tags {
+  grid-area: tags;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 20px;
+  border-top: 2px dashed var(--main-green-8);
+}
+
+.picker-tags__group {
+  display: contents;
+}
+
+.picker-lit {
+  width: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+.picker-lit__cap {
+  width: var(--lit-size);
+  height: var(--lit-size);
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 3px solid var(--main-green-7);
+  background: var(--picker-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--main-green-3);
+}
+
+.picker-lit:hover .picker-lit__cap {
+  border-color: var(--main-green-3);
+}
+
+.picker-lit.is-active .picker-lit__cap {
+  background: var(--main-green-2);
+  border-color: var(--main-green-2);
+  color: #05210f;
+  box-shadow: 0 0 6px rgba(189, 255, 63, .35);
+}
+
+.picker-lit__label {
+  font-size: 12px;
+  line-height: 1.1;
+  letter-spacing: .06em;
+  color: var(--main-green-4);
+  text-align: center;
+}
+
+/*=== Paddles and PICK ===*/
+.picker-actions {
+  grid-area: actions;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+}
+
+.picker-paddle,
+.picker-plate {
+  border: 0;
+  background: none;
+  padding: 0;
+  display: block;
+}
+
+.picker-paddle svg { width: 84px; height: 56px; display: block; }
+.picker-plate svg { width: 128px; height: 66px; display: block; }
+
+.picker-paddle path,
+.picker-plate path {
+  fill: var(--picker-dim);
+  stroke: var(--main-green-1);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.picker-paddle circle,
+.picker-plate circle {
+  fill: var(--main-green-8);
+}
+
+.picker-paddle text {
+  font-family: 'Changa', sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: .14em;
+  fill: var(--main-green-3);
+}
+
+.picker-plate text {
+  font-family: 'Changa', sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: .2em;
+  fill: var(--main-green-2);
+}
+
+.picker-paddle:not(:disabled):hover path,
+.picker-plate:not(:disabled):hover path {
+  fill: #0d3a2b;
+}
+
+.picker-paddle:not(:disabled):active svg,
+.picker-plate:not(:disabled):active svg {
+  transform: translateY(1px);
+}
+
+.picker-paddle:disabled,
+.picker-plate:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+/*=== Shared image ===*/
+.picker-export-only {
+  grid-area: export;
+  display: none;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--main-green-3);
+}
+
+.picker-panel.is-exporting .picker-export-only {
+  display: block;
+}
+
+/*=== Phone, portrait ===*/
+@media (max-width: 599px) {
+  #main-content:has(> .game-picker) {
+    margin-top: 72px;
+  }
+
+  .game-picker {
+    --dial-size: 150px;
+    --dial-font: 12px;
+    --lit-size: 46px;
+  }
+
+  .picker-panel {
+    padding: 16px 14px;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "leds leds"
+      "display display"
+      "mode mode"
+      "players duration"
+      "tags tags"
+      "actions actions"
+      "export export";
+    row-gap: 16px;
+  }
+
+  .picker-panel__players,
+  .picker-panel__duration {
+    justify-self: center;
+  }
+
+  .picker-panel__leds { margin-bottom: -8px; }
+  .picker-leds { gap: 5px; }
+  .picker-led { width: 10px; height: 10px; }
+
+  .picker-display { min-height: 140px; padding: 30px 12px 12px; }
+  .picker-display__name { font-size: 28px; }
+  .picker-display__duration { font-size: 20px; }
+
+  .picker-tags {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .picker-tags__group {
+    display: flex;
+    gap: 0;
+  }
+
+  .picker-lit { width: 78px; }
+
+  .picker-actions { gap: 12px; }
+}
+
+/*=== Phone, landscape: laid out like the wheel itself, without the page header ===*/
+@media (orientation: landscape) and (max-height: 500px) {
+  #root:has(.game-picker) #header {
+    display: none;
+  }
+
+  #root:has(.game-picker) #main-content {
+    --view-width: calc(100vw - 2 * var(--size-s));
+    margin-top: var(--size-s);
+  }
+
+  .game-picker {
+    --dial-size: 118px;
+    --dial-font: 10px;
+    --lit-size: 38px;
+    padding-bottom: var(--size-s);
+  }
+
+  .picker-panel {
+    max-width: none;
+    padding: 8px 16px;
+    grid-template-columns: minmax(180px, 1fr) minmax(0, 2.2fr) minmax(180px, 1fr);
+    grid-template-areas:
+      "players leds duration"
+      "players display duration"
+      "tags-a mode tags-b"
+      "tags-a actions tags-b"
+      "export export export";
+    column-gap: 10px;
+    row-gap: 6px;
+  }
+
+  .picker-panel__players,
+  .picker-panel__duration {
+    justify-self: center;
+  }
+
+  .picker-panel__leds { margin-bottom: 0; }
+  .picker-leds { gap: 6px; }
+  .picker-led { width: 10px; height: 10px; }
+
+  .picker-display { min-height: 96px; padding: 22px 12px 8px; }
+  .picker-display__count, .picker-display__mode { font-size: 11px; top: 5px; }
+  .picker-display__name { font-size: 26px; }
+  .picker-display__subtitle { font-size: 13px; }
+  .picker-display__duration { font-size: 16px; margin-top: 0; }
+
+  .picker-lever__caption { display: none; }
+  .picker-lever { gap: 4px; }
+  .picker-lever__track { height: 38px; }
+
+  .picker-tags {
+    display: contents;
+  }
+
+  .picker-tags__group {
+    display: grid;
+    grid-template-columns: repeat(2, 84px);
+    gap: 4px 6px;
+    justify-content: center;
+  }
+
+  .picker-tags__group--a { grid-area: tags-a; }
+  .picker-tags__group--b { grid-area: tags-b; }
+
+  .picker-lit__cap { font-size: 11px; border-width: 2px; }
+  .picker-lit__label { font-size: 10px; }
+
+  .picker-paddle svg { width: 70px; height: 46px; }
+  .picker-plate svg { width: 100px; height: 52px; }
+  .picker-actions { gap: 14px; }
+
+  .picker-caption { font-size: 11px; }
+}
