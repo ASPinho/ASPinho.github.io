@@ -253,3 +253,15 @@ export function PlateButton({label, title, onClick, disabled}: {label: string; t
         </button>
     );
 }
+
+/** Small octagonal plate, for secondary actions such as reset. */
+export function SmallPlateButton({label, title, onClick, disabled}: {label: string; title: string; onClick: () => void; disabled?: boolean}) {
+    return (
+        <button type="button" className="picker-plate picker-plate--small" onClick={onClick} disabled={disabled} aria-label={title} title={title}>
+            <svg viewBox="0 0 100 36" aria-hidden="true">
+                <path d="M9 2 H91 L98 9 V27 L91 34 H9 L2 27 V9 Z"/>
+                <text x="50" y="23" textAnchor="middle">{label}</text>
+            </svg>
+        </button>
+    );
+}

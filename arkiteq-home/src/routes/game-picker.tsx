@@ -1,13 +1,15 @@
 import React, {useMemo, useRef, useState} from "react";
 import {toBlob} from "html-to-image";
 import DefaultLayout from "../components/layouts/default-layout";
-import {Dial, DialOption, LED_COUNT, LedStrip, Lever, LitButton, Paddle, PlateButton} from "../components/picker-controls";
+import {Dial, DialOption, LED_COUNT, LedStrip, Lever, LitButton, Paddle, PlateButton, SmallPlateButton} from "../components/picker-controls";
 import {
     DEFAULT_PICKER_FILTERS,
     formatGameMode,
     GameMode,
     GameTag,
+    getDisplayTags,
     getGames,
+    isNeutral,
     getLitLeds,
     pickGames,
     PickerFilters,
@@ -73,7 +75,9 @@ function GamePicker() {
     const [saving, setSaving] = useState(false);
     const panelRef = useRef<HTMLDivElement>(null);
 
-    const results = useMemo(() => pickGames(games, filters), [games, filters]);
+    // In neutral (nothing set yet) there are no results to browse.
+    const neutral = isNeutral(filters);
+    const results = useMemo(() => neutral ? [] : pickGames(games, filters), [games, filters, neutral]);
     const current = results[position];
 
     const updateFilters = (changes: Partial<PickerFilters>) => {
@@ -95,7 +99,7 @@ function GamePicker() {
                 pixelRatio: 2,
                 backgroundColor: "#04211A",
                 // The image shows the pick, not the controls used to browse and save it.
-                filter: node => !(node instanceof HTMLElement && node.classList.contains("picker-actions")),
+                filter: node => !(node instanceof Element && (node.classList.contains("picker-actions") || node.classList.contains("picker-reset"))),
             });
             if (blob) {
                 await shareOrDownload(blob, `game-picker-${slugify(current.title + " " + (current.subtitle ?? ""))}.png`);
@@ -123,14 +127,28 @@ function GamePicker() {
 
                     <div className="picker-display" aria-live="polite">
                         <span className="picker-display__count">
-                            {results.length > 0 ? `Match ${position + 1} / ${results.length}` : "Match 0 / 0"}
+                            {neutral ? "Neutral" : `Match ${results.length > 0 ? position + 1 : 0} / ${results.length}`}
                         </span>
                         {current && <span className="picker-display__mode">{formatGameMode(current)}</span>}
-                        {current
+                        {neutral
+                            ? <>
+                                <div className="picker-display__name picker-display__gear">N</div>
+                                <div className="picker-display__duration">Shift into gear to find a game</div>
+                              </>
+                            : current
                             ? <>
                                 <div className="picker-display__name">{current.title}</div>
                                 {current.subtitle && <div className="picker-display__subtitle">{current.subtitle}</div>}
                                 <div className="picker-display__duration">~{current.averageDuration} min</div>
+                                {getDisplayTags(current).length > 0 &&
+                                    <div className="picker-display__tags">
+                                        {getDisplayTags(current).map((tag, i) => (
+                                            <React.Fragment key={tag}>
+                                                {i > 0 && <span className="picker-display__sep" aria-hidden="true"> // </span>}
+                                                <span className={filters.tags.includes(tag) ? "is-match" : ""}>{tag}</span>
+                                            </React.Fragment>
+                                        ))}
+                                    </div>}
                               </>
                             : <>
                                 <div className="picker-display__name">No match</div>
@@ -145,6 +163,10 @@ function GamePicker() {
                     <div className="picker-panel__mode">
                         <Lever label="Mode" options={MODE_OPTIONS} value={filters.mode}
                                onChange={mode => updateFilters({mode})}/>
+                        <div className="picker-reset">
+                            <SmallPlateButton label="RESET" title="Reset all settings" disabled={neutral}
+                                              onClick={() => { setFilters(DEFAULT_PICKER_FILTERS); setPosition(0); }}/>
+                        </div>
                     </div>
                     <div className="picker-panel__duration">
                         <Dial label="Max minutes" options={DURATION_OPTIONS} value={filters.maxDuration}

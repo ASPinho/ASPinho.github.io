@@ -166,6 +166,31 @@
   color: var(--main-green-1);
 }
 
+/* Neutral gear, shown before anything is set. */
+.picker-display .picker-display__gear {
+  font-size: 56px;
+  line-height: 1;
+}
+
+.picker-display__gear + .picker-display__duration {
+  line-height: 1.2;
+}
+
+.picker-display__tags {
+  margin-top: 4px;
+  font-size: 13px;
+  letter-spacing: .1em;
+  color: var(--main-green-3);
+}
+
+.picker-display__tags .is-match {
+  color: var(--main-green-2);
+}
+
+.picker-display__sep {
+  color: var(--main-green-7);
+}
+
 /*=== Dials ===*/
 .picker-panel__players { grid-area: players; justify-self: start; }
 .picker-panel__duration { grid-area: duration; justify-self: end; }
@@ -397,6 +422,20 @@
 }
 
 .picker-paddle svg { width: 84px; height: 56px; display: block; }
+.picker-plate.picker-plate--small svg { width: 84px; height: 30px; }
+
+.picker-plate.picker-plate--small text {
+  font-size: 13px;
+  letter-spacing: .2em;
+  fill: var(--main-green-3);
+}
+
+.picker-panel__mode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
 .picker-plate svg { width: 128px; height: 66px; display: block; }
 
 .picker-paddle path,

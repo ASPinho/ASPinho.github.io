@@ -260,3 +260,16 @@ export function getLitLeds(position: number, total: number, ledCount: number) {
     if (total <= 0 || position <= 0) return 0;
     return Math.max(1, Math.round(position / total * ledCount));
 }
+
+/** True while every picker control is at its starting position ("neutral"): nothing is picked yet. */
+export function isNeutral(filters: PickerFilters) {
+    return filters.players === DEFAULT_PICKER_FILTERS.players
+        && filters.maxDuration === DEFAULT_PICKER_FILTERS.maxDuration
+        && filters.mode === DEFAULT_PICKER_FILTERS.mode
+        && filters.tags.length === 0;
+}
+
+/** A game's tags for the picker display; coop/competitive is shown separately. */
+export function getDisplayTags(game: Game) {
+    return game.tags.filter(tag => tag !== "Cooperative" && tag !== "Competitive");
+}
