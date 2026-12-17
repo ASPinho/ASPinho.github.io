@@ -136,11 +136,11 @@ function GamePicker() {
                         {neutral
                             ? <>
                                 <div className="picker-display__name picker-display__gear">N</div>
-                                <div className="picker-display__duration">Turn a dial to engage</div>
+                                <div className="picker-display__duration">Turn a dial or press a button to engage</div>
                               </>
                             : current
                             ? <>
-                                <div className="picker-display__name">{current.title}</div>
+                                <div className={"picker-display__name" + (current.title.length > 22 ? " is-long" : "")}>{current.title}</div>
                                 {current.subtitle && <div className="picker-display__subtitle">{current.subtitle}</div>}
                                 <div className="picker-display__duration picker-display__main-duration">~{current.averageDuration} min</div>
                                 {getDisplayTags(current).length > 0 &&
