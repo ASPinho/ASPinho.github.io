@@ -122,6 +122,20 @@ function useFitPanelToHeight(panelRef: React.RefObject<HTMLDivElement | null>) {
     }, [panelRef]);
 }
 
+/** While the picker is open, "Add to home screen" makes a shortcut to the picker, not the home page. */
+function usePickerManifest() {
+    useEffect(() => {
+        const link = document.querySelector<HTMLLinkElement>('link[rel="manifest"]');
+        if (!link) return;
+        const original = link.getAttribute("href");
+        link.setAttribute("href", "/game-picker.webmanifest");
+        return () => {
+            if (original && original !== "/game-picker.webmanifest") link.setAttribute("href", original);
+            else link.setAttribute("href", "/manifest.json");
+        };
+    }, []);
+}
+
 function GamePicker() {
     const games = useMemo(() => getGames(), []);
     const [filters, setFilters] = useState<PickerFilters>(DEFAULT_PICKER_FILTERS);
@@ -129,6 +143,7 @@ function GamePicker() {
     const [saving, setSaving] = useState(false);
     const panelRef = useRef<HTMLDivElement>(null);
     useFitPanelToHeight(panelRef);
+    usePickerManifest();
 
     // In neutral (nothing set yet) there are no results to browse.
     const neutral = isNeutral(filters);
