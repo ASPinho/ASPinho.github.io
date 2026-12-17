@@ -2,6 +2,8 @@ import React from "react";
 
 export interface TheButtonProps {
     label: string;
+    /** Smaller line under the title, e.g. the edition or expansion. */
+    subtitle?: string;
     onclick?(): void;
     details?: React.ReactNode;
     tags?: string[];
@@ -37,8 +39,9 @@ function GameCard (cardProps : TheButtonProps) {
                     props.onclick!();
                 }
             }}>
-            <span>
+            <span className="game-card__title">
                 {props.label}
+                {props.subtitle && <span className="game-card__subtitle">{props.subtitle}</span>}
             </span>
             {props.details && <span className="game-card__details">{props.details}</span>}
             {props.tags && props.tags.length > 0 &&

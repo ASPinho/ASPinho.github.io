@@ -1,5 +1,5 @@
 import {expect, test} from "vitest";
-import {EMPTY_FILTERS, formatPlayerCounts, formatPlayers, GAME_TAGS, filterGames, getBggUrl, getGames, getUsedTags, pickRandomGame} from "./games";
+import {EMPTY_FILTERS, formatPlayerCounts, formatPlayers, GAME_TAGS, filterGames, getBggUrl, getGames, getUsedTags} from "./games";
 
 const games = getGames();
 
@@ -61,11 +61,3 @@ test("BGG link is built from the id", () => {
     expect(getBggUrl({...base, bggId: undefined})).toBeNull();
 });
 
-test("pickRandomGame handles empty lists and avoids repeating", () => {
-    expect(pickRandomGame([])).toBeNull();
-    const [a, b] = games;
-    for (let i = 0; i < 20; i++) {
-        expect(pickRandomGame([a, b], a)).toBe(b);
-    }
-    expect(pickRandomGame([a], a)).toBe(a);
-});

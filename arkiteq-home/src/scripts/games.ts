@@ -18,6 +18,8 @@ export type GameTag = typeof GAME_TAGS[number];
 
 export interface Game {
     title: string;
+    /** Smaller second line for long titles, e.g. the edition or expansion name. */
+    subtitle?: string;
     tags: GameTag[];
     averageDuration: number;
     minPlayers: number;
@@ -34,31 +36,31 @@ export function getGames() {
     // Rebuilt from André's shelves (17 Dec 2026). Expansions that need a base game are left out,
     // except Ticket to Ride: Japan, which plays as its own variant.
     const games : Game[] = [
-        {title: "The Lord of the Rings: Fate of the Fellowship", tags: ["Cooperative"], averageDuration: 90, minPlayers: 1, maxPlayers: 5, route: "fate-of-the-fellowship"},
-        {title: "The Hobbit: There and Back Again", tags: ["Competitive", "Victory point win"], averageDuration: 45, minPlayers: 1, maxPlayers: 4, route: "hobbit-there-and-back-again"},
-        {title: "The Lord of the Rings: The Card Game", tags: ["Cooperative", "Card Game", "Campaign"], averageDuration: 90, minPlayers: 1, maxPlayers: 4, route: "lotr-lcg"},
-        {title: "The Lord of the Rings: Duel for Middle-earth", tags: ["Competitive"], averageDuration: 30, minPlayers: 2, maxPlayers: 2, route: "lotr-duel"},
-        {title: "The Fellowship of the Ring: Trick-Taking Game", tags: ["Cooperative", "Card Game", "Campaign"], averageDuration: 20, minPlayers: 1, maxPlayers: 4, route: "fellowship-trick-taking"},
-        {title: "The Two Towers: Trick-Taking Game", tags: ["Cooperative", "Card Game", "Campaign"], averageDuration: 20, minPlayers: 1, maxPlayers: 4, route: "two-towers-trick-taking"},
+        {title: "The Lord of the Rings", subtitle: "Fate of the Fellowship", tags: ["Cooperative"], averageDuration: 90, minPlayers: 1, maxPlayers: 5, route: "fate-of-the-fellowship"},
+        {title: "The Hobbit", subtitle: "There and Back Again", tags: ["Competitive", "Victory point win"], averageDuration: 45, minPlayers: 1, maxPlayers: 4, route: "hobbit-there-and-back-again"},
+        {title: "The Lord of the Rings", subtitle: "The Card Game", tags: ["Cooperative", "Card Game", "Campaign"], averageDuration: 90, minPlayers: 1, maxPlayers: 4, route: "lotr-lcg"},
+        {title: "The Lord of the Rings", subtitle: "Duel for Middle-earth", tags: ["Competitive"], averageDuration: 30, minPlayers: 2, maxPlayers: 2, route: "lotr-duel"},
+        {title: "The Fellowship of the Ring", subtitle: "Trick-Taking Game", tags: ["Cooperative", "Card Game", "Campaign"], averageDuration: 20, minPlayers: 1, maxPlayers: 4, route: "fellowship-trick-taking"},
+        {title: "The Two Towers", subtitle: "Trick-Taking Game", tags: ["Cooperative", "Card Game", "Campaign"], averageDuration: 20, minPlayers: 1, maxPlayers: 4, route: "two-towers-trick-taking"},
         {title: "Gloomhaven", tags: ["Cooperative", "Campaign"], averageDuration: 120, minPlayers: 1, maxPlayers: 4, route: "gloomhaven"},
         {title: "Frosthaven", tags: ["Cooperative", "Campaign"], averageDuration: 120, minPlayers: 1, maxPlayers: 4, route: "frosthaven"},
-        {title: "Gloomhaven: Buttons & Bugs", tags: ["Campaign"], averageDuration: 30, minPlayers: 1, maxPlayers: 1, route: "gloomhaven-buttons-and-bugs"},
-        {title: "Gloomhaven: Pub Crawlers", tags: [], averageDuration: 20, minPlayers: 1, maxPlayers: 1, route: "gloomhaven-pub-crawlers"},
+        {title: "Gloomhaven", subtitle: "Buttons & Bugs", tags: ["Campaign"], averageDuration: 30, minPlayers: 1, maxPlayers: 1, route: "gloomhaven-buttons-and-bugs"},
+        {title: "Gloomhaven", subtitle: "Pub Crawlers", tags: [], averageDuration: 20, minPlayers: 1, maxPlayers: 1, route: "gloomhaven-pub-crawlers"},
         {title: "Mage Knight", tags: ["Competitive", "Victory point win"], averageDuration: 180, minPlayers: 1, maxPlayers: 4, route: "mage-knight"},
         {title: "Earthborne Rangers", tags: ["Cooperative", "Card Game", "Campaign"], averageDuration: 90, minPlayers: 1, maxPlayers: 4, route: "earthborne-rangers"},
         {title: "Spirit Island", tags: ["Cooperative"], averageDuration: 120, minPlayers: 1, maxPlayers: 4, route: "spirit-island"},
-        {title: "Pandemic Legacy: Season 1", tags: ["Cooperative", "Campaign"], averageDuration: 60, minPlayers: 2, maxPlayers: 4, route: "pandemic-legacy-s1"},
+        {title: "Pandemic Legacy", subtitle: "Season 1", tags: ["Cooperative", "Campaign"], averageDuration: 60, minPlayers: 2, maxPlayers: 4, route: "pandemic-legacy-s1"},
         {title: "Vantage", tags: ["Cooperative"], averageDuration: 150, minPlayers: 1, maxPlayers: 6, route: "vantage"},
         {title: "Scythe", tags: ["Competitive", "Victory point win"], averageDuration: 115, minPlayers: 1, maxPlayers: 5, route: "scythe"},
         {title: "The Siege of Runedar", tags: ["Cooperative"], averageDuration: 60, minPlayers: 1, maxPlayers: 4, route: "siege-of-runedar"},
-        {title: "Sherlock Holmes Consulting Detective: The Thames Murders", tags: ["Cooperative", "Deduction"], averageDuration: 90, minPlayers: 1, maxPlayers: 8, route: "sherlock-holmes-thames-murders"},
+        {title: "Sherlock Holmes Consulting Detective", subtitle: "The Thames Murders", tags: ["Cooperative", "Deduction"], averageDuration: 90, minPlayers: 1, maxPlayers: 8, route: "sherlock-holmes-thames-murders"},
         {title: "Leviathan Wilds", tags: ["Cooperative"], averageDuration: 60, minPlayers: 1, maxPlayers: 4, route: "leviathan-wilds"},
         {title: "A Gest of Robin Hood", tags: ["Competitive"], averageDuration: 90, minPlayers: 1, maxPlayers: 2, route: "gest-of-robin-hood"},
-        {title: "World of Warcraft: Wrath of the Lich King", tags: ["Cooperative"], averageDuration: 75, minPlayers: 1, maxPlayers: 5, route: "wow-wrath-of-the-lich-king"},
+        {title: "World of Warcraft", subtitle: "Wrath of the Lich King", tags: ["Cooperative"], averageDuration: 75, minPlayers: 1, maxPlayers: 5, route: "wow-wrath-of-the-lich-king"},
         {title: "Earth", tags: ["Competitive", "Victory point win", "Card Game"], averageDuration: 70, minPlayers: 1, maxPlayers: 5, route: "earth"},
-        {title: "Terraforming Mars: Ares Expedition", tags: ["Competitive", "Victory point win", "Card Game"], averageDuration: 60, minPlayers: 1, maxPlayers: 4, route: "terraforming-mars-ares"},
+        {title: "Terraforming Mars", subtitle: "Ares Expedition", tags: ["Competitive", "Victory point win", "Card Game"], averageDuration: 60, minPlayers: 1, maxPlayers: 4, route: "terraforming-mars-ares"},
         {title: "Wyrmspan", tags: ["Competitive", "Victory point win", "Card Game"], averageDuration: 90, minPlayers: 1, maxPlayers: 5, route: "wyrmspan"},
-        {title: "Libertalia: Winds of Galecrest", tags: ["Competitive", "Victory point win", "Card Game"], averageDuration: 60, minPlayers: 1, maxPlayers: 6, route: "libertalia"},
+        {title: "Libertalia", subtitle: "Winds of Galecrest", tags: ["Competitive", "Victory point win", "Card Game"], averageDuration: 60, minPlayers: 1, maxPlayers: 6, route: "libertalia"},
         {title: "Flamecraft", tags: ["Competitive", "Victory point win"], averageDuration: 60, minPlayers: 1, maxPlayers: 5, route: "flamecraft"},
         {title: "The Quest for El Dorado", tags: ["Competitive"], averageDuration: 60, minPlayers: 2, maxPlayers: 4, route: "quest-for-el-dorado"},
         {title: "Downforce", tags: ["Competitive"], averageDuration: 30, minPlayers: 2, maxPlayers: 6, route: "downforce"},
@@ -66,17 +68,17 @@ export function getGames() {
         {title: "Rolling Realms", tags: ["Competitive", "Victory point win"], averageDuration: 30, minPlayers: 1, maxPlayers: 6, route: "rolling-realms"},
         {title: "Let's Go! To Japan", tags: ["Competitive", "Victory point win", "Card Game"], averageDuration: 60, minPlayers: 1, maxPlayers: 4, route: "lets-go-to-japan"},
         {title: "Living Forest", tags: ["Competitive"], averageDuration: 40, minPlayers: 1, maxPlayers: 4, route: "living-forest"},
-        {title: "Stardew Valley: The Board Game", tags: ["Cooperative"], averageDuration: 90, minPlayers: 1, maxPlayers: 4, route: "stardew-valley"},
-        {title: "Dorfromantik: The Board Game", tags: ["Cooperative", "Campaign"], averageDuration: 45, minPlayers: 1, maxPlayers: 6, route: "dorfromantik"},
+        {title: "Stardew Valley", subtitle: "The Board Game", tags: ["Cooperative"], averageDuration: 90, minPlayers: 1, maxPlayers: 4, route: "stardew-valley"},
+        {title: "Dorfromantik", subtitle: "The Board Game", tags: ["Cooperative", "Campaign"], averageDuration: 45, minPlayers: 1, maxPlayers: 6, route: "dorfromantik"},
         {title: "Arraial", tags: ["Competitive", "Victory point win"], averageDuration: 40, minPlayers: 1, maxPlayers: 4, route: "arraial"},
         {title: "Deckers", tags: ["Cooperative", "Card Game"], averageDuration: 90, minPlayers: 1, maxPlayers: 4, route: "deckers"},
-        {title: "Dungeon Crawler Carl: Unstoppable", tags: ["Cooperative", "Card Game"], averageDuration: 60, minPlayers: 1, maxPlayers: 4, route: "dcc-unstoppable"},
-        {title: "Kinfire Delve: Scorn's Stockade", tags: ["Cooperative", "Card Game"], averageDuration: 60, minPlayers: 1, maxPlayers: 2, route: "kinfire-delve-scorns-stockade"},
-        {title: "Ticket to Ride: Europe", tags: ["Competitive", "Victory point win"], averageDuration: 60, minPlayers: 2, maxPlayers: 5, route: "ttr-europe"},
-        {title: "Ticket to Ride: Amsterdam", tags: ["Competitive", "Victory point win"], averageDuration: 15, minPlayers: 2, maxPlayers: 4, route: "ttr-amsterdam"},
-        {title: "Ticket to Ride Legacy: Legends of the West", tags: ["Competitive", "Victory point win", "Campaign"], averageDuration: 75, minPlayers: 2, maxPlayers: 5, route: "ttr-legends-of-the-west"},
-        {title: "Ticket to Ride: Japan", tags: ["Competitive", "Victory point win"], averageDuration: 60, minPlayers: 2, maxPlayers: 5, route: "ttr-japan"},
-        {title: "The Crew: Journey to the Ends of the Earth", tags: ["Cooperative", "Card Game", "Campaign"], averageDuration: 20, minPlayers: 3, maxPlayers: 5, route: "the-crew-ends-of-the-earth"},
+        {title: "Dungeon Crawler Carl", subtitle: "Unstoppable", tags: ["Cooperative", "Card Game"], averageDuration: 60, minPlayers: 1, maxPlayers: 4, route: "dcc-unstoppable"},
+        {title: "Kinfire Delve", subtitle: "Scorn's Stockade", tags: ["Cooperative", "Card Game"], averageDuration: 60, minPlayers: 1, maxPlayers: 2, route: "kinfire-delve-scorns-stockade"},
+        {title: "Ticket to Ride", subtitle: "Europe", tags: ["Competitive", "Victory point win"], averageDuration: 60, minPlayers: 2, maxPlayers: 5, route: "ttr-europe"},
+        {title: "Ticket to Ride", subtitle: "Amsterdam", tags: ["Competitive", "Victory point win"], averageDuration: 15, minPlayers: 2, maxPlayers: 4, route: "ttr-amsterdam"},
+        {title: "Ticket to Ride Legacy", subtitle: "Legends of the West", tags: ["Competitive", "Victory point win", "Campaign"], averageDuration: 75, minPlayers: 2, maxPlayers: 5, route: "ttr-legends-of-the-west"},
+        {title: "Ticket to Ride", subtitle: "Japan", tags: ["Competitive", "Victory point win"], averageDuration: 60, minPlayers: 2, maxPlayers: 5, route: "ttr-japan"},
+        {title: "The Crew", subtitle: "Journey to the Ends of the Earth", tags: ["Cooperative", "Card Game", "Campaign"], averageDuration: 20, minPlayers: 3, maxPlayers: 5, route: "the-crew-ends-of-the-earth"},
         {title: "Night of the Ninja", tags: ["Competitive", "Bluffing", "Deduction", "Party"], averageDuration: 20, minPlayers: 4, maxPlayers: 11, route: "night-of-the-ninja"},
         {title: "Splendor Duel", tags: ["Competitive", "Victory point win"], averageDuration: 30, minPlayers: 2, maxPlayers: 2, route: "splendor-duel"},
         {title: "Trio", tags: ["Competitive", "Card Game", "Party"], averageDuration: 15, minPlayers: 3, maxPlayers: 6, route: "trio"},
@@ -90,8 +92,8 @@ export function getGames() {
         {title: "Exploding Kittens", tags: ["Competitive", "Card Game", "Party"], averageDuration: 15, minPlayers: 2, maxPlayers: 10, route: "ek"},
         {title: "Skull", tags: ["Competitive", "Bluffing", "Party"], averageDuration: 30, minPlayers: 3, maxPlayers: 6, route: "skull"},
         {title: "Century: Golem Edition", tags: ["Competitive", "Victory point win", "Card Game"], averageDuration: 45, minPlayers: 2, maxPlayers: 5, route: "century-golem"},
-        {title: "Century: Golem Edition – An Endless World", tags: ["Competitive", "Victory point win", "Card Game"], averageDuration: 45, minPlayers: 2, maxPlayers: 4, route: "century-golem-endless-world"},
-        {title: "Century: Golem Edition – Eastern Mountains", tags: ["Competitive", "Victory point win", "Card Game"], averageDuration: 45, minPlayers: 2, maxPlayers: 4, route: "century-golem-eastern-mountains"},
+        {title: "Century: Golem Edition", subtitle: "An Endless World", tags: ["Competitive", "Victory point win", "Card Game"], averageDuration: 45, minPlayers: 2, maxPlayers: 4, route: "century-golem-endless-world"},
+        {title: "Century: Golem Edition", subtitle: "Eastern Mountains", tags: ["Competitive", "Victory point win", "Card Game"], averageDuration: 45, minPlayers: 2, maxPlayers: 4, route: "century-golem-eastern-mountains"},
         {title: "Mantis", tags: ["Competitive", "Card Game", "Party"], averageDuration: 20, minPlayers: 2, maxPlayers: 6, route: "mantis"},
         {title: "Skyjo Action", tags: ["Competitive", "Card Game", "Party"], averageDuration: 30, minPlayers: 2, maxPlayers: 8, route: "skyjo-action"},
         {title: "Virus!", tags: ["Competitive", "Card Game", "Party"], averageDuration: 20, minPlayers: 2, maxPlayers: 6, route: "virus"},
@@ -102,7 +104,7 @@ export function getGames() {
     return games
 }
 /**
- * Routes (relative to /game-picker) that already have a dedicated page.
+ * Routes (relative to /game-library) that already have a dedicated page.
  * Empty for now: the Exploding Kittens helper is no longer published (see routes/exploding-kittens.tsx).
  */
 export const AVAILABLE_GAME_ROUTES: string[] = [];
@@ -186,13 +188,4 @@ export function getPlayerRange(games: Game[]) {
         min: Math.min(...games.map(game => game.minPlayers)),
         max: Math.max(...games.map(game => game.maxPlayers)),
     };
-}
-
-/** Picks a random game, avoiding `previous` when there is another option. */
-export function pickRandomGame(games: Game[], previous?: Game | null, random: () => number = Math.random) {
-    if (games.length === 0) {
-        return null;
-    }
-    const pool = games.length > 1 && previous ? games.filter(game => game !== previous) : games;
-    return pool[Math.floor(random() * pool.length)];
 }

@@ -1,27 +1,34 @@
 import {describe, expect, it} from "vitest";
 import React from "react";
 import {fireEvent, render, screen} from "@testing-library/react";
-import {createMemoryRouter, MemoryRouter, RouterProvider} from "react-router";
+import {createMemoryRouter, MemoryRouter, Navigate, RouterProvider} from "react-router";
 import Portfolio from "../routes/portfolio";
-import GameSelection from "../routes/game-selection";
+import GameLibrary from "../routes/game-library";
 import ExplodingKittens from "../routes/exploding-kittens";
 
 function renderAt(path: string) {
     const router = createMemoryRouter([
         {path: "/", element: <Portfolio/>},
         {path: "resume", element: <Portfolio/>},
-        {path: "game-picker", element: <GameSelection/>},
+        {path: "game-library", element: <GameLibrary/>},
+        {path: "game-picker", element: <Navigate to="/game-library" replace/>},
     ], {initialEntries: [path]});
     render(<RouterProvider router={router}/>);
     return router;
 }
 
 describe("routes", () => {
-    it("opens the game picker from the app list on the home page", async () => {
+    it("opens the game library from the app list on the home page", async () => {
         const router = renderAt("/");
-        fireEvent.click(screen.getByRole("link", {name: /Game Picker/}));
-        expect(await screen.findByText("Pick a game")).toBeInTheDocument();
-        expect(router.state.location.pathname).toBe("/game-picker");
+        fireEvent.click(screen.getByRole("link", {name: /Game Library/}));
+        expect(await screen.findByLabelText("Game filters")).toBeInTheDocument();
+        expect(router.state.location.pathname).toBe("/game-library");
+    });
+
+    it("redirects the old game picker address to the game library", async () => {
+        const router = renderAt("/game-picker");
+        expect(await screen.findByLabelText("Game filters")).toBeInTheDocument();
+        expect(router.state.location.pathname).toBe("/game-library");
     });
 
     it("shows the landing page on /resume", () => {
@@ -35,11 +42,11 @@ describe("routes", () => {
     });
 
     it("does not navigate from a game that has no page", () => {
-        const router = renderAt("/game-picker");
+        const router = renderAt("/game-library");
         expect(screen.queryByText(/coming soon/i)).not.toBeInTheDocument();
         const card = screen.getByText("Spirit Island").closest(".game-card")!;
         fireEvent.click(card);
-        expect(router.state.location.pathname).toBe("/game-picker");
+        expect(router.state.location.pathname).toBe("/game-library");
     });
 
     // The Exploding Kittens page is unrouted but kept as a component reference.

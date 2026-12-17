@@ -36,9 +36,9 @@ export function getProfile(): Profile {
 export function getApps(): App[] {
     return [
         {
-            title: "Game Picker",
-            description: "Can't decide what to play on game night? Filter the board game shelf by players, duration and genre, or let the app pick for you.",
-            url: "/game-picker",
+            title: "Game Library",
+            description: "My board game shelf, with filters for player count, duration and tags to find the right game for game night.",
+            url: "/game-library",
         },
     ];
 }

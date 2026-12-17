@@ -246,6 +246,12 @@ p {
   display: flex;
   flex-direction: column;
   flex: 1;
+  min-height: 0;
+}
+
+/* The Game Library has no title bar, so it sits closer to the header. */
+#main-content:has(> .game-library) {
+  margin-top: 86px;
 }
 
 #announcement-layout {
@@ -586,7 +592,7 @@ p {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--size-xs);
+  gap: var(--size-xs) var(--size-s);
 }
 
 .game-card__tag {
@@ -643,12 +649,23 @@ p {
 .powered-by-bgg {
   display: block;
   width: fit-content;
-  margin: var(--size-xl) auto var(--size-l);
+  margin: 0 auto;
 }
 
 .powered-by-bgg img {
   display: block;
-  height: 32px;
+  height: 28px;
+}
+
+.game-card__title {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.game-card__subtitle {
+  font-size: 0.7em;
+  color: var(--main-green-0);
 }
 
 /*====== Buttons ======*/
@@ -763,35 +780,39 @@ p {
   padding: var(--size-xl);
 }
 
-/*====== Game Pick ======*/
+/*====== Game Library ======*/
 
-.game-pick {
+/* Fills the space under the header: filters on top, scrolling list, fixed footer. */
+.game-library {
+  flex: 1;
+  min-height: 0;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--size-m);
-  padding: var(--size-m) var(--size-l);
-  margin-bottom: var(--size-l);
-  border-color: var(--main-green-2);
-  box-shadow: inset 0 0 16px var(--main-green-2);
-  font-size: 1em;
+  flex-direction: column;
 }
 
-.game-pick__label {
-  text-transform: uppercase;
-  font-size: 0.8em;
+.game-library .game-filters {
+  flex: none;
 }
 
-.game-pick__title {
-  font-size: 1.8em;
-  font-weight: bold;
-  line-height: 1.1;
+.game-library__list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  /* Room between the cards and the scrollbar, and for the card glow at the edges. */
+  padding: var(--size-2xs) var(--size-m) var(--size-m) var(--size-2xs);
+  scrollbar-gutter: stable;
 }
 
-.game-pick__actions {
-  display: flex;
-  gap: var(--size-s);
+/* Every card gets the same width. */
+.game-library__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--size-l) var(--size-xl);
+}
+
+.game-library__footer {
+  flex: none;
+  padding: var(--size-s) 0;
 }
 
 /*====== Announcement Card ======*/
@@ -869,6 +890,10 @@ p {
 
   #main-content {
     margin-top: 90px;
+  }
+
+  #main-content:has(> .game-library) {
+    margin-top: 72px;
   }
 
   #header-content {
