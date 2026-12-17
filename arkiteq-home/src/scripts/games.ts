@@ -163,13 +163,22 @@ export function formatPlayerCounts(counts: number[]) {
     return parts.join(", ");
 }
 
-export function formatPlayers(game: Game) {
-    const range = game.minPlayers === game.maxPlayers
+export function formatPlayerRange(game: Game) {
+    return game.minPlayers === game.maxPlayers
         ? `${game.minPlayers} players`
         : `${game.minPlayers}–${game.maxPlayers} players`;
+}
+
+/** "Best: 2" from the BGG community poll, or null when unknown. */
+export function formatBestPlayers(game: Game) {
     return game.bestPlayers && game.bestPlayers.length > 0
-        ? `${range} · Best: ${formatPlayerCounts(game.bestPlayers)}`
-        : range;
+        ? `Best: ${formatPlayerCounts(game.bestPlayers)}`
+        : null;
+}
+
+export function formatPlayers(game: Game) {
+    const best = formatBestPlayers(game);
+    return best ? `${formatPlayerRange(game)} · ${best}` : formatPlayerRange(game);
 }
 
 export function getPlayerRange(games: Game[]) {

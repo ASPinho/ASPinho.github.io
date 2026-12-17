@@ -10,6 +10,8 @@ import {
     Game,
     GameFilters,
     GameTag,
+    formatBestPlayers,
+    formatPlayerRange,
     formatPlayers,
     getBggUrl,
     getGames,
@@ -23,6 +25,18 @@ const DURATION_OPTIONS = [15, 30, 45, 60];
 
 function formatDetails(game: Game) {
     return `${formatPlayers(game)} · ~${game.averageDuration} min`;
+}
+
+/** Card details: player range, the BGG "Best" count highlighted, and duration. */
+function GameDetails({game}: {game: Game}) {
+    const best = formatBestPlayers(game);
+    return (
+        <>
+            <span className="game-card__nowrap">{formatPlayerRange(game)}</span>
+            {best && <> · <span className="game-card__nowrap game-card__best">{best}</span></>}
+            {" · "}<span className="game-card__nowrap">~{game.averageDuration} min</span>
+        </>
+    );
 }
 
 function GameSelection () {
@@ -152,9 +166,9 @@ function GameSelection () {
                                 <GameCard
                                     key={game.route}
                                     label={game.title}
-                                    details={formatDetails(game)}
+                                    details={<GameDetails game={game}/>}
                                     tags={game.tags}
-                                    link={getBggUrl(game) ? {href: getBggUrl(game)!, label: "BGG"} : undefined}
+                                    link={getBggUrl(game) ? {href: getBggUrl(game)!, label: "BGG ↗"} : undefined}
                                     highlighted={picked === game}
                                     disabled={!hasGamePage(game)}
                                     disabledNote="Guide coming soon"

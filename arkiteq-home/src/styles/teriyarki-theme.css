@@ -559,8 +559,8 @@ p {
   border: solid var(--app-border-width) var(--main-green-1);
   border-radius: var(--app-border-radius);
   box-shadow: var(--app-glow);
-  padding: var(--size-l) var(--size-xl);
-  flex: 1 1 20%;
+  padding: var(--size-m) var(--size-l);
+  flex: 1 1 240px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -596,7 +596,24 @@ p {
   padding: 0 var(--size-s);
 }
 
+.game-card__best {
+  color: var(--main-green-2);
+}
+
+/* Keep "1–4 players", "Best: 2" and "~60 min" each on one line. */
+.game-card__nowrap {
+  white-space: nowrap;
+}
+
+/* External link (e.g. BGG) pinned to the card's bottom-right corner. */
+.game-card.has-link {
+  padding-bottom: var(--size-l);
+}
+
 .game-card__link {
+  position: absolute;
+  right: var(--size-s);
+  bottom: var(--size-xs);
   font-size: 0.55em;
   color: var(--main-green-2);
   cursor: pointer;

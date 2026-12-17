@@ -3,7 +3,7 @@ import React from "react";
 export interface TheButtonProps {
     label: string;
     onclick?(): void;
-    details?: string;
+    details?: React.ReactNode;
     tags?: string[];
     /** External link shown on the card, e.g. the game's BoardGameGeek page. */
     link?: { href: string; label: string };
@@ -20,6 +20,7 @@ function GameCard (cardProps : TheButtonProps) {
     const classes = ["game-card"];
     if (props.highlighted) classes.push("is-highlighted");
     if (props.disabled) classes.push("is-disabled");
+    if (props.link) classes.push("has-link");
 
     const isClickable = !props.disabled && props.onclick !== undefined;
 
