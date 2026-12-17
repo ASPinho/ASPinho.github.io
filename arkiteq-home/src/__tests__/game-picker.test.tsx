@@ -98,3 +98,15 @@ describe("Game Picker page", () => {
         expect(button).toHaveAttribute("aria-pressed", "true");
     });
 });
+
+describe("Game Picker dragging", () => {
+    it("moves the lever to the position under the pointer", () => {
+        render(<MemoryRouter><GamePicker/></MemoryRouter>);
+        const track = screen.getByRole("radiogroup", {name: "Mode"});
+        track.getBoundingClientRect = () => ({left: 0, top: 0, width: 300, height: 40, right: 300, bottom: 40, x: 0, y: 0, toJSON: () => ({})});
+        fireEvent.pointerDown(track, {clientX: 290, clientY: 20, pointerId: 1});
+        expect(within(track).getByRole("radio", {name: "Comp"})).toHaveAttribute("aria-checked", "true");
+        fireEvent.pointerMove(track, {clientX: 10, clientY: 20, pointerId: 1});
+        expect(within(track).getByRole("radio", {name: "Coop"})).toHaveAttribute("aria-checked", "true");
+    });
+});

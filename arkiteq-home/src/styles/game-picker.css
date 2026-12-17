@@ -221,6 +221,12 @@
   border: 3px solid var(--main-green-1);
   background: #0a3326;
   padding: 0;
+  touch-action: none;
+  cursor: grab;
+}
+
+.picker-dial__knob:active {
+  cursor: grabbing;
 }
 
 .picker-dial__pointer {
@@ -255,6 +261,8 @@
   border: 3px solid var(--main-green-1);
   border-radius: var(--app-border-radius);
   background: #031711;
+  touch-action: none;
+  cursor: pointer;
 }
 
 .picker-lever__slot {
