@@ -692,3 +692,18 @@
 .picker-panel.is-exporting {
   zoom: 1;
 }
+
+/* Positions that would leave no games. */
+.picker-dial__label:disabled,
+.picker-lever__labels button:disabled {
+  opacity: .3;
+  cursor: not-allowed;
+}
+
+.picker-dial__tick.is-disabled {
+  opacity: .3;
+}
+
+.picker-lever__slot:disabled {
+  cursor: not-allowed;
+}

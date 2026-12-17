@@ -8,6 +8,17 @@ import React, {useRef} from "react";
 export interface DialOption<T> {
     label: string;
     value: T;
+    /** Greyed out and skipped: choosing it would leave no games. */
+    disabled?: boolean;
+}
+
+/** Next selectable position from `index`, moving `by` steps (wraps around). */
+function nextEnabled<T>(options: DialOption<T>[], index: number, by: number) {
+    for (let i = 1; i <= options.length; i++) {
+        const candidate = (index + by * i + options.length * options.length) % options.length;
+        if (!options[candidate].disabled) return candidate;
+    }
+    return index;
 }
 
 interface DialProps<T> {
@@ -28,7 +39,7 @@ export function Dial<T>({label, options, value, onChange, sweep = 270}: DialProp
         const radians = angleOf(i) * Math.PI / 180;
         return {left: `${50 + radius * Math.sin(radians)}%`, top: `${50 - radius * Math.cos(radians)}%`};
     };
-    const turn = (by: number) => onChange(options[(index + by + options.length) % options.length].value);
+    const turn = (by: number) => onChange(options[nextEnabled(options, index, by)].value);
 
     // Dragging the knob turns it to the nearest position; a plain click still turns it one step.
     const faceRef = useRef<HTMLDivElement>(null);
@@ -51,7 +62,7 @@ export function Dial<T>({label, options, value, onChange, sweep = 270}: DialProp
         if (!state.moved && Math.hypot(e.clientX - state.x, e.clientY - state.y) < 6) return;
         state.moved = true;
         const next = indexAtPointer(e);
-        if (next !== index) onChange(options[next].value);
+        if (next !== index && !options[next].disabled) onChange(options[next].value);
     };
     const onPointerUp = () => { drag.current.active = false; };
 
@@ -61,7 +72,7 @@ export function Dial<T>({label, options, value, onChange, sweep = 270}: DialProp
                 {options.map((option, i) => (
                     <React.Fragment key={option.label}>
                         <span
-                            className={"picker-dial__tick" + (i === index ? " is-active" : "")}
+                            className={"picker-dial__tick" + (i === index ? " is-active" : "") + (option.disabled ? " is-disabled" : "")}
                             style={{...at(i, 31), transform: `translate(-50%, -50%) rotate(${angleOf(i)}deg)`}}
                             aria-hidden="true"/>
                         <button
@@ -70,6 +81,7 @@ export function Dial<T>({label, options, value, onChange, sweep = 270}: DialProp
                             aria-checked={i === index}
                             className={"picker-dial__label" + (i === index ? " is-active" : "")}
                             style={at(i, 45)}
+                            disabled={option.disabled}
                             onClick={() => onChange(option.value)}>
                             {option.label}
                         </button>
@@ -119,7 +131,7 @@ export function Lever<T>({label, options, value, onChange}: LeverProps<T>) {
         const rect = trackRef.current!.getBoundingClientRect();
         const ratio = (e.clientX - rect.left) / rect.width;
         const next = Math.min(options.length - 1, Math.max(0, Math.floor(ratio * options.length)));
-        if (next !== index) onChange(options[next].value);
+        if (next !== index && !options[next].disabled) onChange(options[next].value);
     };
 
     return (
@@ -142,6 +154,7 @@ export function Lever<T>({label, options, value, onChange}: LeverProps<T>) {
                         aria-checked={i === index}
                         aria-label={option.label}
                         className="picker-lever__slot"
+                        disabled={option.disabled}
                         onClick={() => onChange(option.value)}/>
                 ))}
                 <span
@@ -156,6 +169,7 @@ export function Lever<T>({label, options, value, onChange}: LeverProps<T>) {
                         type="button"
                         tabIndex={-1}
                         className={i === index ? "is-active" : ""}
+                        disabled={option.disabled}
                         onClick={() => onChange(option.value)}>
                         {option.label}
                     </button>

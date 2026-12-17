@@ -155,3 +155,18 @@ describe("Game Picker incompatible tags", () => {
         expect(disabled.length).toBeGreaterThan(0);
     });
 });
+
+describe("Game Picker incompatible dial positions", () => {
+    it("greys out dial positions that would leave no games, never the current one", async () => {
+        const {render, screen} = await import("@testing-library/react");
+        const {MemoryRouter} = await import("react-router");
+        const {default: GamePickerPage} = await import("../routes/game-picker");
+        render(<MemoryRouter><GamePickerPage/></MemoryRouter>);
+        screen.getByRole("button", {name: "Pandemic"}).click();
+        await screen.findByText(/Match 1 \//i);
+        const players = screen.getByRole("radiogroup", {name: "Players"});
+        const radios = Array.from(players.querySelectorAll<HTMLButtonElement>("[role=radio]"));
+        expect(radios.some(r => r.disabled)).toBe(true);
+        expect(radios.find(r => r.getAttribute("aria-checked") === "true")!.disabled).toBe(false);
+    });
+});
