@@ -114,13 +114,15 @@ export function Dial<T>({label, options, value, onChange, sweep = 270}: DialProp
 
 interface LeverProps<T> {
     label: string;
+    /** Extra class for a differently coloured lever, e.g. "picker-lever--weight". */
+    className?: string;
     options: DialOption<T>[];
     value: T;
     onChange: (value: T) => void;
 }
 
 /** Sliding lever with one detent per option; exactly one position is always selected. */
-export function Lever<T>({label, options, value, onChange}: LeverProps<T>) {
+export function Lever<T>({label, className, options, value, onChange}: LeverProps<T>) {
     const index = Math.max(0, options.findIndex(option => option.value === value));
     const share = 100 / options.length;
 
@@ -135,10 +137,11 @@ export function Lever<T>({label, options, value, onChange}: LeverProps<T>) {
     };
 
     return (
-        <div className="picker-lever">
+        <div className={"picker-lever" + (className ? " " + className : "")}>
             <div className="picker-caption picker-lever__caption">{label}</div>
             <div
                 className="picker-lever__track"
+                style={{gridTemplateColumns: `repeat(${options.length}, 1fr)`}}
                 role="radiogroup"
                 aria-label={label}
                 ref={trackRef}
@@ -162,7 +165,8 @@ export function Lever<T>({label, options, value, onChange}: LeverProps<T>) {
                     style={{left: `${index * share + share / 2}%`}}
                     aria-hidden="true"/>
             </div>
-            <div className="picker-lever__labels" aria-hidden="true">
+            <div className="picker-lever__labels" aria-hidden="true"
+                 style={{gridTemplateColumns: `repeat(${options.length}, 1fr)`}}>
                 {options.map((option, i) => (
                     <button
                         key={option.label}

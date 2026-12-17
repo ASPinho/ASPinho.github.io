@@ -384,6 +384,33 @@
   color: var(--main-green-2);
 }
 
+/* Weight lever: amber, so it reads apart from the mode lever. */
+.picker-lever--weight {
+  --lever-accent: #FFB23F;
+}
+
+.picker-lever--weight .picker-lever__track {
+  width: 264px;
+  border-color: var(--lever-accent);
+}
+
+.picker-lever--weight .picker-lever__thumb {
+  background: var(--lever-accent);
+}
+
+.picker-lever--weight .picker-lever__labels {
+  width: 264px;
+}
+
+.picker-lever--weight .picker-lever__labels button {
+  font-size: 12px;
+  letter-spacing: .1em;
+}
+
+.picker-lever--weight .picker-lever__labels button.is-active {
+  color: var(--lever-accent);
+}
+
 /*=== Tag buttons ===*/
 .picker-tags {
   grid-area: tags;
@@ -644,6 +671,11 @@
   .picker-lever { gap: 4px; }
   .picker-lever__track { width: 190px; height: 38px; }
   .picker-reset { padding-top: 2px; }
+  /* Weight lever gets its own row under mode + RESET. */
+  .picker-panel__mode { flex-wrap: wrap; row-gap: 8px; }
+  .picker-lever--weight { order: 3; flex-basis: 100%; }
+  .picker-lever--weight .picker-lever__track,
+  .picker-lever--weight .picker-lever__labels { width: 290px; }
 
   .picker-dial { gap: 0; }
   .picker-dial .picker-caption { margin-top: -6px; }
@@ -713,6 +745,15 @@
   .picker-lever__caption { display: none; }
   .picker-lever { gap: 4px; }
   .picker-lever__track { height: 38px; }
+  /* Mode and weight levers side by side, RESET under them. */
+  .picker-panel__mode { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 6px 14px; }
+  .picker-panel__mode .picker-lever__track,
+  .picker-panel__mode .picker-lever__labels { width: 170px; }
+  .picker-lever--weight .picker-lever__track,
+  .picker-lever--weight .picker-lever__labels { width: 220px; }
+  .picker-lever__labels button { font-size: 11px; }
+  .picker-lever--weight .picker-lever__labels button { font-size: 10px; letter-spacing: .06em; }
+  .picker-panel__mode .picker-reset { flex-basis: 100%; display: flex; justify-content: center; }
 
   .picker-tags {
     display: contents;
