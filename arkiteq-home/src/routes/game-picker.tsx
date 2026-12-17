@@ -72,16 +72,18 @@ async function shareOrDownload(blob: Blob, fileName: string) {
 
 /** Phone landscape: the media query that switches the panel to its wide, low layout. */
 const PHONE_LANDSCAPE = "(orientation: landscape) and (max-height: 500px)";
+/** Phone portrait: the compact, stacked layout. */
+const PHONE_PORTRAIT = "(max-width: 759px) and (orientation: portrait)";
 
 /**
- * In phone landscape the visible height can be far smaller than the panel (e.g. Firefox's
+ * On phones the visible height can be smaller than the panel (e.g. Firefox's
  * bottom address bar), so the panel is scaled down to fit the height the browser shows.
  */
 function useFitPanelToHeight(panelRef: React.RefObject<HTMLDivElement | null>) {
     useEffect(() => {
         const panel = panelRef.current;
         if (!panel || typeof window.matchMedia !== "function") return;
-        const query = window.matchMedia(PHONE_LANDSCAPE);
+        const query = window.matchMedia(`${PHONE_LANDSCAPE}, ${PHONE_PORTRAIT}`);
         const fit = () => {
             panel.style.removeProperty("--picker-zoom");
             if (!query.matches) return;
