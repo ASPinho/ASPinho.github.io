@@ -141,3 +141,17 @@ describe("Game Picker dragging", () => {
         expect(within(track).getByRole("radio", {name: "Coop"})).toHaveAttribute("aria-checked", "true");
     });
 });
+
+describe("Game Picker incompatible tags", () => {
+    it("disables tags that would leave no games, and keeps the chosen ones usable", async () => {
+        const {render, screen} = await import("@testing-library/react");
+        const {MemoryRouter} = await import("react-router");
+        const {default: GamePickerPage} = await import("../routes/game-picker");
+        render(<MemoryRouter><GamePickerPage/></MemoryRouter>);
+        screen.getByRole("button", {name: "Pandemic"}).click();
+        await screen.findByText(/Match 1 \//i);
+        expect(screen.getByRole("button", {name: "Pandemic"})).toBeEnabled();
+        const disabled = screen.getAllByRole("button", {pressed: false}).filter(b => b.classList.contains("picker-lit") && (b as HTMLButtonElement).disabled);
+        expect(disabled.length).toBeGreaterThan(0);
+    });
+});
