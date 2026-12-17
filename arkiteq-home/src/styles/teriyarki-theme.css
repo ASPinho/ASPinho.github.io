@@ -59,6 +59,8 @@
   --app-glow: inset 0 0 12px var(--main-green-1);
   --app-glow-strong: inset 0 0 16px var(--main-green-2), 0 0 12px var(--main-green-2);
   --view-width-padding: 720px;
+  /* Content column width: wide screens keep the side margins, mid-size screens never go below 680px. */
+  --view-width: max(calc(100vw - var(--view-width-padding)), min(680px, calc(100vw - 2 * var(--size-l))));
 }
 
 html {
@@ -222,7 +224,7 @@ p {
   text-align: center;
   font-size: 1.2em;
   letter-spacing: 1px;
-  width: calc(100vw - var(--view-width-padding));
+  width: var(--view-width);
 }
 
 #header-content {
@@ -239,7 +241,7 @@ p {
 
 #main-content {
   width: 100%;
-  max-width: calc(100vw - var(--view-width-padding));
+  max-width: var(--view-width);
   margin: 122px auto 0;
   display: flex;
   flex-direction: column;
