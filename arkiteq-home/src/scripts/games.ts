@@ -42,7 +42,7 @@ export function getGames() {
     // Rebuilt from André's shelves (17 Dec 2026). Expansions that need a base game are left out,
     // except Ticket to Ride: Japan, which plays as its own variant.
     const games : Game[] = [
-        {title: "The Lord of the Rings", subtitle: "Fate of the Fellowship", tags: ["Cooperative", "Pandemic"], averageDuration: 90, minPlayers: 1, maxPlayers: 5, bggId: 436217, weight: 3.00, route: "fate-of-the-fellowship"},
+        {title: "Fate of the Fellowship", tags: ["Cooperative", "Pandemic"], averageDuration: 90, minPlayers: 1, maxPlayers: 5, bggId: 436217, weight: 3.00, route: "fate-of-the-fellowship"},
         {title: "The Hobbit", subtitle: "There and Back Again", tags: ["Competitive", "Victory points"], averageDuration: 45, minPlayers: 1, maxPlayers: 4, bggId: 436215, weight: 2.20, route: "hobbit-there-and-back-again"},
         {title: "The Lord of the Rings", subtitle: "The Card Game", tags: ["Cooperative", "Card Game", "Campaign"], averageDuration: 90, minPlayers: 1, maxPlayers: 4, bggId: 349067, weight: 3.60, route: "lotr-lcg"},
         {title: "The Lord of the Rings", subtitle: "Duel for Middle-earth", tags: ["Competitive"], averageDuration: 30, minPlayers: 2, maxPlayers: 2, bggId: 421006, weight: 2.10, route: "lotr-duel"},
@@ -216,6 +216,12 @@ export interface PickerFilters {
 }
 
 export const DEFAULT_PICKER_FILTERS: PickerFilters = { players: null, maxDuration: null, mode: "both", weight: "any", tags: [] };
+
+/** The weight band a game falls in, or undefined when its weight is unknown. */
+export function getWeightBand(game: Game): Exclude<WeightBand, "any"> | undefined {
+    if (game.weight === undefined) return undefined;
+    return game.weight < 2 ? "light" : game.weight < 3 ? "medium" : "heavy";
+}
 
 export function matchesWeight(game: Game, band: WeightBand) {
     if (band === "any") return true;

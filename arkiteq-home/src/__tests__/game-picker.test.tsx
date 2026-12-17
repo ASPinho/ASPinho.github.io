@@ -8,6 +8,7 @@ import {
     formatGameMode,
     Game,
     getLitLeds,
+    getWeightBand,
     getMatchScore,
     pickGames,
 } from "../scripts/games";
@@ -181,5 +182,15 @@ describe("matchesWeight", () => {
         expect(matchesWeight(game(3), "heavy")).toBe(true);
         expect(matchesWeight(game(), "light")).toBe(false);
         expect(matchesWeight(game(), "any")).toBe(true);
+    });
+});
+
+describe("getWeightBand", () => {
+    it("maps BGG weight to the picker bands", () => {
+        const base = game("x", []);
+        expect(getWeightBand({ ...base, weight: 1.6 })).toBe("light");
+        expect(getWeightBand({ ...base, weight: 2 })).toBe("medium");
+        expect(getWeightBand({ ...base, weight: 3 })).toBe("heavy");
+        expect(getWeightBand(base)).toBeUndefined();
     });
 });

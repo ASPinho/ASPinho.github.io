@@ -6,6 +6,7 @@ import {
     DEFAULT_PICKER_FILTERS,
     formatGameMode,
     GameMode,
+    getWeightBand,
     WeightBand,
     GameTag,
     getDisplayTags,
@@ -231,7 +232,14 @@ function GamePicker() {
                             <span className="picker-display__count">
                                 Match {results.length > 0 ? position + 1 : 0} / {results.length}
                             </span>}
-                        {current && <span className="picker-display__mode">{formatGameMode(current)}</span>}
+                        {current && (
+                            <span className="picker-display__mode">
+                                {formatGameMode(current)}
+                                {getWeightBand(current) && (
+                                    <span className="picker-display__weight">{getWeightBand(current)}</span>
+                                )}
+                            </span>
+                        )}
                         {/* Duration sits in the top row, between the match count and the mode. */}
                         {current && <span className="picker-display__top-duration">~{current.averageDuration} min</span>}
                         {neutral
