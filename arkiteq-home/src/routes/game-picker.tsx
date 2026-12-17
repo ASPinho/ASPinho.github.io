@@ -187,6 +187,18 @@ function GamePicker() {
             && pickGames(games, {...filters, tags: [...filters.tags, tag]}).length === 0)),
     [games, filters]);
 
+    // Dial and lever positions that would leave no games are greyed out too (the current one never is).
+    const withAvailability = <K extends "players" | "maxDuration" | "mode">(
+        key: K, options: DialOption<PickerFilters[K]>[],
+    ) => options.map(option => ({
+        ...option,
+        disabled: option.value !== filters[key]
+            && pickGames(games, {...filters, [key]: option.value}).length === 0,
+    }));
+    const playerOptions = useMemo(() => withAvailability("players", PLAYER_OPTIONS), [games, filters]);
+    const durationOptions = useMemo(() => withAvailability("maxDuration", DURATION_OPTIONS), [games, filters]);
+    const modeOptions = useMemo(() => withAvailability("mode", MODE_OPTIONS), [games, filters]);
+
     const tagButton = ({tag, code}: {tag: GameTag; code: string}) => (
         <LitButton key={tag} code={code} label={tag} active={filters.tags.includes(tag)}
                    disabled={blockedTags.has(tag)} onClick={() => toggleTag(tag)}/>
@@ -237,11 +249,11 @@ function GamePicker() {
                     </div>
 
                     <div className="picker-panel__players">
-                        <Dial label="Players" options={PLAYER_OPTIONS} value={filters.players}
+                        <Dial label="Players" options={playerOptions} value={filters.players}
                               onChange={players => updateFilters({players})}/>
                     </div>
                     <div className="picker-panel__mode">
-                        <Lever label="Mode" options={MODE_OPTIONS} value={filters.mode}
+                        <Lever label="Mode" options={modeOptions} value={filters.mode}
                                onChange={mode => updateFilters({mode})}/>
                         <div className="picker-reset">
                             <SmallPlateButton label="RESET" title="Reset all settings" disabled={neutral}
@@ -249,7 +261,7 @@ function GamePicker() {
                         </div>
                     </div>
                     <div className="picker-panel__duration">
-                        <Dial label="Max minutes" options={DURATION_OPTIONS} value={filters.maxDuration}
+                        <Dial label="Max minutes" options={durationOptions} value={filters.maxDuration}
                               onChange={maxDuration => updateFilters({maxDuration})}/>
                     </div>
 
