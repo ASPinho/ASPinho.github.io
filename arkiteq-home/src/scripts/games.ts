@@ -31,224 +31,76 @@ export interface Game {
 
 export function getGames() {
 
+    // Rebuilt from André's shelves (17 Dec 2026). Expansions that need a base game are left out,
+    // except Ticket to Ride: Japan, which plays as its own variant.
     const games : Game[] = [
-        {
-            title: "Exploding Kittens",
-            tags: ["Competitive", "Card Game", "Party"],
-            averageDuration: 15,
-            minPlayers: 2,
-            maxPlayers: 10,
-            route: "ek"
-        },
-        {
-            title: "DorfRomantik",
-            tags: ["Cooperative", "Campaign"],
-            averageDuration: 60,
-            minPlayers: 1,
-            maxPlayers: 6,
-            route: "romantik"
-        },
-        {
-            title: "Ticket to Ride: Europe",
-            tags: ["Competitive", "Victory point win"],
-            averageDuration: 60,
-            minPlayers: 2,
-            maxPlayers: 5,
-            route: "ttr-europe"
-        },
-        {
-            title: "Ticket to Ride: Amsterdam",
-            tags: ["Competitive", "Victory point win"],
-            averageDuration: 30,
-            minPlayers: 2,
-            maxPlayers: 4,
-            route: "ttr-amsterdam"
-        },
-        {
-            title: "Century Golem - Eastern Mountains",
-            tags: ["Competitive", "Victory point win"],
-            averageDuration: 45,
-            minPlayers: 2,
-            maxPlayers: 4,
-            route: "century-golem-2"
-        },
-        {
-            title: "Night Of The Ninja",
-            tags: ["Competitive", "Bluffing", "Deduction", "Party"],
-            averageDuration: 30,
-            minPlayers: 4,
-            maxPlayers: 11,
-            route: "night-of-the-ninja"
-        },
-        {
-            title: "5 Minute Dungeon",
-            tags: ["Cooperative", "Card Game"],
-            averageDuration: 30,
-            minPlayers: 2,
-            maxPlayers: 5,
-            route: "5-minute-dungeon"
-        },
-        {
-            title: "Here To Slay",
-            tags: ["Competitive", "Card Game"],
-            averageDuration: 45,
-            minPlayers: 2,
-            maxPlayers: 6,
-            route: "here-to-slay"
-        },
-        {
-            title: "Unstable Unicorns",
-            tags: ["Competitive", "Card Game", "Party"],
-            averageDuration: 30,
-            minPlayers: 2,
-            maxPlayers: 8,
-            route: "unstable-unicorns"
-        },
-        {
-            title: "Mantis",
-            tags: ["Competitive", "Card Game", "Party"],
-            averageDuration: 20,
-            minPlayers: 2,
-            maxPlayers: 6,
-            route: "mantis"
-        },
-        {
-            title: "Skull",
-            tags: ["Competitive", "Bluffing", "Party"],
-            averageDuration: 45,
-            minPlayers: 3,
-            maxPlayers: 6,
-            route: "skull"
-        },
-        {
-            title: "Skull King",
-            tags: ["Competitive", "Card Game", "Victory point win", "Party"],
-            averageDuration: 45,
-            minPlayers: 2,
-            maxPlayers: 8,
-            route: "skull-king"
-        },
-        {
-            title: "Splendor",
-            tags: ["Competitive", "Victory point win"],
-            averageDuration: 45,
-            minPlayers: 2,
-            maxPlayers: 4,
-            route: "splendor"
-        },
-        {
-            title: "Istanbul",
-            tags: ["Competitive"],
-            averageDuration: 45,
-            minPlayers: 2,
-            maxPlayers: 4,
-            route: "istanbul"
-        },
-        {
-            title: "Dobble - Harry Potter",
-            tags: ["Competitive", "Card Game", "Party"],
-            averageDuration: 15,
-            minPlayers: 2,
-            maxPlayers: 8,
-            route: "dobble-hp"
-        },
-        {
-            title: "Jungle Speed",
-            tags: ["Competitive", "Card Game", "Party"],
-            averageDuration: 20,
-            minPlayers: 2,
-            maxPlayers: 10,
-            route: "jungle-speed"
-        },
-        {
-            title: "Santa Cookie Elf Candy Snowman",
-            tags: ["Competitive", "Card Game", "Party"],
-            averageDuration: 30,
-            minPlayers: 3,
-            maxPlayers: 8,
-            route: "santa-cookie-elf-candy-snowman"
-        },
-        {
-            title: "Secret Hitler",
-            tags: ["Competitive", "Bluffing", "Deduction", "Party"],
-            averageDuration: 60,
-            minPlayers: 5,
-            maxPlayers: 10,
-            route: "secret-hitler"
-        },
-        {
-            title: "Ten",
-            tags: ["Competitive", "Card Game"],
-            averageDuration: 30,
-            minPlayers: 2,
-            maxPlayers: 5,
-            route: "ten"
-        },
-        {
-            title: "Skyjo",
-            tags: ["Competitive", "Card Game", "Party"],
-            averageDuration: 30,
-            minPlayers: 2,
-            maxPlayers: 8,
-            route: "skyjo"
-        },
-        {
-            title: "Sushi Go",
-            tags: ["Competitive", "Card Game", "Victory point win"],
-            averageDuration: 20,
-            minPlayers: 2,
-            maxPlayers: 5,
-            route: "sushi-go"
-        },
-        {
-            title: "Virus",
-            tags: ["Competitive", "Card Game", "Party"],
-            averageDuration: 20,
-            minPlayers: 2,
-            maxPlayers: 6,
-            route: "virus"
-        },
-        {
-            title: "Panic Lab",
-            tags: ["Competitive", "Party"],
-            averageDuration: 30,
-            minPlayers: 2,
-            maxPlayers: 10,
-            route: "panic-lab"
-        },
-        {
-            title: "Sherlock",
-            tags: ["Cooperative", "Card Game", "Deduction"],
-            averageDuration: 30,
-            minPlayers: 2,
-            maxPlayers: 10,
-            route: "sherlock"
-        },
-        {
-            title: "Sagrada",
-            tags: ["Competitive", "Victory point win"],
-            averageDuration: 45,
-            minPlayers: 1,
-            maxPlayers: 6,
-            route: "sagrada"
-        },
-        {
-            title: "Secret Code",
-            tags: ["Competitive", "Deduction", "Party"],
-            averageDuration: 45,
-            minPlayers: 4,
-            maxPlayers: 8,
-            route: "secret-code"
-        },
-        {
-            title: "Downforce",
-            tags: ["Competitive"],
-            averageDuration: 30,
-            minPlayers: 2,
-            maxPlayers: 6,
-            route: "downforce"
-        }
-    ]
+        {title: "The Lord of the Rings: Fate of the Fellowship", tags: ["Cooperative"], averageDuration: 90, minPlayers: 1, maxPlayers: 5, route: "fate-of-the-fellowship"},
+        {title: "The Hobbit: There and Back Again", tags: ["Competitive", "Victory point win"], averageDuration: 45, minPlayers: 1, maxPlayers: 4, route: "hobbit-there-and-back-again"},
+        {title: "The Lord of the Rings: The Card Game", tags: ["Cooperative", "Card Game", "Campaign"], averageDuration: 90, minPlayers: 1, maxPlayers: 4, route: "lotr-lcg"},
+        {title: "The Lord of the Rings: Duel for Middle-earth", tags: ["Competitive"], averageDuration: 30, minPlayers: 2, maxPlayers: 2, route: "lotr-duel"},
+        {title: "The Fellowship of the Ring: Trick-Taking Game", tags: ["Cooperative", "Card Game", "Campaign"], averageDuration: 20, minPlayers: 1, maxPlayers: 4, route: "fellowship-trick-taking"},
+        {title: "The Two Towers: Trick-Taking Game", tags: ["Cooperative", "Card Game", "Campaign"], averageDuration: 20, minPlayers: 1, maxPlayers: 4, route: "two-towers-trick-taking"},
+        {title: "Gloomhaven", tags: ["Cooperative", "Campaign"], averageDuration: 120, minPlayers: 1, maxPlayers: 4, route: "gloomhaven"},
+        {title: "Frosthaven", tags: ["Cooperative", "Campaign"], averageDuration: 120, minPlayers: 1, maxPlayers: 4, route: "frosthaven"},
+        {title: "Gloomhaven: Buttons & Bugs", tags: ["Campaign"], averageDuration: 30, minPlayers: 1, maxPlayers: 1, route: "gloomhaven-buttons-and-bugs"},
+        {title: "Gloomhaven: Pub Crawlers", tags: [], averageDuration: 20, minPlayers: 1, maxPlayers: 1, route: "gloomhaven-pub-crawlers"},
+        {title: "Mage Knight", tags: ["Competitive", "Victory point win"], averageDuration: 180, minPlayers: 1, maxPlayers: 4, route: "mage-knight"},
+        {title: "Earthborne Rangers", tags: ["Cooperative", "Card Game", "Campaign"], averageDuration: 90, minPlayers: 1, maxPlayers: 4, route: "earthborne-rangers"},
+        {title: "Spirit Island", tags: ["Cooperative"], averageDuration: 120, minPlayers: 1, maxPlayers: 4, route: "spirit-island"},
+        {title: "Pandemic Legacy: Season 1", tags: ["Cooperative", "Campaign"], averageDuration: 60, minPlayers: 2, maxPlayers: 4, route: "pandemic-legacy-s1"},
+        {title: "Vantage", tags: ["Cooperative"], averageDuration: 150, minPlayers: 1, maxPlayers: 6, route: "vantage"},
+        {title: "Scythe", tags: ["Competitive", "Victory point win"], averageDuration: 115, minPlayers: 1, maxPlayers: 5, route: "scythe"},
+        {title: "The Siege of Runedar", tags: ["Cooperative"], averageDuration: 60, minPlayers: 1, maxPlayers: 4, route: "siege-of-runedar"},
+        {title: "Sherlock Holmes Consulting Detective: The Thames Murders", tags: ["Cooperative", "Deduction"], averageDuration: 90, minPlayers: 1, maxPlayers: 8, route: "sherlock-holmes-thames-murders"},
+        {title: "Leviathan Wilds", tags: ["Cooperative"], averageDuration: 60, minPlayers: 1, maxPlayers: 4, route: "leviathan-wilds"},
+        {title: "A Gest of Robin Hood", tags: ["Competitive"], averageDuration: 90, minPlayers: 1, maxPlayers: 2, route: "gest-of-robin-hood"},
+        {title: "World of Warcraft: Wrath of the Lich King", tags: ["Cooperative"], averageDuration: 75, minPlayers: 1, maxPlayers: 5, route: "wow-wrath-of-the-lich-king"},
+        {title: "Earth", tags: ["Competitive", "Victory point win", "Card Game"], averageDuration: 70, minPlayers: 1, maxPlayers: 5, route: "earth"},
+        {title: "Terraforming Mars: Ares Expedition", tags: ["Competitive", "Victory point win", "Card Game"], averageDuration: 60, minPlayers: 1, maxPlayers: 4, route: "terraforming-mars-ares"},
+        {title: "Wyrmspan", tags: ["Competitive", "Victory point win", "Card Game"], averageDuration: 90, minPlayers: 1, maxPlayers: 5, route: "wyrmspan"},
+        {title: "Libertalia: Winds of Galecrest", tags: ["Competitive", "Victory point win", "Card Game"], averageDuration: 60, minPlayers: 1, maxPlayers: 6, route: "libertalia"},
+        {title: "Flamecraft", tags: ["Competitive", "Victory point win"], averageDuration: 60, minPlayers: 1, maxPlayers: 5, route: "flamecraft"},
+        {title: "The Quest for El Dorado", tags: ["Competitive"], averageDuration: 60, minPlayers: 2, maxPlayers: 4, route: "quest-for-el-dorado"},
+        {title: "Downforce", tags: ["Competitive"], averageDuration: 30, minPlayers: 2, maxPlayers: 6, route: "downforce"},
+        {title: "Harmonies", tags: ["Competitive", "Victory point win"], averageDuration: 40, minPlayers: 1, maxPlayers: 4, route: "harmonies"},
+        {title: "Rolling Realms", tags: ["Competitive", "Victory point win"], averageDuration: 30, minPlayers: 1, maxPlayers: 6, route: "rolling-realms"},
+        {title: "Let's Go! To Japan", tags: ["Competitive", "Victory point win", "Card Game"], averageDuration: 60, minPlayers: 1, maxPlayers: 4, route: "lets-go-to-japan"},
+        {title: "Living Forest", tags: ["Competitive"], averageDuration: 40, minPlayers: 1, maxPlayers: 4, route: "living-forest"},
+        {title: "Stardew Valley: The Board Game", tags: ["Cooperative"], averageDuration: 90, minPlayers: 1, maxPlayers: 4, route: "stardew-valley"},
+        {title: "Dorfromantik: The Board Game", tags: ["Cooperative", "Campaign"], averageDuration: 45, minPlayers: 1, maxPlayers: 6, route: "dorfromantik"},
+        {title: "Arraial", tags: ["Competitive", "Victory point win"], averageDuration: 40, minPlayers: 1, maxPlayers: 4, route: "arraial"},
+        {title: "Deckers", tags: ["Cooperative", "Card Game"], averageDuration: 90, minPlayers: 1, maxPlayers: 4, route: "deckers"},
+        {title: "Dungeon Crawler Carl: Unstoppable", tags: ["Cooperative", "Card Game"], averageDuration: 60, minPlayers: 1, maxPlayers: 4, route: "dcc-unstoppable"},
+        {title: "Kinfire Delve: Scorn's Stockade", tags: ["Cooperative", "Card Game"], averageDuration: 60, minPlayers: 1, maxPlayers: 2, route: "kinfire-delve-scorns-stockade"},
+        {title: "Ticket to Ride: Europe", tags: ["Competitive", "Victory point win"], averageDuration: 60, minPlayers: 2, maxPlayers: 5, route: "ttr-europe"},
+        {title: "Ticket to Ride: Amsterdam", tags: ["Competitive", "Victory point win"], averageDuration: 15, minPlayers: 2, maxPlayers: 4, route: "ttr-amsterdam"},
+        {title: "Ticket to Ride Legacy: Legends of the West", tags: ["Competitive", "Victory point win", "Campaign"], averageDuration: 75, minPlayers: 2, maxPlayers: 5, route: "ttr-legends-of-the-west"},
+        {title: "Ticket to Ride: Japan", tags: ["Competitive", "Victory point win"], averageDuration: 60, minPlayers: 2, maxPlayers: 5, route: "ttr-japan"},
+        {title: "The Crew: Journey to the Ends of the Earth", tags: ["Cooperative", "Card Game", "Campaign"], averageDuration: 20, minPlayers: 3, maxPlayers: 5, route: "the-crew-ends-of-the-earth"},
+        {title: "Night of the Ninja", tags: ["Competitive", "Bluffing", "Deduction", "Party"], averageDuration: 20, minPlayers: 4, maxPlayers: 11, route: "night-of-the-ninja"},
+        {title: "Splendor Duel", tags: ["Competitive", "Victory point win"], averageDuration: 30, minPlayers: 2, maxPlayers: 2, route: "splendor-duel"},
+        {title: "Trio", tags: ["Competitive", "Card Game", "Party"], averageDuration: 15, minPlayers: 3, maxPlayers: 6, route: "trio"},
+        {title: "Patchwork", tags: ["Competitive", "Victory point win"], averageDuration: 30, minPlayers: 2, maxPlayers: 2, route: "patchwork"},
+        {title: "Ten", tags: ["Competitive", "Card Game"], averageDuration: 30, minPlayers: 1, maxPlayers: 5, route: "ten"},
+        {title: "Sail", tags: ["Cooperative", "Card Game"], averageDuration: 30, minPlayers: 2, maxPlayers: 2, route: "sail"},
+        {title: "Tiny Epic Dungeons", tags: ["Cooperative"], averageDuration: 60, minPlayers: 1, maxPlayers: 4, route: "tiny-epic-dungeons"},
+        {title: "Tiny Epic Mechs", tags: ["Competitive", "Victory point win"], averageDuration: 45, minPlayers: 1, maxPlayers: 4, route: "tiny-epic-mechs"},
+        {title: "Tiny Epic Zombies", tags: ["Cooperative"], averageDuration: 45, minPlayers: 1, maxPlayers: 5, route: "tiny-epic-zombies"},
+        {title: "Sky Team", tags: ["Cooperative"], averageDuration: 20, minPlayers: 2, maxPlayers: 2, route: "sky-team"},
+        {title: "Exploding Kittens", tags: ["Competitive", "Card Game", "Party"], averageDuration: 15, minPlayers: 2, maxPlayers: 10, route: "ek"},
+        {title: "Skull", tags: ["Competitive", "Bluffing", "Party"], averageDuration: 30, minPlayers: 3, maxPlayers: 6, route: "skull"},
+        {title: "Century Golem: Eastern Mountains", tags: ["Competitive", "Victory point win"], averageDuration: 45, minPlayers: 2, maxPlayers: 4, route: "century-golem-2"},
+        {title: "5 Minute Dungeon", tags: ["Cooperative", "Card Game"], averageDuration: 30, minPlayers: 2, maxPlayers: 5, route: "5-minute-dungeon"},
+        {title: "Here To Slay", tags: ["Competitive", "Card Game"], averageDuration: 45, minPlayers: 2, maxPlayers: 6, route: "here-to-slay"},
+        {title: "Unstable Unicorns", tags: ["Competitive", "Card Game"], averageDuration: 30, minPlayers: 2, maxPlayers: 8, route: "unstable-unicorns"},
+        {title: "Mantis", tags: ["Competitive", "Card Game", "Party"], averageDuration: 20, minPlayers: 2, maxPlayers: 6, route: "mantis"},
+        {title: "Santa Cookie Elf Candy Snowman", tags: ["Competitive", "Card Game", "Party"], averageDuration: 30, minPlayers: 3, maxPlayers: 8, route: "santa-cookie-elf-candy-snowman"},
+        {title: "Skyjo", tags: ["Competitive", "Card Game", "Party"], averageDuration: 30, minPlayers: 2, maxPlayers: 8, route: "skyjo"},
+        {title: "Virus", tags: ["Competitive", "Card Game", "Party"], averageDuration: 20, minPlayers: 2, maxPlayers: 6, route: "virus"},
+        {title: "Panic Lab", tags: ["Competitive", "Party"], averageDuration: 30, minPlayers: 2, maxPlayers: 10, route: "panic-lab"},
+        {title: "Sherlock", tags: ["Cooperative", "Card Game", "Deduction"], averageDuration: 30, minPlayers: 2, maxPlayers: 10, route: "sherlock"},
+        {title: "Secret Code", tags: ["Competitive", "Deduction", "Party"], averageDuration: 45, minPlayers: 4, maxPlayers: 8, route: "secret-code"},
+    ];
 
     return games
 }

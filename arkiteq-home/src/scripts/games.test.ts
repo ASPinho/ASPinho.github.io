@@ -11,7 +11,7 @@ test("player count keeps only games that support it", () => {
     const result = filterGames(games, {...EMPTY_FILTERS, players: 1});
     expect(result.length).toBeGreaterThan(0);
     result.forEach(g => expect(g.minPlayers).toBeLessThanOrEqual(1));
-    expect(result.map(g => g.title)).toContain("DorfRomantik");
+    expect(result.map(g => g.title)).toContain("Spirit Island");
 });
 
 test("max duration excludes longer games", () => {
@@ -23,7 +23,7 @@ test("max duration excludes longer games", () => {
 test("tags match any selected tag", () => {
     const result = filterGames(games, {...EMPTY_FILTERS, tags: ["Cooperative", "Bluffing"]});
     result.forEach(g => expect(g.tags.some(x => x === "Cooperative" || x === "Bluffing")).toBe(true));
-    expect(result.map(g => g.title)).toEqual(expect.arrayContaining(["DorfRomantik", "Skull"]));
+    expect(result.map(g => g.title)).toEqual(expect.arrayContaining(["Spirit Island", "Skull"]));
 });
 
 test("used tags follow GAME_TAGS order without duplicates", () => {
@@ -32,8 +32,13 @@ test("used tags follow GAME_TAGS order without duplicates", () => {
     expect(GAME_TAGS.filter(t => tags.includes(t))).toEqual(tags);
 });
 
-test("every game is either cooperative or competitive", () => {
-    games.forEach(g => expect(g.tags.includes("Cooperative") || g.tags.includes("Competitive")).toBe(true));
+test("multiplayer games are either cooperative or competitive", () => {
+    games.filter(g => g.maxPlayers > 1)
+        .forEach(g => expect(g.tags.includes("Cooperative") || g.tags.includes("Competitive")).toBe(true));
+});
+
+test("routes are unique", () => {
+    expect(new Set(games.map(g => g.route)).size).toBe(games.length);
 });
 
 test("party games support 5 or more players", () => {
