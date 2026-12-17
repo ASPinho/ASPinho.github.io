@@ -384,14 +384,16 @@
   color: var(--main-green-2);
 }
 
-/* Weight lever: amber, so it reads apart from the mode lever. */
+/* Weight lever: red, so it reads apart from the mode lever. Like the mode lever,
+   the border is the darker tone and the thumb and chosen label the bright one. */
 .picker-lever--weight {
-  --lever-accent: #FFB23F;
+  --lever-border: #A81F1F;
+  --lever-accent: #FF6B6B;
 }
 
 .picker-lever--weight .picker-lever__track {
   width: 264px;
-  border-color: var(--lever-accent);
+  border-color: var(--lever-border);
 }
 
 .picker-lever--weight .picker-lever__thumb {
