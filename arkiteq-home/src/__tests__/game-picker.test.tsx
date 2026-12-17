@@ -33,9 +33,16 @@ describe("pickGames", () => {
         expect(pickGames(games, {...DEFAULT_PICKER_FILTERS, mode: "comp"}).map(g => g.title)).toEqual(["Alpha", "Beta"]);
     });
 
-    it("puts games matching more of the chosen tags first", () => {
+    it("keeps only games with every chosen tag", () => {
         const filters = {...DEFAULT_PICKER_FILTERS, tags: ["Card Game", "Deduction"] as Game["tags"]};
-        expect(pickGames(games, filters).map(g => g.title)).toEqual(["Alpha", "Beta", "Zeta"]);
+        expect(pickGames(games, filters).map(g => g.title)).toEqual(["Alpha"]);
+        const one = {...DEFAULT_PICKER_FILTERS, tags: ["Deduction"] as Game["tags"]};
+        expect(pickGames(games, one).map(g => g.title)).toEqual(["Alpha", "Beta"]);
+    });
+
+    it("puts BGG Best player counts first", () => {
+        const best = [game("B", [], {bestPlayers: [2]}), game("A", [])];
+        expect(pickGames(best, {...DEFAULT_PICKER_FILTERS, players: 2}).map(g => g.title)).toEqual(["B", "A"]);
     });
 
     it("scores a BGG Best player count", () => {
