@@ -235,11 +235,13 @@ function fullTitle(game: Game) {
 
 /**
  * Games that pass the picker filters, best match first, then alphabetical.
- * Players, duration and mode must match; tags need at least one hit (as in the library).
+ * Players, duration and mode must match, and a game needs every chosen tag
+ * (unlike the library, where one tag is enough: André, 17 Dec 2026).
  */
 export function pickGames(games: Game[], filters: PickerFilters) {
-    return filterGames(games, { players: filters.players, maxDuration: filters.maxDuration, tags: filters.tags })
+    return filterGames(games, { players: filters.players, maxDuration: filters.maxDuration, tags: [] })
         .filter(game => matchesMode(game, filters.mode))
+        .filter(game => filters.tags.every(tag => game.tags.includes(tag)))
         .map(game => ({ game, score: getMatchScore(game, filters) }))
         .sort((a, b) => b.score - a.score || fullTitle(a.game).localeCompare(fullTitle(b.game)))
         .map(({ game }) => game);
