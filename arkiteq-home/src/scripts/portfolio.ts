@@ -25,7 +25,7 @@ export function getProfile(): Profile {
         role: "Software Developer",
         intro: [
             "Arkiteq is where I build small web apps that I actually use, and where I try out ideas along the way.",
-            "Everything here is open source and still growing.",
+            "Everything here is open source and ever-growing.",
         ],
         links: [
             {label: "GitHub", url: "https://github.com/ASPinho"},
