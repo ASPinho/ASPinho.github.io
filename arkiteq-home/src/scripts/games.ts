@@ -157,9 +157,16 @@ export interface GameFilters {
     maxDuration: number | null;
     /** A game matches if it has at least one of these tags; empty means any. */
     tags: GameTag[];
+    /** Text typed in the title search; matches the title or subtitle, ignoring case and accents. */
+    query?: string;
 }
 
-export const EMPTY_FILTERS: GameFilters = { players: null, maxDuration: null, tags: [] };
+export const EMPTY_FILTERS: GameFilters = { players: null, maxDuration: null, tags: [], query: "" };
+
+/** Lower case without accents, so "cafe" finds "Café". */
+function normalise(text: string) {
+    return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
 
 export function filterGames(games: Game[], filters: GameFilters) {
     return games.filter(game => {
@@ -174,8 +181,28 @@ export function filterGames(games: Game[], filters: GameFilters) {
             !game.tags.some(tag => filters.tags.includes(tag))) {
             return false;
         }
+        const query = normalise(filters.query ?? "");
+        if (query !== "" && !normalise(`${game.title} ${game.subtitle ?? ""}`).includes(query)) {
+            return false;
+        }
         return true;
     });
+}
+
+/**
+ * Game Library request slip: every filled-in field adds games instead of narrowing them
+ * (André, 18 Dec). A game shows when it matches ANY field: the title text, the player count,
+ * the time limit or one of the tags. With nothing filled in, every game shows.
+ */
+export function filterGamesInclusive(games: Game[], filters: GameFilters) {
+    const query = normalise(filters.query ?? "");
+    const active = query !== "" || filters.players !== null || filters.maxDuration !== null || filters.tags.length > 0;
+    if (!active) return games;
+    return games.filter(game =>
+        (query !== "" && normalise(`${game.title} ${game.subtitle ?? ""}`).includes(query)) ||
+        (filters.players !== null && filters.players >= game.minPlayers && filters.players <= game.maxPlayers) ||
+        (filters.maxDuration !== null && game.averageDuration <= filters.maxDuration) ||
+        game.tags.some(tag => filters.tags.includes(tag)));
 }
 
 /** Tags used by at least one game, in GAME_TAGS order. */

@@ -1,5 +1,5 @@
 import {describe, expect, it} from "vitest";
-import {getGames} from "../scripts/games";
+import {EMPTY_FILTERS, filterGamesInclusive, Game, getGames} from "../scripts/games";
 import {getApps, getProfile} from "../scripts/portfolio";
 import {getKittensTabs} from "../scripts/kittens";
 
@@ -46,5 +46,23 @@ describe("Exploding Kittens tabs", () => {
         const tabs = getKittensTabs();
         expect(tabs.map(tab => tab.id)).toEqual(tabs.map((_, index) => index + 1));
         expect(tabs[0].label).toBe("Setup");
+    });
+});
+
+describe("filterGamesInclusive", () => {
+    const games = [
+        {title: "Alpha", tags: ["Party"], averageDuration: 20, minPlayers: 4, maxPlayers: 8, route: "a"},
+        {title: "Beta", tags: ["Campaign"], averageDuration: 120, minPlayers: 1, maxPlayers: 2, route: "b"},
+        {title: "Gamma", tags: ["Deduction"], averageDuration: 90, minPlayers: 3, maxPlayers: 5, route: "c"},
+    ] as Game[];
+
+    it("shows every game when nothing is filled in", () => {
+        expect(filterGamesInclusive(games, EMPTY_FILTERS)).toHaveLength(3);
+    });
+
+    it("adds the games of each filled-in field instead of narrowing", () => {
+        const found = filterGamesInclusive(games, {...EMPTY_FILTERS, query: "beta", maxDuration: 30, tags: ["Deduction"]});
+        expect(found.map(g => g.title)).toEqual(["Alpha", "Beta", "Gamma"]);
+        expect(filterGamesInclusive(games, {...EMPTY_FILTERS, players: 2}).map(g => g.title)).toEqual(["Beta"]);
     });
 });
