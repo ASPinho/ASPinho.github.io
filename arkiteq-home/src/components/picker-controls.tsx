@@ -249,10 +249,10 @@ const PADDLE_PATHS = {
 };
 
 /** Gear-shift paddle (only the blade). */
-export function Paddle({side, label, title, disabled, onClick}: PaddleProps) {
+export function Paddle({side, label, title, disabled, onClick, small}: PaddleProps & {small?: boolean}) {
     const boltX = side === "left" ? 102 : 18;
     return (
-        <button type="button" className="picker-paddle" disabled={disabled} onClick={onClick} aria-label={title}>
+        <button type="button" className={"picker-paddle" + (small ? " picker-paddle--small" : "")} disabled={disabled} onClick={onClick} aria-label={title}>
             <svg viewBox="0 0 120 80" aria-hidden="true">
                 <path d={PADDLE_PATHS[side]}/>
                 <circle cx={boltX} cy="28" r="3.5"/>
@@ -283,6 +283,7 @@ export function SmallPlateButton({label, title, onClick, disabled}: {label: stri
         <button type="button" className="picker-plate picker-plate--small" onClick={onClick} disabled={disabled} aria-label={title} title={title}>
             <svg viewBox="0 0 100 36" aria-hidden="true">
                 <path d="M9 2 H91 L98 9 V27 L91 34 H9 L2 27 V9 Z"/>
+                <circle cx="11" cy="18" r="2.5"/><circle cx="89" cy="18" r="2.5"/>
                 <text x="50" y="23" textAnchor="middle">{label}</text>
             </svg>
         </button>
