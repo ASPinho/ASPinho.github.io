@@ -122,7 +122,6 @@ function RotateButton() {
                 <path d="M3 9 A9 9 0 0 1 8 4.5 M3 9 L2.4 5.2 M3 9 L6.8 8.4"/>
                 <path d="M29 15 A9 9 0 0 1 24 19.5 M29 15 L29.6 18.8 M29 15 L25.2 15.6"/>
             </svg>
-            <span>Rotate</span>
         </button>
     );
 }

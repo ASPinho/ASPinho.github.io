@@ -40,28 +40,20 @@
   justify-self: end;
 }
 
-/* Phones only: turns the screen to the other orientation. */
+/* Phones only: turns the screen to the other orientation. The icon says it all. */
 .picker-rotate {
   grid-column: 2;
   display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 10px;
-  border: 2px solid var(--main-green-1);
-  border-radius: 3px;
-  background: var(--picker-dim, #04211A);
+  padding: 4px;
+  border: 0;
+  background: none;
   color: var(--main-green-3);
-  font-family: 'Changa', sans-serif;
-  font-size: 11px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  line-height: 1.2;
   cursor: pointer;
 }
 
 .picker-rotate svg {
-  width: 22px;
-  height: 16px;
+  width: 32px;
+  height: 24px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
