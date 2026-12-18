@@ -26,13 +26,38 @@
 .game-picker__footer {
   width: 100%;
   max-width: 1100px;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: var(--size-s);
   padding: var(--size-m) 0 0;
   font-size: var(--font-xs);
   color: var(--main-green-3);
+}
+
+.game-picker__footer .powered-by-bgg {
+  grid-column: 3;
+  justify-self: end;
+}
+
+/* Phones only: turns the screen to the other orientation. The icon says it all. */
+.picker-rotate {
+  grid-column: 2;
+  display: flex;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: var(--main-green-3);
+  cursor: pointer;
+}
+
+.picker-rotate svg {
+  width: 32px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
 }
 
 .picker-panel {
