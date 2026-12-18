@@ -126,7 +126,7 @@
   /* Fixed height: the display never resizes; long names are clamped instead. */
   height: 190px;
   box-sizing: border-box;
-  padding: 30px 22px 18px;
+  padding: 30px 22px 34px;
   background: #020f0b;
   border: 3px solid var(--main-green-8);
   border-radius: var(--app-border-radius);
@@ -225,8 +225,17 @@
   line-height: 1.2;
 }
 
+/* Tags always sit on the bottom line, like the corner info on the top line,
+   so they never move with the length of the name. */
 .picker-display__tags {
-  margin-top: 4px;
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-size: 13px;
   letter-spacing: .1em;
   color: var(--main-green-3);
@@ -662,9 +671,11 @@
 
   .picker-panel__leds { margin-bottom: -4px; }
 
-  .picker-display { height: 128px; padding: 32px 10px 6px; gap: 0; }
+  .picker-display { height: 128px; padding: 28px 10px 24px; gap: 0; }
   .picker-display__subtitle { font-size: 13px; }
-  .picker-display__tags { margin-top: 4px; }
+  .picker-display__tags { bottom: 7px; font-size: 11px; }
+  /* Keep long names clear of the COOP/COMP and weight corner. */
+  .picker-display__name { padding: 0 58px; }
   .picker-display__name { font-size: 24px; }
   .picker-display .picker-display__name.is-long { font-size: 19px; }
   .picker-display__duration { font-size: 16px; }
@@ -745,13 +756,14 @@
   .picker-leds { gap: 6px; }
   .picker-led { width: 10px; height: 10px; }
 
-  .picker-display { height: 104px; padding: 24px 12px 8px; gap: 2px; }
+  .picker-display { height: 104px; padding: 20px 12px 18px; gap: 2px; }
   .picker-display__count, .picker-display__mode { font-size: 10px; top: 5px; }
   .picker-display__name { font-size: 22px; -webkit-line-clamp: 1; line-clamp: 1; }
   .picker-display .picker-display__name.is-long { font-size: 17px; }
   .picker-display__subtitle { font-size: 12px; }
   .picker-display__duration { font-size: 14px; margin-top: 0; }
-  .picker-display__tags { font-size: 9px; margin-top: 2px; }
+  .picker-display__tags { font-size: 9px; bottom: 5px; }
+  .picker-display__name { padding: 0 64px; }
   .picker-display__top-duration { top: 5px; font-size: 10px; }
   .picker-display .picker-display__gear { font-size: 40px; }
 
