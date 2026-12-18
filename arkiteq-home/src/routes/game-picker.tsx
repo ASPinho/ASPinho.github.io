@@ -97,8 +97,14 @@ function useFitPanelToHeight(panelRef: React.RefObject<HTMLDivElement | null>) {
             panel.style.removeProperty("--picker-zoom");
             panel.style.removeProperty("--picker-extra");
             if (!query.matches) return;
-            const visible = window.visualViewport?.height ?? window.innerHeight;
-            const top = panel.getBoundingClientRect().top + window.scrollY;
+            // The page scrolls inside #main-content, whose bottom can sit above the visible
+            // height (Chrome keeps the area behind the gesture bar for the safe-area inset).
+            const scroller = panel.closest<HTMLElement>("#main-content");
+            const scrollerBottom = scroller
+                ? scroller.getBoundingClientRect().top + scroller.clientHeight
+                : Infinity;
+            const visible = Math.min(window.visualViewport?.height ?? window.innerHeight, scrollerBottom);
+            const top = panel.getBoundingClientRect().top + (scroller?.scrollTop ?? window.scrollY);
             // The footer must fit too, so the page never scrolls: a touch that
             // misses a dial would otherwise scroll instead of turning it.
             const footer = panel.parentElement?.querySelector<HTMLElement>(".game-picker__footer")?.offsetHeight ?? 0;
@@ -106,7 +112,14 @@ function useFitPanelToHeight(panelRef: React.RefObject<HTMLDivElement | null>) {
             const natural = panel.offsetHeight;
             if (natural > 0 && available > natural && window.matchMedia(PHONE_PORTRAIT).matches) {
                 // Room to spare: spread the rows so the panel reaches the footer.
-                panel.style.setProperty("--picker-extra", `${Math.min(available - natural, 120)}px`);
+                let extra = Math.min(available - natural, 120);
+                panel.style.setProperty("--picker-extra", `${extra}px`);
+                // Rounding can still leave a pixel or two of scroll: take it back.
+                const overflow = scroller ? scroller.scrollHeight - scroller.clientHeight : 0;
+                if (overflow > 0) {
+                    extra = Math.max(0, extra - overflow - 2);
+                    panel.style.setProperty("--picker-extra", `${extra}px`);
+                }
             } else if (natural > 0 && available < natural) {
                 // Scaling down widens the columns, which can make the panel taller: settle in a few steps.
                 let zoom = available / natural;
