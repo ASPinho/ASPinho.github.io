@@ -253,7 +253,8 @@ export function Paddle({side, label, title, disabled, onClick, small}: PaddlePro
     const boltX = side === "left" ? 102 : 18;
     return (
         <button type="button" className={"picker-paddle" + (small ? " picker-paddle--small" : "")} disabled={disabled} onClick={onClick} aria-label={title}>
-            <svg viewBox="0 0 120 80" aria-hidden="true">
+            <svg viewBox="0 0 120 80" aria-hidden="true"
+                 preserveAspectRatio={small ? (side === "left" ? "xMaxYMid meet" : "xMinYMid meet") : undefined}>
                 <path d={PADDLE_PATHS[side]}/>
                 <circle cx={boltX} cy="28" r="3.5"/>
                 <circle cx={boltX} cy="50" r="3.5"/>
