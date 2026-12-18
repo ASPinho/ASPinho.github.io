@@ -1,9 +1,8 @@
-import React, {useMemo, useState} from "react";
+import React, {useEffect, useMemo, useRef, useState} from "react";
 import DefaultLayout from "../components/layouts/default-layout";
-import {useNavigate} from "react-router";
-import GameCard from "../components/game-card";
 import {getProfile} from "../scripts/portfolio";
 import poweredByBgg from "../images/bgg/powered-by-bgg-reversed-rgb.svg";
+import "../styles/game-library.css";
 import {
     EMPTY_FILTERS,
     filterGames,
@@ -16,25 +15,136 @@ import {
     getGames,
     getPlayerRange,
     getUsedTags,
-    hasGamePage
+    getWeightBand
 } from "../scripts/games";
 
 const DURATION_OPTIONS = [15, 30, 45, 60];
 
-/** Retro separator between details, shown dimmer than the text. */
-function Sep() {
-    return <> <span className="detail-sep" aria-hidden="true">//</span> </>;
+/** A steady "random" number from 0 to 1 per title, so each book keeps its height and tone between visits. */
+function titleHash(text: string) {
+    let hash = 7;
+    for (let i = 0; i < text.length; i++) hash = (hash * 31 + text.charCodeAt(i)) >>> 0;
+    return (hash % 1000) / 1000;
 }
 
-/** Card details: player range, the BGG "Best" count highlighted, and duration. */
-function GameDetails({game}: {game: Game}) {
-    const best = formatBestPlayers(game);
+/** One book on the shelf: only the title (and subtitle) on its spine. */
+function Spine({game, onOpen}: {game: Game; onOpen(): void}) {
+    const hash = titleHash(game.title + (game.subtitle ?? ""));
+    const style = {"--spine-height": `${Math.round(78 + hash * 22)}%`} as React.CSSProperties;
     return (
-        <>
-            <span className="game-card__nowrap">{formatPlayerRange(game)}</span>
-            {best && <><Sep/><span className="game-card__nowrap game-card__best">{best}</span></>}
-            <Sep/><span className="game-card__nowrap">~{game.averageDuration} min</span>
-        </>
+        <button className={`library-spine library-spine--tone${Math.floor(hash * 3)}`} style={style} onClick={onOpen}
+                aria-label={game.subtitle ? `${game.title}: ${game.subtitle}` : game.title}>
+            <span className="library-spine__text" aria-hidden="true">
+                <span className="library-spine__title">{game.title}</span>
+                {game.subtitle && <span className="library-spine__subtitle">{game.subtitle}</span>}
+            </span>
+        </button>
+    );
+}
+
+/** Closes on Escape and keeps focus inside while open; returns focus to what opened it. */
+function Modal({label, className, onClose, children}: {label: string; className: string; onClose(): void; children: React.ReactNode}) {
+    const ref = useRef<HTMLDivElement>(null);
+    const closeRef = useRef(onClose);
+    closeRef.current = onClose;
+    useEffect(() => {
+        const opener = document.activeElement as HTMLElement | null;
+        const focusable = ref.current?.querySelector<HTMLElement>("input, button, a, select");
+        focusable?.focus();
+        const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") closeRef.current(); };
+        document.addEventListener("keydown", onKey);
+        return () => {
+            document.removeEventListener("keydown", onKey);
+            opener?.focus?.();
+        };
+    }, []);
+    return (
+        <div className="library-modal" onClick={onClose}>
+            <div ref={ref} className={className} role="dialog" aria-modal="true" aria-label={label}
+                 onClick={event => event.stopPropagation()}>
+                {children}
+            </div>
+        </div>
+    );
+}
+
+/** The short game detail, laid out as an open book: name on the left page, facts on the right. */
+function OpenBook({game, onClose}: {game: Game; onClose(): void}) {
+    const best = formatBestPlayers(game);
+    const weight = getWeightBand(game);
+    const bgg = getBggUrl(game);
+    return (
+        <Modal label={game.title} className="library-book" onClose={onClose}>
+            <button className="library-close" onClick={onClose} aria-label="Close">×</button>
+            <div className="library-book__page library-book__page--left">
+                <h2 className="library-book__title">{game.title}</h2>
+                {game.subtitle && <p className="library-book__subtitle">{game.subtitle}</p>}
+                <p className="library-book__tags">{game.tags.join(" · ")}</p>
+            </div>
+            <div className="library-book__page library-book__page--right">
+                <dl className="library-book__facts">
+                    <dt>Players</dt><dd>{formatPlayerRange(game).replace(/ players?$/, "")}</dd>
+                    {best && <><dt>Best</dt><dd>{best.replace("Best: ", "")}</dd></>}
+                    <dt>Time</dt><dd>~{game.averageDuration} min</dd>
+                    {weight && <><dt>Weight</dt><dd className="library-book__weight">{weight}</dd></>}
+                </dl>
+                {bgg && <a className="library-book__bgg" href={bgg} target="_blank" rel="noreferrer">BGG ↗</a>}
+            </div>
+        </Modal>
+    );
+}
+
+/** The filters, styled as a library request slip. Filters apply as you fill them in. */
+function RequestSlip({filters, tags, playerOptions, matches, total, onChange, onClear, onClose}: {
+    filters: GameFilters; tags: GameTag[]; playerOptions: number[]; matches: number; total: number;
+    onChange(changes: Partial<GameFilters>): void; onClear(): void; onClose(): void;
+}) {
+    const toggleTag = (tag: GameTag) => onChange({
+        tags: filters.tags.includes(tag) ? filters.tags.filter(t => t !== tag) : [...filters.tags, tag]
+    });
+    return (
+        <Modal label="Request slip" className="library-slip" onClose={onClose}>
+            <button className="library-close" onClick={onClose} aria-label="Close">×</button>
+            <h2 className="library-slip__heading">Request slip</h2>
+            <p className="library-slip__note">Fill in what you are looking for.</p>
+            <label className="library-slip__field">
+                <span>Title</span>
+                <input type="search" value={filters.query ?? ""} placeholder="any"
+                       onChange={e => onChange({query: e.target.value})}/>
+            </label>
+            <div className="library-slip__row">
+                <label className="library-slip__field">
+                    <span>Players</span>
+                    <select value={filters.players ?? ""}
+                            onChange={e => onChange({players: e.target.value === "" ? null : Number(e.target.value)})}>
+                        <option value="">any</option>
+                        {playerOptions.map(n => <option key={n} value={n}>{n}</option>)}
+                    </select>
+                </label>
+                <label className="library-slip__field">
+                    <span>Time</span>
+                    <select value={filters.maxDuration ?? ""}
+                            onChange={e => onChange({maxDuration: e.target.value === "" ? null : Number(e.target.value)})}>
+                        <option value="">any</option>
+                        {DURATION_OPTIONS.map(d => <option key={d} value={d}>≤ {d} min</option>)}
+                    </select>
+                </label>
+            </div>
+            <fieldset className="library-slip__tags">
+                <legend>Kind (any of)</legend>
+                {tags.map(tag => (
+                    <label key={tag} className="library-slip__check">
+                        <input type="checkbox" checked={filters.tags.includes(tag)} onChange={() => toggleTag(tag)}/>
+                        <span>{tag}</span>
+                    </label>
+                ))}
+            </fieldset>
+            <div className="library-slip__footer">
+                <span className="library-slip__count">{matches} of {total} games</span>
+                <button className="library-slip__clear" onClick={onClear}>Clear</button>
+                <button className="library-slip__done" onClick={onClose}>Done</button>
+            </div>
+        </Modal>
     );
 }
 
@@ -43,22 +153,14 @@ function GameLibrary () {
     const games = useMemo(() => getGames(), []);
     const tags = useMemo(() => getUsedTags(games), [games]);
     const playerRange = useMemo(() => getPlayerRange(games), [games]);
-    const navigate = useNavigate();
 
     const [filters, setFilters] = useState<GameFilters>(EMPTY_FILTERS);
+    const [openGame, setOpenGame] = useState<Game | null>(null);
+    const [slipOpen, setSlipOpen] = useState(false);
 
     const filteredGames = useMemo(() => filterGames(games, filters), [games, filters]);
-    const hasActiveFilters = filters.players !== null || filters.maxDuration !== null || filters.tags.length > 0;
-
-    const updateFilters = (changes: Partial<GameFilters>) => setFilters({...filters, ...changes});
-
-    const toggleTag = (tag: GameTag) => {
-        updateFilters({
-            tags: filters.tags.includes(tag)
-                ? filters.tags.filter(t => t !== tag)
-                : [...filters.tags, tag]
-        });
-    };
+    const activeCount = (filters.players !== null ? 1 : 0) + (filters.maxDuration !== null ? 1 : 0)
+        + filters.tags.length + ((filters.query ?? "").trim() !== "" ? 1 : 0);
 
     const playerOptions = [];
     for (let i = playerRange.min; i <= playerRange.max; i++) {
@@ -67,66 +169,26 @@ function GameLibrary () {
 
     return (
         <DefaultLayout pageTitle={"Game Library"} hasBackNavigation={true}>
-            {/* Filters and footer stay put; only the list scrolls. */}
             <div className="game-library">
-                <div className="game-filters retro-console" aria-label="Game filters">
-                    <div className="game-filters__row">
-                        <label className="game-filters__field">
-                            <span>Players</span>
-                            <select
-                                value={filters.players ?? ""}
-                                onChange={e => updateFilters({players: e.target.value === "" ? null : Number(e.target.value)})}>
-                                <option value="">Any</option>
-                                {playerOptions.map(n => <option key={n} value={n}>{n}</option>)}
-                            </select>
-                        </label>
-                        <label className="game-filters__field">
-                            <span>Duration</span>
-                            <select
-                                value={filters.maxDuration ?? ""}
-                                onChange={e => updateFilters({maxDuration: e.target.value === "" ? null : Number(e.target.value)})}>
-                                <option value="">Any</option>
-                                {DURATION_OPTIONS.map(d => <option key={d} value={d}>Up to {d} min</option>)}
-                            </select>
-                        </label>
-                        <div className="game-filters__summary">
-                            {filteredGames.length} of {games.length} games
-                            {hasActiveFilters &&
-                                <button className="link-button" onClick={() => setFilters(EMPTY_FILTERS)}>
-                                    Clear filters
-                                </button>}
-                        </div>
-                    </div>
-                    <div className="game-filters__genres" role="group" aria-label="Tags">
-                        {tags.map(tag => (
-                            <button
-                                key={tag}
-                                className={"genre-chip" + (filters.tags.includes(tag) ? " is-active" : "")}
-                                aria-pressed={filters.tags.includes(tag)}
-                                onClick={() => toggleTag(tag)}>
-                                {tag}
-                            </button>
-                        ))}
-                    </div>
+                <div className="library-bar">
+                    <span className="library-bar__count">{filteredGames.length} of {games.length} games</span>
+                    <button className={"library-bar__request" + (activeCount > 0 ? " is-active" : "")}
+                            onClick={() => setSlipOpen(true)}>
+                        Request slip{activeCount > 0 && <span className="library-bar__badge">{activeCount}</span>}
+                    </button>
                 </div>
 
                 <div className="game-library__list">
                     {filteredGames.length === 0
-                        ? <div className="game-filters__empty">
-                            No games match these filters.{" "}
-                            <button className="link-button" onClick={() => setFilters(EMPTY_FILTERS)}>Clear filters</button>
+                        ? <div className="library-empty">
+                            No games match this request.{" "}
+                            <button className="link-button" onClick={() => setFilters(EMPTY_FILTERS)}>Clear it</button>
                           </div>
-                        : <div className="game-library__grid">
+                        : <div className="library-shelf" aria-label="Games">
                             {filteredGames.map(game => (
-                                <GameCard
-                                    key={game.route}
-                                    label={game.title}
-                                    subtitle={game.subtitle}
-                                    details={<GameDetails game={game}/>}
-                                    tags={game.tags}
-                                    link={getBggUrl(game) ? {href: getBggUrl(game)!, label: "BGG ↗"} : undefined}
-                                    disabled={!hasGamePage(game)}
-                                    onclick={() => navigate(game.route)}/>
+                                <div className="library-slot" key={game.route}>
+                                    <Spine game={game} onOpen={() => setOpenGame(game)}/>
+                                </div>
                             ))}
                           </div>
                     }
@@ -140,6 +202,14 @@ function GameLibrary () {
                     </a>
                 </footer>
             </div>
+
+            {openGame && <OpenBook game={openGame} onClose={() => setOpenGame(null)}/>}
+            {slipOpen &&
+                <RequestSlip filters={filters} tags={tags} playerOptions={playerOptions}
+                             matches={filteredGames.length} total={games.length}
+                             onChange={changes => setFilters({...filters, ...changes})}
+                             onClear={() => setFilters(EMPTY_FILTERS)}
+                             onClose={() => setSlipOpen(false)}/>}
         </DefaultLayout>
     )
 }

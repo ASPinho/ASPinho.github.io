@@ -1,0 +1,453 @@
+/*====== Game Library: a bookcase ======*/
+
+.game-library {
+  /* Height of one shelf, board included. */
+  --shelf-row: 190px;
+  --shelf-board: 8px;
+}
+
+@media (max-width: 599px) {
+  .game-library { --shelf-row: 168px; }
+}
+
+/* Phones on their side: lower shelves so more of the case fits. */
+@media (max-height: 500px) {
+  .game-library { --shelf-row: 150px; }
+}
+
+/* Count on the left, the request slip button on the right. */
+.library-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-m);
+  padding: 0 var(--size-m) var(--size-m) var(--size-2xs);
+  border-bottom: dashed var(--size-2xs) var(--main-green-8);
+  margin-bottom: var(--size-m);
+  color: var(--main-green-3);
+  font-size: var(--font-xs);
+}
+
+.library-bar__request {
+  font: inherit;
+  color: var(--main-green-0);
+  background: transparent;
+  border: dashed var(--size-2xs) var(--main-green-3);
+  border-radius: var(--app-border-radius);
+  line-height: var(--control-line-height);
+  padding: var(--size-xs) var(--size-m);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-s);
+}
+
+.library-bar__request.is-active {
+  border-style: solid;
+  border-color: var(--main-green-1);
+}
+
+.library-bar__badge {
+  min-width: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--main-green-1);
+  color: var(--main-green-9);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* The case: side panels, and a board under every row of books. */
+.library-shelf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  padding: 0 var(--size-s);
+  border-left: solid var(--app-border-width) var(--main-green-1);
+  border-right: solid var(--app-border-width) var(--main-green-1);
+  border-top: solid var(--app-border-width) var(--main-green-1);
+  border-radius: var(--app-border-radius) var(--app-border-radius) 0 0;
+  background-image: repeating-linear-gradient(to bottom,
+    transparent 0 calc(var(--shelf-row) - var(--shelf-board)),
+    var(--main-green-1) calc(var(--shelf-row) - var(--shelf-board)) calc(var(--shelf-row) - var(--shelf-board) + 2px),
+    var(--main-green-8) calc(var(--shelf-row) - var(--shelf-board) + 2px) var(--shelf-row));
+  /* Room above the books on the top shelf, matching the others. */
+  background-position: 0 0;
+}
+
+.library-slot {
+  height: var(--shelf-row);
+  padding: 14px 2px var(--shelf-board);
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-end;
+}
+
+/* One book: the title runs down the spine. */
+.library-spine {
+  --spine-border: var(--main-green-1);
+  position: relative;
+  height: var(--spine-height, 90%);
+  min-width: 34px;
+  writing-mode: vertical-rl;
+  font: inherit;
+  color: var(--main-green-0);
+  background-color: var(--main-green-9);
+  border: solid var(--app-border-width) var(--spine-border);
+  border-radius: var(--app-border-radius);
+  padding: 22px 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.library-spine--tone1 { background-color: #072B21; --spine-border: var(--main-green-3); }
+.library-spine--tone2 { background-color: #0B3527; --spine-border: var(--main-green-6); }
+
+/* Dashed bands near the top and bottom of the spine. */
+.library-spine::before,
+.library-spine::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  border-top: dashed 1px var(--main-green-3);
+}
+
+.library-spine::before { top: 9px; }
+.library-spine::after { bottom: 9px; }
+
+.library-spine:hover,
+.library-spine:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: var(--app-glow);
+  outline: none;
+}
+
+.library-spine__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  max-height: 100%;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.library-spine__title {
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+.library-spine__subtitle {
+  font-size: 11px;
+  color: var(--main-green-3);
+}
+
+.library-empty {
+  text-align: center;
+  padding: var(--size-xl);
+}
+
+/*====== Pop-ups ======*/
+
+.library-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--size-m);
+  background: rgba(2, 20, 16, 0.82);
+}
+
+.library-close {
+  position: absolute;
+  top: 2px;
+  right: 6px;
+  z-index: 1;
+  font: inherit;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--main-green-3);
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+}
+
+/* The open book: two pages and a dashed fold between them. */
+.library-book {
+  position: relative;
+  width: min(100%, 560px);
+  max-height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  color: var(--main-green-0);
+}
+
+.library-book__page {
+  min-height: 220px;
+  background-color: var(--main-green-9);
+  border: solid var(--app-border-width) var(--main-green-1);
+  box-shadow: var(--app-glow);
+  padding: var(--size-l) var(--size-m);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.library-book__page--left {
+  border-right: dashed var(--size-2xs) var(--main-green-3);
+  border-radius: 8px 0 0 8px;
+  /* Page edges peeking out under the cover. */
+  box-shadow: var(--app-glow), -4px 4px 0 var(--main-green-8);
+  justify-content: center;
+  text-align: center;
+}
+
+.library-book__page--right {
+  border-left: none;
+  border-radius: 0 8px 8px 0;
+  box-shadow: var(--app-glow), 4px 4px 0 var(--main-green-8);
+  justify-content: center;
+}
+
+.library-book__title {
+  margin: 0;
+  font-size: var(--font-xl);
+  font-weight: normal;
+  line-height: 1.2;
+}
+
+.library-book__subtitle {
+  margin-top: var(--size-xs);
+  font-size: var(--font-xs);
+  color: var(--main-green-3);
+}
+
+.library-book__tags {
+  margin-top: var(--size-m);
+  padding-top: var(--size-s);
+  border-top: dashed 1px var(--main-green-8);
+  font-size: 12px;
+  color: var(--main-green-3);
+}
+
+/* Facts on ruled, dashed lines. */
+.library-book__facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  font-size: var(--font-xs);
+}
+
+.library-book__facts dt,
+.library-book__facts dd {
+  margin: 0;
+  padding: 5px 0;
+  border-bottom: dashed 1px var(--main-green-8);
+}
+
+.library-book__facts dt {
+  color: var(--main-green-3);
+  padding-right: var(--size-m);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.library-book__facts dd { text-align: right; }
+
+.library-book__weight { text-transform: capitalize; }
+
+.library-book__bgg {
+  align-self: flex-end;
+  margin-top: var(--size-m);
+  font-size: 12px;
+  color: var(--main-green-2);
+}
+
+/* The request slip: a paper form with dashed lines to fill in. */
+.library-slip {
+  position: relative;
+  width: min(100%, 420px);
+  max-height: 100%;
+  overflow-y: auto;
+  box-sizing: border-box;
+  background-color: var(--main-green-9);
+  border: solid var(--app-border-width) var(--main-green-1);
+  border-radius: var(--app-border-radius);
+  box-shadow: var(--app-glow);
+  padding: var(--size-m) var(--size-l) var(--size-l);
+  color: var(--main-green-0);
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-m);
+}
+
+.library-slip__heading {
+  margin: 0;
+  font-size: var(--font-m);
+  font-weight: normal;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+/* Perforated edge under the heading. */
+.library-slip__note {
+  font-size: 12px;
+  color: var(--main-green-3);
+  padding-bottom: var(--size-s);
+  border-bottom: dashed var(--size-2xs) var(--main-green-3);
+}
+
+.library-slip__row {
+  display: flex;
+  gap: var(--size-l);
+}
+
+.library-slip__row .library-slip__field { flex: 1; }
+
+.library-slip__field {
+  display: flex;
+  align-items: baseline;
+  gap: var(--size-s);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--main-green-3);
+}
+
+.library-slip__field input,
+.library-slip__field select {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: var(--font-s);
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--main-green-0);
+  background: transparent;
+  border: none;
+  border-bottom: dashed var(--size-2xs) var(--main-green-3);
+  border-radius: 0;
+  padding: 2px 4px;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.library-slip__field input::placeholder { color: var(--main-green-8); }
+
+.library-slip__field input:focus,
+.library-slip__field select:focus { border-bottom-color: var(--main-green-2); }
+
+.library-slip__field select option { background-color: var(--main-green-9); }
+
+.library-slip__tags {
+  margin: 0;
+  padding: 0;
+  border: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px var(--size-m);
+}
+
+.library-slip__tags legend {
+  padding: 0 0 var(--size-s);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--main-green-3);
+}
+
+.library-slip__check {
+  display: flex;
+  align-items: center;
+  gap: var(--size-s);
+  font-size: var(--font-xs);
+  cursor: pointer;
+}
+
+/* Square boxes to tick, crossed like a pen mark when chosen. */
+.library-slip__check input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: dashed var(--size-2xs) var(--main-green-3);
+  border-radius: 2px;
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+}
+
+.library-slip__check input:checked {
+  border-style: solid;
+  border-color: var(--main-green-1);
+}
+
+.library-slip__check input:checked::before {
+  content: "✕";
+  font-size: 12px;
+  line-height: 1;
+  color: var(--main-green-2);
+}
+
+.library-slip__check input:focus-visible { outline: solid 2px var(--main-green-2); }
+
+.library-slip__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--size-m);
+  padding-top: var(--size-m);
+  border-top: dashed var(--size-2xs) var(--main-green-8);
+}
+
+.library-slip__count {
+  margin-right: auto;
+  font-size: var(--font-xs);
+  color: var(--main-green-3);
+}
+
+.library-slip__clear,
+.library-slip__done {
+  font: inherit;
+  line-height: var(--control-line-height);
+  border-radius: var(--app-border-radius);
+  padding: var(--size-xs) var(--size-m);
+  cursor: pointer;
+}
+
+.library-slip__clear {
+  color: var(--main-green-0);
+  background: transparent;
+  border: dashed var(--size-2xs) var(--main-green-3);
+}
+
+.library-slip__done {
+  color: var(--main-green-9);
+  background: var(--main-green-1);
+  border: solid var(--size-2xs) var(--main-green-1);
+}
+
+/* Phones on their side: slimmer spine margins so titles wrap less on the lower shelves. */
+@media (max-height: 500px) {
+  .library-slot { padding-top: 6px; }
+  .library-spine { padding: 16px 5px; }
+  .library-spine::before { top: 6px; }
+  .library-spine::after { bottom: 6px; }
+  .library-bar { padding-bottom: var(--size-s); margin-bottom: var(--size-s); }
+}
+
+@media (max-height: 500px) {
+  .library-slip { width: min(100%, 680px); gap: var(--size-s); padding-top: var(--size-s); }
+  .library-slip__tags { grid-template-columns: repeat(3, 1fr); gap: 4px var(--size-m); }
+}
