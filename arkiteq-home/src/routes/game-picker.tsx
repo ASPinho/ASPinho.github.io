@@ -95,6 +95,7 @@ function useFitPanelToHeight(panelRef: React.RefObject<HTMLDivElement | null>) {
         const query = window.matchMedia(`${PHONE_LANDSCAPE}, ${PHONE_PORTRAIT}`);
         const fit = () => {
             panel.style.removeProperty("--picker-zoom");
+            panel.style.removeProperty("--picker-extra");
             if (!query.matches) return;
             const visible = window.visualViewport?.height ?? window.innerHeight;
             const top = panel.getBoundingClientRect().top + window.scrollY;
@@ -103,7 +104,10 @@ function useFitPanelToHeight(panelRef: React.RefObject<HTMLDivElement | null>) {
             const footer = panel.parentElement?.querySelector<HTMLElement>(".game-picker__footer")?.offsetHeight ?? 0;
             const available = visible - top - 8 - footer;
             const natural = panel.offsetHeight;
-            if (natural > 0 && available < natural) {
+            if (natural > 0 && available > natural && window.matchMedia(PHONE_PORTRAIT).matches) {
+                // Room to spare: spread the rows so the panel reaches the footer.
+                panel.style.setProperty("--picker-extra", `${Math.min(available - natural, 120)}px`);
+            } else if (natural > 0 && available < natural) {
                 // Scaling down widens the columns, which can make the panel taller: settle in a few steps.
                 let zoom = available / natural;
                 for (let step = 0; step < 3; step++) {

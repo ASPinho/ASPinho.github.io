@@ -656,7 +656,8 @@
     /* Set from the page when the visible height is still smaller than the panel. */
     zoom: var(--picker-zoom, 1);
     padding: 12px 12px 14px;
-    row-gap: 10px;
+    /* Height left over on taller screens is shared between the rows. */
+    row-gap: calc(10px + var(--picker-extra, 0px) / 6);
   }
 
   .picker-panel__leds { margin-bottom: -4px; }
@@ -685,7 +686,7 @@
   .picker-reset { padding-top: 2px; }
   /* Weight lever gets its own row under mode + RESET. */
   .picker-panel__mode { flex-wrap: wrap; row-gap: 8px; }
-  .picker-lever--weight { order: 3; flex-basis: 100%; }
+  .picker-lever--weight { order: 3; flex-basis: 100%; justify-content: center; }
   .picker-lever--weight .picker-lever__track,
   .picker-lever--weight .picker-lever__labels { width: 290px; }
 
