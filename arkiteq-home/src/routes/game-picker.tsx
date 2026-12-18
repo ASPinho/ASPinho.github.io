@@ -318,7 +318,7 @@ function GamePicker() {
                         <Paddle small side="left" label="RESET" title="Reset all settings" disabled={neutral}
                                 onClick={() => { setFilters(DEFAULT_PICKER_FILTERS); setPosition(0); }}/>
                         <div className="picker-reset">
-                            <SmallPlateButton wide label="RANDOM" title="Jump to a random match" disabled={results.length < 2}
+                            <SmallPlateButton label="RANDOM" title="Jump to a random match" disabled={results.length < 2}
                                               onClick={() => setPosition((position + 1 + Math.floor(Math.random() * (results.length - 1))) % results.length)}/>
                         </div>
                         <Paddle small side="right" label="" title="Not in use yet" disabled onClick={() => {}}/>
