@@ -1,0 +1,68 @@
+name: Refresh BGG data
+
+# Fetches "Best" player counts and weight from the BoardGameGeek XML API and saves them in
+# arkiteq-home/src/data/bgg.json. The BGG_API_TOKEN secret is only used here, never in the site.
+# Terms: https://boardgamegeek.com/using_the_xml_api (token server side, cache, few requests).
+
+on:
+  workflow_dispatch:
+  schedule:
+    # First day of each month, 06:00 UTC.
+    - cron: "0 6 1 * *"
+  pull_request:
+    # Dry run when the fetch script or this workflow changes: report only, nothing is committed.
+    paths:
+      - arkiteq-home/scripts/fetch-bgg.mjs
+      - .github/workflows/bgg-data.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bgg-data
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: arkiteq-home
+
+jobs:
+  refresh:
+    # Secrets are not available to pull requests from forks.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Fetch from BGG
+        env:
+          BGG_API_TOKEN: ${{ secrets.BGG_API_TOKEN }}
+        run: node scripts/fetch-bgg.mjs
+
+      - name: Open a pull request with the new data
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- src/data/bgg.json; then
+            echo "BGG data unchanged." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          branch="bgg-data/$(date -u +%Y-%m-%d)-${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add src/data/bgg.json
+          git commit -m "Refresh BGG data"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "Refresh BGG data ($(date -u +%Y-%m-%d))" \
+            --body "Fetched by the Refresh BGG data workflow. See the run summary for the comparison with games.ts: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            || echo "Could not open the pull request; the data is on branch $branch." >> "$GITHUB_STEP_SUMMARY"
