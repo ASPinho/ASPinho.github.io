@@ -178,8 +178,13 @@ function GameLibrary () {
                 <div className="library-bar">
                     <span className="library-bar__count">{countLabel(filteredGames.length)}</span>
                     <button className={"library-bar__request" + (activeCount > 0 ? " is-active" : "")}
-                            onClick={() => setSlipOpen(true)}>
-                        Request slip{activeCount > 0 && <span className="library-bar__badge">{activeCount}</span>}
+                            onClick={() => setSlipOpen(true)}
+                            aria-label={activeCount > 0 ? `Find a game (${activeCount} active)` : "Find a game"}>
+                        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                            <circle cx="7.5" cy="7.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="2"/>
+                            <path d="M11.5 11.5L16 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                        </svg>
+                        {activeCount > 0 && <span className="library-bar__badge" aria-hidden="true">{activeCount}</span>}
                     </button>
                 </div>
 

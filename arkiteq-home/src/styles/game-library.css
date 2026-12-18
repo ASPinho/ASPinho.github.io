@@ -36,11 +36,16 @@
   border: dashed var(--size-2xs) var(--main-green-3);
   border-radius: var(--app-border-radius);
   line-height: var(--control-line-height);
-  padding: var(--size-xs) var(--size-m);
+  /* Icon only: about the height of the other compact buttons. */
+  min-width: 35px;
+  height: 35px;
+  padding: 0 var(--size-s);
+  box-sizing: border-box;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: var(--size-s);
+  justify-content: center;
+  gap: 6px;
 }
 
 .library-bar__request.is-active {
@@ -188,6 +193,17 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   color: var(--main-green-0);
+  isolation: isolate;
+}
+
+/* Page edges peeking out under both pages, in one piece so there is no gap under the fold. */
+.library-book::before {
+  content: "";
+  position: absolute;
+  inset: 4px -4px -4px -4px;
+  z-index: -1;
+  background: var(--main-green-8);
+  border-radius: 8px;
 }
 
 .library-book__page {
@@ -204,8 +220,6 @@
 .library-book__page--left {
   border-right: dashed var(--size-2xs) var(--main-green-3);
   border-radius: 8px 0 0 8px;
-  /* Page edges peeking out under the cover. */
-  box-shadow: var(--app-glow), -4px 4px 0 var(--main-green-8);
   justify-content: center;
   text-align: center;
 }
@@ -213,7 +227,6 @@
 .library-book__page--right {
   border-left: none;
   border-radius: 0 8px 8px 0;
-  box-shadow: var(--app-glow), 4px 4px 0 var(--main-green-8);
   justify-content: center;
 }
 
