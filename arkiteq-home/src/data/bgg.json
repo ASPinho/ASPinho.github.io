@@ -1,5 +1,661 @@
 {
   "source": "BoardGameGeek XML API (https://boardgamegeek.com)",
-  "fetchedAt": null,
-  "games": {}
+  "fetchedAt": "2026-12-18",
+  "games": {
+    "2511": {
+      "name": "Sherlock Holmes Consulting Detective: The Thames Murders & Other Cases",
+      "minPlayers": 1,
+      "maxPlayers": 8,
+      "playingTime": 120,
+      "bestPlayers": [
+        2
+      ],
+      "weight": 2.66
+    },
+    "14996": {
+      "name": "Ticket to Ride: Europe",
+      "minPlayers": 2,
+      "maxPlayers": 5,
+      "playingTime": 60,
+      "bestPlayers": [
+        4
+      ],
+      "weight": 1.91
+    },
+    "92415": {
+      "name": "Skull",
+      "minPlayers": 3,
+      "maxPlayers": 6,
+      "playingTime": 45,
+      "bestPlayers": [
+        5,
+        6
+      ],
+      "weight": 1.12
+    },
+    "96848": {
+      "name": "Mage Knight Board Game",
+      "minPlayers": 1,
+      "maxPlayers": 4,
+      "playingTime": 240,
+      "bestPlayers": [
+        1,
+        2
+      ],
+      "weight": 4.38
+    },
+    "149869": {
+      "name": "Sherlock 13",
+      "minPlayers": 2,
+      "maxPlayers": 4,
+      "playingTime": 15,
+      "bestPlayers": [
+        4
+      ],
+      "weight": 1.62
+    },
+    "161936": {
+      "name": "Pandemic Legacy: Season 1",
+      "minPlayers": 2,
+      "maxPlayers": 4,
+      "playingTime": 60,
+      "bestPlayers": [
+        4
+      ],
+      "weight": 2.83
+    },
+    "162886": {
+      "name": "Spirit Island",
+      "minPlayers": 1,
+      "maxPlayers": 4,
+      "playingTime": 120,
+      "bestPlayers": [
+        2
+      ],
+      "weight": 4.08
+    },
+    "163412": {
+      "name": "Patchwork",
+      "minPlayers": 2,
+      "maxPlayers": 2,
+      "playingTime": 30,
+      "bestPlayers": [
+        2
+      ],
+      "weight": 1.6
+    },
+    "169786": {
+      "name": "Scythe",
+      "minPlayers": 1,
+      "maxPlayers": 5,
+      "playingTime": 115,
+      "bestPlayers": [
+        4
+      ],
+      "weight": 3.45
+    },
+    "174430": {
+      "name": "Gloomhaven",
+      "minPlayers": 1,
+      "maxPlayers": 4,
+      "playingTime": 120,
+      "bestPlayers": [
+        3
+      ],
+      "weight": 3.92
+    },
+    "178900": {
+      "name": "Codenames",
+      "minPlayers": 2,
+      "maxPlayers": 8,
+      "playingTime": 15,
+      "bestPlayers": [
+        6,
+        8
+      ],
+      "weight": 1.25
+    },
+    "180020": {
+      "name": "Virus!",
+      "minPlayers": 2,
+      "maxPlayers": 6,
+      "playingTime": 20,
+      "bestPlayers": [
+        4
+      ],
+      "weight": 1.06
+    },
+    "215311": {
+      "name": "Downforce",
+      "minPlayers": 2,
+      "maxPlayers": 6,
+      "playingTime": 40,
+      "bestPlayers": [
+        3,
+        6
+      ],
+      "weight": 1.73
+    },
+    "217372": {
+      "name": "The Quest for El Dorado",
+      "minPlayers": 2,
+      "maxPlayers": 4,
+      "playingTime": 60,
+      "bestPlayers": [
+        2,
+        4
+      ],
+      "weight": 1.94
+    },
+    "232832": {
+      "name": "Century: Golem Edition",
+      "minPlayers": 2,
+      "maxPlayers": 5,
+      "playingTime": 45,
+      "bestPlayers": [
+        3,
+        4
+      ],
+      "weight": 1.72
+    },
+    "244536": {
+      "name": "Tiny Epic Zombies",
+      "minPlayers": 1,
+      "maxPlayers": 5,
+      "playingTime": 45,
+      "bestPlayers": [
+        3
+      ],
+      "weight": 2.5
+    },
+    "246150": {
+      "name": "Arraial",
+      "minPlayers": 1,
+      "maxPlayers": 4,
+      "playingTime": 30,
+      "bestPlayers": [
+        2
+      ],
+      "weight": 1.58
+    },
+    "256804": {
+      "name": "Exploding Kittens: Party Pack",
+      "minPlayers": 2,
+      "maxPlayers": 10,
+      "playingTime": 15,
+      "bestPlayers": [
+        5,
+        6,
+        7
+      ],
+      "weight": 1.07
+    },
+    "257283": {
+      "name": "Tiny Epic Mechs",
+      "minPlayers": 1,
+      "maxPlayers": 4,
+      "playingTime": 60,
+      "bestPlayers": [
+        3,
+        4
+      ],
+      "weight": 2.56
+    },
+    "283619": {
+      "name": "Century: Golem Edition – Eastern Mountains",
+      "minPlayers": 2,
+      "maxPlayers": 4,
+      "playingTime": 45,
+      "bestPlayers": [
+        3
+      ],
+      "weight": 2.21
+    },
+    "288679": {
+      "name": "Ticket to Ride Map Collection 7: Japan & Italy",
+      "minPlayers": 2,
+      "maxPlayers": 5,
+      "playingTime": 60,
+      "bestPlayers": [
+        4
+      ],
+      "weight": 2.02
+    },
+    "295770": {
+      "name": "Frosthaven",
+      "minPlayers": 1,
+      "maxPlayers": 4,
+      "playingTime": 180,
+      "bestPlayers": [
+        3
+      ],
+      "weight": 4.41
+    },
+    "301242": {
+      "name": "Skyjo Action",
+      "minPlayers": 2,
+      "maxPlayers": 8,
+      "playingTime": 30,
+      "bestPlayers": [
+        4
+      ],
+      "weight": 1.17
+    },
+    "305682": {
+      "name": "Rolling Realms",
+      "minPlayers": 1,
+      "maxPlayers": 6,
+      "playingTime": 30,
+      "bestPlayers": [
+        1,
+        2
+      ],
+      "weight": 2
+    },
+    "306321": {
+      "name": "Night of the Ninja",
+      "minPlayers": 4,
+      "maxPlayers": 11,
+      "playingTime": 30,
+      "bestPlayers": [
+        6,
+        7,
+        8
+      ],
+      "weight": 1.84
+    },
+    "309113": {
+      "name": "Ticket to Ride: Amsterdam",
+      "minPlayers": 2,
+      "maxPlayers": 4,
+      "playingTime": 15,
+      "bestPlayers": [
+        4
+      ],
+      "weight": 1.42
+    },
+    "312318": {
+      "name": "Century: Golem Edition – An Endless World",
+      "minPlayers": 2,
+      "maxPlayers": 4,
+      "playingTime": 45,
+      "bestPlayers": [
+        3
+      ],
+      "weight": 2.16
+    },
+    "328479": {
+      "name": "Living Forest",
+      "minPlayers": 2,
+      "maxPlayers": 4,
+      "playingTime": 40,
+      "bestPlayers": [
+        3
+      ],
+      "weight": 2.22
+    },
+    "328871": {
+      "name": "Terraforming Mars: Ares Expedition",
+      "minPlayers": 1,
+      "maxPlayers": 4,
+      "playingTime": 60,
+      "bestPlayers": [
+        3
+      ],
+      "weight": 2.93
+    },
+    "331787": {
+      "name": "Tiny Epic Dungeons",
+      "minPlayers": 1,
+      "maxPlayers": 4,
+      "playingTime": 60,
+      "bestPlayers": [
+        1,
+        2
+      ],
+      "weight": 3.11
+    },
+    "332290": {
+      "name": "Stardew Valley: The Board Game",
+      "minPlayers": 1,
+      "maxPlayers": 4,
+      "playingTime": 150,
+      "bestPlayers": [
+        2
+      ],
+      "weight": 2.77
+    },
+    "333539": {
+      "name": "The Siege of Runedar",
+      "minPlayers": 1,
+      "maxPlayers": 4,
+      "playingTime": 90,
+      "bestPlayers": [
+        2,
+        3
+      ],
+      "weight": 2.37
+    },
+    "335609": {
+      "name": "TEN",
+      "minPlayers": 1,
+      "maxPlayers": 5,
+      "playingTime": 30,
+      "bestPlayers": [
+        4
+      ],
+      "weight": 1.45
+    },
+    "336986": {
+      "name": "Flamecraft",
+      "minPlayers": 1,
+      "maxPlayers": 5,
+      "playingTime": 60,
+      "bestPlayers": [
+        3
+      ],
+      "weight": 2.2
+    },
+    "338376": {
+      "name": "A Gest of Robin Hood",
+      "minPlayers": 2,
+      "maxPlayers": 2,
+      "playingTime": 90,
+      "bestPlayers": [
+        2
+      ],
+      "weight": 3.04
+    },
+    "342848": {
+      "name": "World of Warcraft: Wrath of the Lich King",
+      "minPlayers": 1,
+      "maxPlayers": 5,
+      "playingTime": 60,
+      "bestPlayers": [
+        3
+      ],
+      "weight": 2.29
+    },
+    "342900": {
+      "name": "Earthborne Rangers",
+      "minPlayers": 1,
+      "maxPlayers": 4,
+      "playingTime": 240,
+      "bestPlayers": [
+        2
+      ],
+      "weight": 3.49
+    },
+    "349067": {
+      "name": "The Lord of the Rings: The Card Game – Revised Core Set",
+      "minPlayers": 1,
+      "maxPlayers": 4,
+      "playingTime": 120,
+      "bestPlayers": [
+        1,
+        2
+      ],
+      "weight": 3.61
+    },
+    "350184": {
+      "name": "Earth",
+      "minPlayers": 1,
+      "maxPlayers": 5,
+      "playingTime": 90,
+      "bestPlayers": [
+        2,
+        3
+      ],
+      "weight": 2.91
+    },
+    "352515": {
+      "name": "Trio",
+      "minPlayers": 3,
+      "maxPlayers": 6,
+      "playingTime": 15,
+      "bestPlayers": [
+        4,
+        5
+      ],
+      "weight": 1.08
+    },
+    "356033": {
+      "name": "Libertalia: Winds of Galecrest",
+      "minPlayers": 1,
+      "maxPlayers": 6,
+      "playingTime": 60,
+      "bestPlayers": [
+        4,
+        5,
+        6
+      ],
+      "weight": 2.19
+    },
+    "358690": {
+      "name": "Mantis",
+      "minPlayers": 2,
+      "maxPlayers": 6,
+      "playingTime": 10,
+      "bestPlayers": [
+        4,
+        5
+      ],
+      "weight": 1.04
+    },
+    "358737": {
+      "name": "Leviathan Wilds",
+      "minPlayers": 1,
+      "maxPlayers": 4,
+      "playingTime": 90,
+      "bestPlayers": [
+        2,
+        3
+      ],
+      "weight": 2.6
+    },
+    "364073": {
+      "name": "Splendor Duel",
+      "minPlayers": 2,
+      "maxPlayers": 2,
+      "playingTime": 30,
+      "bestPlayers": [
+        2
+      ],
+      "weight": 2.05
+    },
+    "368173": {
+      "name": "Let's Go! To Japan",
+      "minPlayers": 1,
+      "maxPlayers": 4,
+      "playingTime": 60,
+      "bestPlayers": [
+        3
+      ],
+      "weight": 2.27
+    },
+    "370591": {
+      "name": "Dorfromantik: The Board Game",
+      "minPlayers": 1,
+      "maxPlayers": 6,
+      "playingTime": 60,
+      "bestPlayers": [
+        1,
+        2
+      ],
+      "weight": 1.64
+    },
+    "373106": {
+      "name": "Sky Team",
+      "minPlayers": 2,
+      "maxPlayers": 2,
+      "playingTime": 20,
+      "bestPlayers": [
+        2
+      ],
+      "weight": 2.04
+    },
+    "377470": {
+      "name": "Sail",
+      "minPlayers": 2,
+      "maxPlayers": 2,
+      "playingTime": 20,
+      "bestPlayers": [
+        2
+      ],
+      "weight": 2.21
+    },
+    "390092": {
+      "name": "Ticket to Ride Legacy: Legends of the West",
+      "minPlayers": 2,
+      "maxPlayers": 5,
+      "playingTime": 90,
+      "bestPlayers": [
+        4
+      ],
+      "weight": 2.55
+    },
+    "393672": {
+      "name": "Gloomhaven: Buttons & Bugs",
+      "minPlayers": 1,
+      "maxPlayers": 1,
+      "playingTime": 20,
+      "bestPlayers": [
+        1
+      ],
+      "weight": 3.33
+    },
+    "404538": {
+      "name": "Kinfire Delve: Scorn's Stockade",
+      "minPlayers": 1,
+      "maxPlayers": 2,
+      "playingTime": 60,
+      "bestPlayers": [
+        2
+      ],
+      "weight": 2.14
+    },
+    "410201": {
+      "name": "Wyrmspan",
+      "minPlayers": 1,
+      "maxPlayers": 5,
+      "playingTime": 90,
+      "bestPlayers": [
+        3
+      ],
+      "weight": 2.83
+    },
+    "414317": {
+      "name": "Harmonies",
+      "minPlayers": 1,
+      "maxPlayers": 4,
+      "playingTime": 45,
+      "bestPlayers": [
+        2,
+        3
+      ],
+      "weight": 2.01
+    },
+    "420033": {
+      "name": "Vantage",
+      "minPlayers": 1,
+      "maxPlayers": 6,
+      "playingTime": 180,
+      "bestPlayers": [
+        1,
+        2
+      ],
+      "weight": 2.35
+    },
+    "421006": {
+      "name": "The Lord of the Rings: Duel for Middle-earth",
+      "minPlayers": 2,
+      "maxPlayers": 2,
+      "playingTime": 30,
+      "bestPlayers": [
+        2
+      ],
+      "weight": 2.07
+    },
+    "429293": {
+      "name": "The Lord of the Rings: The Fellowship of the Ring – Trick-Taking Game",
+      "minPlayers": 1,
+      "maxPlayers": 4,
+      "playingTime": 20,
+      "bestPlayers": [
+        4
+      ],
+      "weight": 1.93
+    },
+    "436215": {
+      "name": "The Hobbit: There & Back Again",
+      "minPlayers": 1,
+      "maxPlayers": 4,
+      "playingTime": 30,
+      "bestPlayers": [
+        2
+      ],
+      "weight": 1.83
+    },
+    "436217": {
+      "name": "The Lord of the Rings: Fate of the Fellowship",
+      "minPlayers": 1,
+      "maxPlayers": 5,
+      "playingTime": 150,
+      "bestPlayers": [
+        3
+      ],
+      "weight": 3.11
+    },
+    "443306": {
+      "name": "Deckers",
+      "minPlayers": 1,
+      "maxPlayers": 4,
+      "playingTime": 90,
+      "bestPlayers": [
+        1,
+        2
+      ],
+      "weight": 3.8
+    },
+    "448271": {
+      "name": "The Lord of the Rings: The Two Towers – Trick-Taking Game",
+      "minPlayers": 1,
+      "maxPlayers": 4,
+      "playingTime": 20,
+      "bestPlayers": [
+        4
+      ],
+      "weight": 2.3
+    },
+    "459928": {
+      "name": "Dungeon Crawler Carl: Unstoppable",
+      "minPlayers": 1,
+      "maxPlayers": 2,
+      "playingTime": 0,
+      "bestPlayers": [
+        1
+      ],
+      "weight": 3.17
+    },
+    "462192": {
+      "name": "The Crew: Journey to the Ends of the Earth",
+      "minPlayers": 2,
+      "maxPlayers": 5,
+      "playingTime": 20,
+      "bestPlayers": [
+        4
+      ],
+      "weight": 2.22
+    },
+    "473161": {
+      "name": "Buttons & Bugs: Pub Crawlers",
+      "minPlayers": 1,
+      "maxPlayers": 1,
+      "playingTime": 30,
+      "bestPlayers": [
+        1
+      ],
+      "weight": null
+    }
+  }
 }
