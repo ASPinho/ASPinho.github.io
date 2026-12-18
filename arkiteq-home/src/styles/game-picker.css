@@ -753,8 +753,29 @@
   .picker-display .picker-display__gear { font-size: 40px; }
 
   .picker-lever__caption { display: none; }
-  .picker-lever { gap: 4px; }
-  .picker-lever__track { height: 38px; }
+  /* Labels sit inside the track, so the levers need no row underneath:
+     the thumb fills the chosen slot and its label turns dark. */
+  .picker-lever { display: grid; gap: 0; }
+  .picker-lever__track,
+  .picker-lever__labels { grid-area: 1 / 1; }
+  .picker-lever__track { height: 30px; }
+  .picker-lever__slot::after { display: none; }
+  .picker-lever__thumb {
+    top: 3px;
+    bottom: 3px;
+    height: auto;
+    width: calc(100% / var(--lever-count) - 6px);
+    transform: translateX(-50%);
+  }
+  .picker-lever__labels {
+    position: relative;
+    align-items: center;
+    pointer-events: none;
+    padding: 0 3px;
+    box-sizing: border-box;
+  }
+  .picker-lever__labels button.is-active,
+  .picker-lever--weight .picker-lever__labels button.is-active { color: #04211A; }
   /* Mode and weight levers side by side, RESET under them. */
   .picker-panel__mode { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 6px 14px; }
   .picker-panel__mode .picker-lever__track,
