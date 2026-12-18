@@ -98,7 +98,10 @@ function useFitPanelToHeight(panelRef: React.RefObject<HTMLDivElement | null>) {
             if (!query.matches) return;
             const visible = window.visualViewport?.height ?? window.innerHeight;
             const top = panel.getBoundingClientRect().top + window.scrollY;
-            const available = visible - top - 8;
+            // The footer must fit too, so the page never scrolls: a touch that
+            // misses a dial would otherwise scroll instead of turning it.
+            const footer = panel.parentElement?.querySelector<HTMLElement>(".game-picker__footer")?.offsetHeight ?? 0;
+            const available = visible - top - 8 - footer;
             const natural = panel.offsetHeight;
             if (natural > 0 && available < natural) {
                 // Scaling down widens the columns, which can make the panel taller: settle in a few steps.

@@ -137,7 +137,8 @@ export function Lever<T>({label, className, options, value, onChange}: LeverProp
     };
 
     return (
-        <div className={"picker-lever" + (className ? " " + className : "")}>
+        <div className={"picker-lever" + (className ? " " + className : "")}
+             style={{"--lever-count": options.length} as React.CSSProperties}>
             <div className="picker-caption picker-lever__caption">{label}</div>
             <div
                 className="picker-lever__track"
