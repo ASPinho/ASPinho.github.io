@@ -202,3 +202,17 @@ describe("Legacy games", () => {
         expect(picked).toEqual(["Plain"]);
     });
 });
+
+describe("Game Picker button zone", () => {
+    it("has RANDOM, which jumps to another match, and RESET back to neutral", () => {
+        render(<MemoryRouter><GamePicker/></MemoryRouter>);
+        fireEvent.click(screen.getByRole("button", {name: "Card Game"}));
+        const random = screen.getByRole("button", {name: "Jump to a random match"});
+        expect(random).not.toBeDisabled();
+        fireEvent.click(random);
+        expect(screen.queryByText(/^Match 1 \//)).not.toBeInTheDocument();
+        fireEvent.click(screen.getByRole("button", {name: "Reset all settings"}));
+        expect(screen.getByRole("button", {name: "Jump to a random match"})).toBeDisabled();
+        expect(screen.getByRole("button", {name: "Not in use yet"})).toBeDisabled();
+    });
+});

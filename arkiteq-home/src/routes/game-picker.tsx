@@ -9,6 +9,7 @@ import {
     getWeightBand,
     WeightBand,
     GameTag,
+    getBggUrl,
     getDisplayTags,
     getGames,
     isNeutral,
@@ -47,12 +48,14 @@ const WEIGHT_OPTIONS: DialOption<WeightBand>[] = [
 /** Tag buttons, in panel order, with the short code printed on each button. */
 const TAG_BUTTONS: {tag: GameTag; code: string}[] = [
     {tag: "Card Game", code: "CRD"},
+    {tag: "Deck Building", code: "DBK"},
     {tag: "Bluffing", code: "BLF"},
     {tag: "Deduction", code: "DED"},
+    {tag: "Trick Taking", code: "TRK"},
     {tag: "Campaign", code: "CMP"},
+    {tag: "Dungeon Crawler", code: "DNG"},
     {tag: "Party", code: "PTY"},
     {tag: "Pandemic", code: "PAN"},
-    {tag: "Trick Taking", code: "TRK"},
     {tag: "Victory points", code: "VP"},
 ];
 
@@ -280,6 +283,8 @@ function GamePicker() {
                                             </React.Fragment>
                                         ))}
                                     </div>}
+                                {getBggUrl(current) &&
+                                    <a className="picker-display__bgg" href={getBggUrl(current)!} target="_blank" rel="noreferrer">BGG ↗</a>}
                               </>
                             : <>
                                 <div className="picker-display__name">No match</div>
@@ -296,10 +301,6 @@ function GamePicker() {
                                onChange={mode => updateFilters({mode})}/>
                         <Lever label="Weight" className="picker-lever--weight" options={weightOptions}
                                value={filters.weight} onChange={weight => updateFilters({weight})}/>
-                        <div className="picker-reset">
-                            <SmallPlateButton label="RESET" title="Reset all settings" disabled={neutral}
-                                              onClick={() => { setFilters(DEFAULT_PICKER_FILTERS); setPosition(0); }}/>
-                        </div>
                     </div>
                     <div className="picker-panel__duration">
                         <Dial label="Avg minutes" options={durationOptions} value={filters.maxDuration}
@@ -307,11 +308,18 @@ function GamePicker() {
                     </div>
 
                     <div className="picker-tags" role="group" aria-label="Tags">
-                        <div className="picker-tags__group picker-tags__group--a">{TAG_BUTTONS.slice(0, 4).map(tagButton)}</div>
-                        <div className="picker-tags__group picker-tags__group--b">{TAG_BUTTONS.slice(4).map(tagButton)}</div>
+                        <div className="picker-tags__group picker-tags__group--a">{TAG_BUTTONS.slice(0, 5).map(tagButton)}</div>
+                        <div className="picker-tags__group picker-tags__group--b">{TAG_BUTTONS.slice(5).map(tagButton)}</div>
                     </div>
 
                     <div className="picker-actions">
+                        <Paddle small side="left" label="RESET" title="Reset all settings" disabled={neutral}
+                                onClick={() => { setFilters(DEFAULT_PICKER_FILTERS); setPosition(0); }}/>
+                        <div className="picker-reset">
+                            <SmallPlateButton label="RANDOM" title="Jump to a random match" disabled={results.length < 2}
+                                              onClick={() => setPosition((position + 1 + Math.floor(Math.random() * (results.length - 1))) % results.length)}/>
+                        </div>
+                        <Paddle small side="right" label="" title="Not in use yet" disabled onClick={() => {}}/>
                         <Paddle side="left" label="PREV" title="Previous game" disabled={position === 0}
                                 onClick={() => setPosition(position - 1)}/>
                         <PlateButton label="PICK" title="Save this pick as an image" disabled={!current || saving} onClick={savePanel}/>

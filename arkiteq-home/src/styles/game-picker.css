@@ -707,13 +707,37 @@
   .picker-tags { padding-top: 10px; gap: 4px; }
   .picker-lit { width: 74px; gap: 2px; }
   .picker-lit__cap { font-size: 12px; }
-  .picker-lit__label { font-size: 11px; }
+  .picker-lit__label { font-size: 10px; letter-spacing: .04em; }
 
   .picker-paddle svg { width: 74px; height: 48px; }
   .picker-plate svg { width: 108px; height: 56px; }
 }
 
 /*=== Phone, landscape: laid out like the wheel itself, without the page header ===*/
+/*=== Desktop: same wheel layout as phone landscape (dials and tags on the sides) ===*/
+@media (min-width: 760px) {
+  .picker-panel {
+    grid-template-columns: minmax(220px, 1fr) minmax(0, 2.2fr) minmax(220px, 1fr);
+    grid-template-areas:
+      "players leds duration"
+      "players display duration"
+      "tags-a mode tags-b"
+      "tags-a actions tags-b"
+      "export export export";
+    column-gap: 16px;
+    row-gap: 14px;
+  }
+  .picker-panel__players, .picker-panel__duration { justify-self: center; }
+  .picker-lever__caption { display: none; }
+  .picker-panel__mode { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 18px; }
+  .picker-tags { display: contents; }
+  .picker-tags__group { display: grid; grid-template-columns: repeat(2, 96px); gap: 8px 10px; justify-content: center; }
+    .picker-tags__group--a { grid-area: tags-a; }
+  .picker-tags__group--b { grid-area: tags-b; }
+  .picker-tags__group--a > :first-child, .picker-tags__group--a > :nth-child(2) { grid-column: 1; }
+  .picker-tags__group--b > :first-child { grid-column: 2; }
+}
+
 @media (orientation: landscape) and (max-height: 500px) {
   #root:has(.game-picker) #header {
     display: none;
@@ -789,6 +813,9 @@
     justify-content: center;
   }
 
+  /* Five buttons per side: the odd one out takes the top row, on the outer edge. */
+    .picker-tags__group--a > :first-child, .picker-tags__group--a > :nth-child(2) { grid-column: 1; }
+  .picker-tags__group--b > :first-child { grid-column: 2; }
   .picker-tags__group--a { grid-area: tags-a; }
   .picker-tags__group--b { grid-area: tags-b; }
 
@@ -823,13 +850,14 @@
 }
 
 /*=== Phones, both orientations ===*/
-@media (max-width: 759px) and (orientation: portrait), (orientation: landscape) and (max-height: 500px) {
+@media all {
   /* Labels sit inside the track, so the levers need no row underneath:
      the thumb fills the chosen slot and its label turns dark. */
   .picker-lever { display: grid; gap: 0; }
   .picker-lever__track,
-  .picker-lever__labels { grid-area: 1 / 1; }
-  .picker-lever__track { height: 30px; }
+  .picker-lever__labels { grid-area: 2 / 1; }
+  .picker-lever__caption { margin-bottom: 8px; }
+  .picker-lever__track { height: 36px; }
   .picker-lever__slot::after { display: none; }
   .picker-lever__thumb {
     top: 3px;
@@ -848,5 +876,26 @@
   .picker-lever__labels button.is-active,
   .picker-lever--weight .picker-lever__labels button.is-active { color: #04211A; }
   /* Smaller text, so it sits inside the thumb with room to spare. */
-  .picker-lever .picker-lever__labels button { font-size: 10px; letter-spacing: .1em; }
+  .picker-lever .picker-lever__labels button { font-size: 12px; letter-spacing: .1em; }
+}
+
+/* Themed button zone: RESET / RANDOM / spare on top, PREV / PICK / NEXT below. */
+.picker-panel .picker-actions { display: grid; grid-template-columns: auto auto auto; justify-content: center; align-items: center; column-gap: 22px; row-gap: 6px; }
+.picker-actions .picker-reset { justify-self: center; padding: 0; }
+.picker-paddle--small { justify-self: center; }
+.picker-paddle.picker-paddle--small svg { width: 66px; height: 30px; }
+.picker-paddle.picker-paddle--small text { font-size: 19px; }
+.picker-display__bgg { position: absolute; right: 12px; bottom: 10px; font-size: 12px; letter-spacing: .1em; color: var(--main-green-2); text-decoration: underline; }
+@media (max-width: 759px) and (orientation: portrait) { .picker-display__bgg { bottom: 6px; font-size: 10px; right: 10px; } }
+@media (orientation: landscape) and (max-height: 500px) { .picker-display__bgg { bottom: 4px; font-size: 9px; } }
+@media (max-width: 759px) and (orientation: portrait), (orientation: landscape) and (max-height: 500px) {
+  .picker-lever__track { height: 30px; }
+  .picker-lever .picker-lever__labels button { font-size: 10px; }
+}
+@media (max-width: 759px) and (orientation: portrait) { .picker-display__tags { left: 44px; right: 44px; } }
+@media (orientation: landscape) and (max-height: 500px) { .picker-display__tags { left: 44px; right: 44px; } }
+/* Portrait: the dashed separator sits above the button zone, not above the tag buttons. */
+@media (max-width: 759px) and (orientation: portrait) {
+  .picker-tags { border-top: 0; padding-top: 0; }
+  .picker-actions { border-top: 2px dashed var(--main-green-8); padding-top: 12px; }
 }
