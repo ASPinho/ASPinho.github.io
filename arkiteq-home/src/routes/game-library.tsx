@@ -27,6 +27,11 @@ function titleHash(text: string) {
     return (hash % 1000) / 1000;
 }
 
+/** "12 games", or "1 game". */
+function countLabel(count: number) {
+    return `${count} ${count === 1 ? "game" : "games"}`;
+}
+
 /** One book on the shelf: only the title (and subtitle) on its spine. */
 function Spine({game, onOpen}: {game: Game; onOpen(): void}) {
     const hash = titleHash(game.title + (game.subtitle ?? ""));
@@ -95,8 +100,8 @@ function OpenBook({game, onClose}: {game: Game; onClose(): void}) {
 }
 
 /** The filters, styled as a library request slip. Filters apply as you fill them in. */
-function RequestSlip({filters, tags, playerOptions, matches, total, onChange, onClear, onClose}: {
-    filters: GameFilters; tags: GameTag[]; playerOptions: number[]; matches: number; total: number;
+function RequestSlip({filters, tags, playerOptions, matches, onChange, onClear, onClose}: {
+    filters: GameFilters; tags: GameTag[]; playerOptions: number[]; matches: number;
     onChange(changes: Partial<GameFilters>): void; onClear(): void; onClose(): void;
 }) {
     const toggleTag = (tag: GameTag) => onChange({
@@ -140,7 +145,7 @@ function RequestSlip({filters, tags, playerOptions, matches, total, onChange, on
                 ))}
             </fieldset>
             <div className="library-slip__footer">
-                <span className="library-slip__count">{matches} of {total} games</span>
+                <span className="library-slip__count">{countLabel(matches)}</span>
                 <button className="library-slip__clear" onClick={onClear}>Clear</button>
                 <button className="library-slip__done" onClick={onClose}>Done</button>
             </div>
@@ -171,7 +176,7 @@ function GameLibrary () {
         <DefaultLayout pageTitle={"Game Library"} hasBackNavigation={true}>
             <div className="game-library">
                 <div className="library-bar">
-                    <span className="library-bar__count">{filteredGames.length} of {games.length} games</span>
+                    <span className="library-bar__count">{countLabel(filteredGames.length)}</span>
                     <button className={"library-bar__request" + (activeCount > 0 ? " is-active" : "")}
                             onClick={() => setSlipOpen(true)}>
                         Request slip{activeCount > 0 && <span className="library-bar__badge">{activeCount}</span>}
@@ -206,7 +211,7 @@ function GameLibrary () {
             {openGame && <OpenBook game={openGame} onClose={() => setOpenGame(null)}/>}
             {slipOpen &&
                 <RequestSlip filters={filters} tags={tags} playerOptions={playerOptions}
-                             matches={filteredGames.length} total={games.length}
+                             matches={filteredGames.length}
                              onChange={changes => setFilters({...filters, ...changes})}
                              onClear={() => setFilters(EMPTY_FILTERS)}
                              onClose={() => setSlipOpen(false)}/>}
