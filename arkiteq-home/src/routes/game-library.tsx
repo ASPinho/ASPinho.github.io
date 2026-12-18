@@ -138,7 +138,7 @@ function RequestSlip({filters, tags, playerOptions, matches, onChange, onClear, 
                 </label>
             </div>
             <fieldset className="library-slip__tags">
-                <legend>Kind</legend>
+                <legend>Kind (any of)</legend>
                 {tags.map(tag => (
                     <label key={tag} className="library-slip__check">
                         <input type="checkbox" checked={filters.tags.includes(tag)} onChange={() => toggleTag(tag)}/>
