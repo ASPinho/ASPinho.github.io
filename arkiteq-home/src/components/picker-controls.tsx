@@ -253,7 +253,8 @@ export function Paddle({side, label, title, disabled, onClick, small}: PaddlePro
     const boltX = side === "left" ? 102 : 18;
     return (
         <button type="button" className={"picker-paddle" + (small ? " picker-paddle--small" : "")} disabled={disabled} onClick={onClick} aria-label={title}>
-            <svg viewBox="0 0 120 80" aria-hidden="true">
+            <svg viewBox="0 0 120 80" aria-hidden="true"
+                 preserveAspectRatio={small ? (side === "left" ? "xMinYMid meet" : "xMaxYMid meet") : undefined}>
                 <path d={PADDLE_PATHS[side]}/>
                 <circle cx={boltX} cy="28" r="3.5"/>
                 <circle cx={boltX} cy="50" r="3.5"/>
@@ -278,13 +279,15 @@ export function PlateButton({label, title, onClick, disabled}: {label: string; t
 }
 
 /** Small octagonal plate, for secondary actions such as reset. */
-export function SmallPlateButton({label, title, onClick, disabled}: {label: string; title: string; onClick: () => void; disabled?: boolean}) {
+export function SmallPlateButton({label, title, onClick, disabled, wide}: {label: string; title: string; onClick: () => void; disabled?: boolean; wide?: boolean}) {
+    // The wide plate is as wide as the PICK plate above which it sits, at the same height.
+    const w = wide ? 154 : 100;
     return (
-        <button type="button" className="picker-plate picker-plate--small" onClick={onClick} disabled={disabled} aria-label={title} title={title}>
-            <svg viewBox="0 0 100 36" aria-hidden="true">
-                <path d="M9 2 H91 L98 9 V27 L91 34 H9 L2 27 V9 Z"/>
-                <circle cx="11" cy="18" r="2.5"/><circle cx="89" cy="18" r="2.5"/>
-                <text x="50" y="23" textAnchor="middle">{label}</text>
+        <button type="button" className={"picker-plate picker-plate--small" + (wide ? " picker-plate--wide" : "")} onClick={onClick} disabled={disabled} aria-label={title} title={title}>
+            <svg viewBox={`0 0 ${w} 36`} aria-hidden="true">
+                <path d={`M9 2 H${w - 9} L${w - 2} 9 V27 L${w - 9} 34 H9 L2 27 V9 Z`}/>
+                <circle cx="11" cy="18" r="2.5"/><circle cx={w - 11} cy="18" r="2.5"/>
+                <text x={w / 2} y="23" textAnchor="middle">{label}</text>
             </svg>
         </button>
     );

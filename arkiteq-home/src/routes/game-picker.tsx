@@ -176,6 +176,7 @@ function GamePicker() {
     const [position, setPosition] = useState(0);
     const [saving, setSaving] = useState(false);
     const panelRef = useRef<HTMLDivElement>(null);
+    const displayRef = useRef<HTMLDivElement>(null);
     useFitPanelToHeight(panelRef);
     usePickerManifest();
 
@@ -195,15 +196,16 @@ function GamePicker() {
 
     const savePanel = async () => {
         const panel = panelRef.current;
-        if (!panel || !current) return;
+        const display = displayRef.current;
+        if (!panel || !display || !current) return;
         setSaving(true);
         panel.classList.add("is-exporting");
         try {
-            const blob = await toBlob(panel, {
+            // The image is just the display with the pick, without its BGG link.
+            const blob = await toBlob(display, {
                 pixelRatio: 2,
                 backgroundColor: "#021410",
-                // The image shows the pick, not the controls used to browse and save it.
-                filter: node => !(node instanceof Element && (node.classList.contains("picker-actions") || node.classList.contains("picker-reset"))),
+                filter: node => !(node instanceof Element && node.classList.contains("picker-display__bgg")),
             });
             if (blob) {
                 await shareOrDownload(blob, `game-picker-${slugify(current.title + " " + (current.subtitle ?? ""))}.png`);
@@ -250,7 +252,7 @@ function GamePicker() {
                         <LedStrip lit={getLitLeds(current ? position + 1 : 0, results.length, LED_COUNT)}/>
                     </div>
 
-                    <div className="picker-display" aria-live="polite">
+                    <div className="picker-display" aria-live="polite" ref={displayRef}>
                         {!neutral &&
                             <span className="picker-display__count">
                                 Match {results.length > 0 ? position + 1 : 0} / {results.length}
@@ -316,7 +318,7 @@ function GamePicker() {
                         <Paddle small side="left" label="RESET" title="Reset all settings" disabled={neutral}
                                 onClick={() => { setFilters(DEFAULT_PICKER_FILTERS); setPosition(0); }}/>
                         <div className="picker-reset">
-                            <SmallPlateButton label="RANDOM" title="Jump to a random match" disabled={results.length < 2}
+                            <SmallPlateButton wide label="RANDOM" title="Jump to a random match" disabled={results.length < 2}
                                               onClick={() => setPosition((position + 1 + Math.floor(Math.random() * (results.length - 1))) % results.length)}/>
                         </div>
                         <Paddle small side="right" label="" title="Not in use yet" disabled onClick={() => {}}/>
@@ -326,8 +328,6 @@ function GamePicker() {
                         <Paddle side="right" label="NEXT" title="Next game" disabled={position >= results.length - 1}
                                 onClick={() => setPosition(position + 1)}/>
                     </div>
-
-                    <div className="picker-export-only">arkiteq.dev // game picker</div>
                 </div>
 
                 {/* Required by the BGG XML API terms once BGG data (e.g. "Best" player counts) feeds the picker. */}

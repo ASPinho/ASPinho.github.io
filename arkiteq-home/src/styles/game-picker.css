@@ -579,21 +579,6 @@
   cursor: default;
 }
 
-/*=== Shared image ===*/
-.picker-export-only {
-  grid-area: export;
-  display: none;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  text-align: center;
-  color: var(--main-green-3);
-}
-
-.picker-panel.is-exporting .picker-export-only {
-  display: block;
-}
 
 @media (max-width: 599px) {
   #main-content:has(> .game-picker) {
@@ -882,7 +867,13 @@
 /* Themed button zone: RESET / RANDOM / spare on top, PREV / PICK / NEXT below. */
 .picker-panel .picker-actions { display: grid; grid-template-columns: auto auto auto; justify-content: center; align-items: center; column-gap: 22px; row-gap: 6px; }
 .picker-actions .picker-reset { justify-self: center; padding: 0; }
-.picker-paddle--small { justify-self: center; }
+/* The small paddles line up with the outer edge of PREV and NEXT below them. */
+.picker-actions > .picker-paddle--small:first-child { justify-self: start; margin-left: 2px; }
+.picker-actions > .picker-paddle--small:nth-child(3) { justify-self: end; margin-right: 2px; }
+.picker-actions .picker-reset:has(.picker-plate--wide) { justify-self: stretch; }
+/* Sized by the PICK plate's column without widening it. */
+.picker-plate.picker-plate--wide { width: 0; min-width: 100%; }
+.picker-plate.picker-plate--wide svg { width: 100%; height: auto; }
 .picker-paddle.picker-paddle--small svg { width: 66px; height: 30px; }
 .picker-paddle.picker-paddle--small text { font-size: 19px; }
 .picker-display__bgg { position: absolute; right: 12px; bottom: 10px; font-size: 12px; letter-spacing: .1em; color: var(--main-green-2); text-decoration: underline; }
