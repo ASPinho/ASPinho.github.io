@@ -20,8 +20,8 @@
   ],
   "start_url": "/game-picker",
   "display": "standalone",
-  "theme_color": "#04211A",
-  "background_color": "#04211A",
+  "theme_color": "#021410",
+  "background_color": "#021410",
   "id": "/game-picker",
   "scope": "/"
 }
