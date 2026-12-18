@@ -110,8 +110,10 @@ function RequestSlip({filters, tags, playerOptions, matches, onChange, onClear, 
     return (
         <Modal label="Request slip" className="library-slip" onClose={onClose}>
             <button className="library-close" onClick={onClose} aria-label="Close">×</button>
-            <h2 className="library-slip__heading">Request slip</h2>
-            <p className="library-slip__note">Fill in what you are looking for.</p>
+            <header className="library-slip__header">
+                <h2 className="library-slip__heading">Request slip</h2>
+                <p className="library-slip__note">Fill in what you are looking for.</p>
+            </header>
             <label className="library-slip__field">
                 <span>Title</span>
                 <input type="search" value={filters.query ?? ""} placeholder="any"
