@@ -834,4 +834,6 @@
   }
   .picker-lever__labels button.is-active,
   .picker-lever--weight .picker-lever__labels button.is-active { color: #04211A; }
+  /* Smaller text, so it sits inside the thumb with room to spare. */
+  .picker-lever .picker-lever__labels button { font-size: 10px; letter-spacing: .1em; }
 }
