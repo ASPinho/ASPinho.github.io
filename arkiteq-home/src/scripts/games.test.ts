@@ -1,5 +1,5 @@
 import {expect, test} from "vitest";
-import {EMPTY_FILTERS, formatPlayerCounts, formatPlayers, GAME_TAGS, filterGames, getBggUrl, getGames, getUsedTags} from "./games";
+import {EMPTY_FILTERS, formatPlayerCounts, formatPlayers, GAME_TAGS, filterGames, getBggUrl, getGames, getUsedTags, withBggData} from "./games";
 
 const games = getGames();
 
@@ -62,3 +62,15 @@ test("BGG link is built from the id", () => {
     expect(getBggUrl({...base, bggId: undefined})).toBeNull();
 });
 
+
+test("BGG data fills in Best counts and weight, but hand-typed values win", () => {
+    const base = {...games[0], bestPlayers: undefined, weight: undefined, bggId: 1};
+    expect(withBggData({...base, bggId: undefined})).toEqual({...base, bggId: undefined});
+    // An id that is not in bgg.json leaves the game unchanged.
+    expect(withBggData({...base, bggId: 999999999})).toEqual({...base, bggId: 999999999});
+
+    const data = {"1": {name: "X", minPlayers: 1, maxPlayers: 4, playingTime: 60, bestPlayers: [2, 3], weight: 2.5}};
+    expect(withBggData(base, data)).toMatchObject({bestPlayers: [2, 3], weight: 2.5});
+    expect(withBggData({...base, bestPlayers: [4], weight: 1}, data)).toMatchObject({bestPlayers: [4], weight: 1});
+    expect(withBggData(base, {"1": {...data["1"], bestPlayers: [], weight: null}})).toMatchObject({bestPlayers: undefined, weight: undefined});
+});

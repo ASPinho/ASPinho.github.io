@@ -1,3 +1,4 @@
+import bggData from "../data/bgg.json";
 /**
  * Broad tags people actually filter by (agreed with André, 17 Dec 2026).
  * The order here is the order of the filter chips.
@@ -21,6 +22,16 @@ export const GAME_TAGS = [
 ] as const;
 
 export type GameTag = typeof GAME_TAGS[number];
+
+/** One game in src/data/bgg.json. */
+export interface BggGame {
+    name: string;
+    minPlayers: number;
+    maxPlayers: number;
+    playingTime: number;
+    bestPlayers: number[];
+    weight: number | null;
+}
 
 export interface Game {
     title: string;
@@ -109,7 +120,21 @@ export function getGames() {
         {title: "Codenames", tags: ["Competitive", "Deduction", "Party"], averageDuration: 15, minPlayers: 2, maxPlayers: 8, bggId: 178900, weight: 1.30, route: "codenames"},
     ];
 
-    return games
+    return games.map(game => withBggData(game))
+}
+
+/**
+ * Fills in the BoardGameGeek "Best" player counts and weight from src/data/bgg.json,
+ * which the "Refresh BGG data" GitHub Action writes. Values typed in the list above win.
+ */
+export function withBggData(game: Game, data: Record<string, BggGame> = bggData.games as Record<string, BggGame>): Game {
+    const bgg = game.bggId ? data[String(game.bggId)] : undefined;
+    if (!bgg) return game;
+    return {
+        ...game,
+        bestPlayers: game.bestPlayers ?? (bgg.bestPlayers.length > 0 ? bgg.bestPlayers : undefined),
+        weight: game.weight ?? bgg.weight ?? undefined,
+    };
 }
 /**
  * Routes (relative to /game-library) that already have a dedicated page.
