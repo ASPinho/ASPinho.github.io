@@ -194,3 +194,11 @@ describe("getWeightBand", () => {
         expect(getWeightBand(base)).toBeUndefined();
     });
 });
+
+describe("Legacy games", () => {
+    it("never appear in the picker", () => {
+        const games = [game("Plain", ["Campaign"]), game("Pandemic Legacy", ["Campaign", "Legacy"])];
+        const picked = pickGames(games, {...DEFAULT_PICKER_FILTERS, tags: ["Campaign"]}).map(g => g.title);
+        expect(picked).toEqual(["Plain"]);
+    });
+});

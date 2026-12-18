@@ -10,6 +10,8 @@ export const GAME_TAGS = [
     "Bluffing",
     "Deduction",
     "Campaign",
+    /** Played once: the game changes for good (stickers, torn cards). Never in the Game Picker. */
+    "Legacy",
     /** Light games for groups: must support 5 or more players. */
     "Party",
     /** Built on the Pandemic system: spreading threats, outbreaks and cures. */
@@ -55,7 +57,7 @@ export function getGames() {
         {title: "Mage Knight", tags: ["Competitive", "Victory points"], averageDuration: 180, minPlayers: 1, maxPlayers: 4, bggId: 96848, weight: 4.38, route: "mage-knight"},
         {title: "Earthborne Rangers", tags: ["Cooperative", "Card Game", "Campaign"], averageDuration: 90, minPlayers: 1, maxPlayers: 4, bggId: 342900, weight: 3.50, route: "earthborne-rangers"},
         {title: "Spirit Island", tags: ["Cooperative"], averageDuration: 120, minPlayers: 1, maxPlayers: 4, bggId: 162886, weight: 4.08, route: "spirit-island"},
-        {title: "Pandemic Legacy", subtitle: "Season 1", tags: ["Cooperative", "Campaign", "Pandemic"], averageDuration: 60, minPlayers: 2, maxPlayers: 4, bggId: 161936, weight: 2.83, route: "pandemic-legacy-s1"},
+        {title: "Pandemic Legacy", subtitle: "Season 1", tags: ["Cooperative", "Campaign", "Legacy", "Pandemic"], averageDuration: 60, minPlayers: 2, maxPlayers: 4, bggId: 161936, weight: 2.83, route: "pandemic-legacy-s1"},
         {title: "Vantage", tags: ["Cooperative"], averageDuration: 150, minPlayers: 1, maxPlayers: 6, bggId: 420033, weight: 2.30, route: "vantage"},
         {title: "Scythe", tags: ["Cooperative", "Competitive", "Victory points"], averageDuration: 115, minPlayers: 1, maxPlayers: 5, bggId: 169786, weight: 3.45, route: "scythe"},
         {title: "The Siege of Runedar", tags: ["Cooperative"], averageDuration: 60, minPlayers: 1, maxPlayers: 4, bggId: 333539, weight: 2.30, route: "siege-of-runedar"},
@@ -82,7 +84,7 @@ export function getGames() {
         {title: "Kinfire Delve", subtitle: "Scorn's Stockade", tags: ["Cooperative", "Card Game"], averageDuration: 60, minPlayers: 1, maxPlayers: 2, bggId: 404538, weight: 2.10, route: "kinfire-delve-scorns-stockade"},
         {title: "Ticket to Ride", subtitle: "Europe", tags: ["Competitive", "Victory points"], averageDuration: 60, minPlayers: 2, maxPlayers: 5, bggId: 14996, weight: 1.90, route: "ttr-europe"},
         {title: "Ticket to Ride", subtitle: "Amsterdam", tags: ["Competitive", "Victory points"], averageDuration: 15, minPlayers: 2, maxPlayers: 4, bggId: 309113, weight: 1.50, route: "ttr-amsterdam"},
-        {title: "Ticket to Ride Legacy", subtitle: "Legends of the West", tags: ["Competitive", "Victory points", "Campaign"], averageDuration: 75, minPlayers: 2, maxPlayers: 5, bggId: 390092, weight: 2.60, route: "ttr-legends-of-the-west"},
+        {title: "Ticket to Ride Legacy", subtitle: "Legends of the West", tags: ["Competitive", "Victory points", "Campaign", "Legacy"], averageDuration: 75, minPlayers: 2, maxPlayers: 5, bggId: 390092, weight: 2.60, route: "ttr-legends-of-the-west"},
         {title: "Ticket to Ride", subtitle: "Japan", tags: ["Competitive", "Victory points"], averageDuration: 60, minPlayers: 2, maxPlayers: 5, bggId: 288679, weight: 2.02, route: "ttr-japan"},
         {title: "The Crew", subtitle: "Journey to the Ends of the Earth", tags: ["Cooperative", "Card Game", "Campaign", "Trick Taking"], averageDuration: 20, minPlayers: 3, maxPlayers: 5, bggId: 462192, weight: 2.22, route: "the-crew-ends-of-the-earth"},
         {title: "Night of the Ninja", tags: ["Competitive", "Bluffing", "Deduction", "Party"], averageDuration: 20, minPlayers: 4, maxPlayers: 11, bggId: 306321, weight: 1.90, route: "night-of-the-ninja"},
@@ -202,7 +204,7 @@ export function getPlayerRange(games: Game[]) {
 export type GameMode = "coop" | "both" | "comp";
 
 /** Tags offered as buttons on the Game Picker; coop/competitive has its own switch. */
-export const PICKER_TAGS = GAME_TAGS.filter(tag => tag !== "Cooperative" && tag !== "Competitive");
+export const PICKER_TAGS = GAME_TAGS.filter(tag => tag !== "Cooperative" && tag !== "Competitive" && tag !== "Legacy");
 
 /** BGG weight bands: light under 2, medium 2 to under 3, heavy 3 and up (out of 5). */
 export type WeightBand = "any" | "light" | "medium" | "heavy";
@@ -261,6 +263,8 @@ function fullTitle(game: Game) {
  */
 export function pickGames(games: Game[], filters: PickerFilters) {
     return filterGames(games, { players: filters.players, maxDuration: filters.maxDuration, tags: [] })
+        // Legacy games are played as a campaign you commit to, not picked for one night.
+        .filter(game => !game.tags.includes("Legacy"))
         .filter(game => matchesMode(game, filters.mode))
         .filter(game => matchesWeight(game, filters.weight))
         .filter(game => filters.tags.every(tag => game.tags.includes(tag)))
