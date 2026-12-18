@@ -3,6 +3,7 @@ import DefaultLayout from "../components/layouts/default-layout";
 import {getProfile} from "../scripts/portfolio";
 import poweredByBgg from "../images/bgg/powered-by-bgg-reversed-rgb.svg";
 import "../styles/game-library.css";
+import RotateButton from "../components/rotate-button";
 import {
     EMPTY_FILTERS,
     filterGamesInclusive,
@@ -209,6 +210,7 @@ function GameLibrary () {
                 {/* Required by the BGG XML API terms: a legible "Powered by BGG" logo linking back to BGG. */}
                 <footer className="game-library__footer">
                     <span>© {new Date().getFullYear()} {getProfile().name}</span>
+                    <RotateButton/>
                     <a className="powered-by-bgg" href="https://boardgamegeek.com" target="_blank" rel="noreferrer">
                         <img src={poweredByBgg} alt="Powered by BGG"/>
                     </a>

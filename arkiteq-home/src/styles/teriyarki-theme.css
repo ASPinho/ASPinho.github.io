@@ -887,13 +887,44 @@ p {
 
 .game-library__footer {
   flex: none;
-  display: flex;
+  /* Name left, rotate button (phones) centre, BGG logo right. */
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: var(--size-s);
   padding: var(--size-s) 0 calc(var(--size-s) + env(safe-area-inset-bottom));
   font-size: var(--font-xs);
   color: var(--main-green-3);
+}
+
+/* Phones only: turns the screen to the other orientation. The icon says it all. */
+.rotate-button {
+  display: flex;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: var(--main-green-3);
+  cursor: pointer;
+}
+
+.rotate-button svg {
+  width: 32px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.game-library__footer .powered-by-bgg,
+.game-picker__footer .powered-by-bgg {
+  grid-column: 3;
+  justify-self: end;
+}
+
+.game-library__footer .rotate-button,
+.game-picker__footer .rotate-button {
+  grid-column: 2;
 }
 
 /*====== Announcement Card ======*/

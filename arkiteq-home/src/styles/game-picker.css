@@ -40,26 +40,6 @@
   justify-self: end;
 }
 
-/* Phones only: turns the screen to the other orientation. The icon says it all. */
-.picker-rotate {
-  grid-column: 2;
-  display: flex;
-  padding: 4px;
-  border: 0;
-  background: none;
-  color: var(--main-green-3);
-  cursor: pointer;
-}
-
-.picker-rotate svg {
-  width: 32px;
-  height: 24px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-}
-
 .picker-panel {
   position: relative;
   width: 100%;
