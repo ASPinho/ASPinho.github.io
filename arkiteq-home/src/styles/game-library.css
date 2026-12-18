@@ -220,14 +220,14 @@
 .library-book__page--left {
   border-right: dashed var(--size-2xs) var(--main-green-3);
   border-radius: 8px 0 0 8px;
-  justify-content: center;
+  justify-content: flex-start;
   text-align: center;
 }
 
 .library-book__page--right {
   border-left: none;
   border-radius: 0 8px 8px 0;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 .library-book__title {
