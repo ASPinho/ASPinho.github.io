@@ -5,7 +5,7 @@ import poweredByBgg from "../images/bgg/powered-by-bgg-reversed-rgb.svg";
 import "../styles/game-library.css";
 import {
     EMPTY_FILTERS,
-    filterGames,
+    filterGamesInclusive,
     Game,
     GameFilters,
     GameTag,
@@ -112,7 +112,7 @@ function RequestSlip({filters, tags, playerOptions, matches, onChange, onClear, 
             <button className="library-close" onClick={onClose} aria-label="Close">×</button>
             <header className="library-slip__header">
                 <h2 className="library-slip__heading">Request slip</h2>
-                <p className="library-slip__note">Fill in what you are looking for.</p>
+                <p className="library-slip__note">Fill in anything you fancy. Each line adds games.</p>
             </header>
             <label className="library-slip__field">
                 <span>Title</span>
@@ -138,7 +138,7 @@ function RequestSlip({filters, tags, playerOptions, matches, onChange, onClear, 
                 </label>
             </div>
             <fieldset className="library-slip__tags">
-                <legend>Kind (any of)</legend>
+                <legend>Kind</legend>
                 {tags.map(tag => (
                     <label key={tag} className="library-slip__check">
                         <input type="checkbox" checked={filters.tags.includes(tag)} onChange={() => toggleTag(tag)}/>
@@ -165,7 +165,7 @@ function GameLibrary () {
     const [openGame, setOpenGame] = useState<Game | null>(null);
     const [slipOpen, setSlipOpen] = useState(false);
 
-    const filteredGames = useMemo(() => filterGames(games, filters), [games, filters]);
+    const filteredGames = useMemo(() => filterGamesInclusive(games, filters), [games, filters]);
     const activeCount = (filters.players !== null ? 1 : 0) + (filters.maxDuration !== null ? 1 : 0)
         + filters.tags.length + ((filters.query ?? "").trim() !== "" ? 1 : 0);
 
