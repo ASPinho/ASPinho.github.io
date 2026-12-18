@@ -471,3 +471,8 @@
   .library-slip { width: min(100%, 680px); gap: var(--size-s); padding-top: var(--size-s); }
   .library-slip__tags { grid-template-columns: repeat(3, 1fr); gap: 4px var(--size-m); }
 }
+
+/* Choices that would leave no games: dimmed, like on the Game Picker. */
+.library-slip__check.is-disabled { opacity: 0.3; cursor: not-allowed; }
+.library-slip__check.is-disabled input { cursor: not-allowed; }
+.library-slip__field select option:disabled { color: var(--main-green-8); }

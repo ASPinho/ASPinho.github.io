@@ -20,7 +20,7 @@ describe("routes", () => {
     it("opens the game library from the app list on the home page", async () => {
         const router = renderAt("/");
         fireEvent.click(screen.getByRole("link", {name: /Game Library/}));
-        expect(await screen.findByLabelText("Game filters")).toBeInTheDocument();
+        expect(await screen.findByLabelText("Games")).toBeInTheDocument();
         expect(router.state.location.pathname).toBe("/game-library");
     });
 
@@ -34,12 +34,32 @@ describe("routes", () => {
         expect(screen.queryByText(/Exploding Kittens/)).not.toBeInTheDocument();
     });
 
-    it("does not navigate from a game that has no page", () => {
+    it("opens a book with the game's details from its spine", () => {
         const router = renderAt("/game-library");
-        expect(screen.queryByText(/coming soon/i)).not.toBeInTheDocument();
-        const card = screen.getByText("Spirit Island").closest(".game-card")!;
-        fireEvent.click(card);
+        fireEvent.click(screen.getByRole("button", {name: "Spirit Island"}));
+        const book = screen.getByRole("dialog", {name: "Spirit Island"});
+        expect(book).toHaveTextContent("Players");
+        expect(book).toHaveTextContent("~120 min");
+        fireEvent.keyDown(document, {key: "Escape"});
+        expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
         expect(router.state.location.pathname).toBe("/game-library");
+    });
+
+    it("finds games by title on the request slip", () => {
+        renderAt("/game-library");
+        fireEvent.click(screen.getByRole("button", {name: "Find a game"}));
+        fireEvent.change(screen.getByRole("searchbox"), {target: {value: "frost"}});
+        expect(screen.getByLabelText("Games").querySelectorAll(".library-spine")).toHaveLength(1);
+        expect(screen.getByRole("dialog")).toHaveTextContent("1 game");
+    });
+
+    it("greys out request slip choices that would leave no games", () => {
+        renderAt("/game-library");
+        fireEvent.click(screen.getByRole("button", {name: "Find a game"}));
+        fireEvent.change(screen.getByRole("searchbox"), {target: {value: "frosthaven"}});
+        expect(screen.getByRole("checkbox", {name: "Party"})).toBeDisabled();
+        expect(screen.getByRole("checkbox", {name: "Campaign"})).toBeEnabled();
+        expect(screen.getByRole("option", {name: "8"})).toBeDisabled();
     });
 
     // The Exploding Kittens page is unrouted but kept as a component reference.
