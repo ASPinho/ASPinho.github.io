@@ -198,7 +198,7 @@ function GamePicker() {
         try {
             const blob = await toBlob(panel, {
                 pixelRatio: 2,
-                backgroundColor: "#04211A",
+                backgroundColor: "#021410",
                 // The image shows the pick, not the controls used to browse and save it.
                 filter: node => !(node instanceof Element && (node.classList.contains("picker-actions") || node.classList.contains("picker-reset"))),
             });
