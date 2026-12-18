@@ -53,15 +53,6 @@ describe("routes", () => {
         expect(screen.getByRole("dialog")).toHaveTextContent("1 game");
     });
 
-    it("greys out request slip choices that would leave no games", () => {
-        renderAt("/game-library");
-        fireEvent.click(screen.getByRole("button", {name: "Find a game"}));
-        fireEvent.change(screen.getByRole("searchbox"), {target: {value: "frosthaven"}});
-        expect(screen.getByRole("checkbox", {name: "Party"})).toBeDisabled();
-        expect(screen.getByRole("checkbox", {name: "Campaign"})).toBeEnabled();
-        expect(screen.getByRole("option", {name: "8"})).toBeDisabled();
-    });
-
     // The Exploding Kittens page is unrouted but kept as a component reference.
     it("switches between the Exploding Kittens tabs", () => {
         render(<MemoryRouter><ExplodingKittens/></MemoryRouter>);

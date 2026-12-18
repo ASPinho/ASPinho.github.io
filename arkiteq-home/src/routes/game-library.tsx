@@ -100,13 +100,10 @@ function OpenBook({game, onClose}: {game: Game; onClose(): void}) {
 }
 
 /** The filters, styled as a library request slip. Filters apply as you fill them in. */
-function RequestSlip({games, filters, tags, playerOptions, matches, onChange, onClear, onClose}: {
-    games: Game[]; filters: GameFilters; tags: GameTag[]; playerOptions: number[]; matches: number;
+function RequestSlip({filters, tags, playerOptions, matches, onChange, onClear, onClose}: {
+    filters: GameFilters; tags: GameTag[]; playerOptions: number[]; matches: number;
     onChange(changes: Partial<GameFilters>): void; onClear(): void; onClose(): void;
 }) {
-    // Like the Game Picker: a choice that would leave no games is greyed out and can't be picked.
-    // The current choice always stays available, so it can be undone.
-    const wouldMatch = (changes: Partial<GameFilters>) => filterGames(games, {...filters, ...changes}).length > 0;
     const toggleTag = (tag: GameTag) => onChange({
         tags: filters.tags.includes(tag) ? filters.tags.filter(t => t !== tag) : [...filters.tags, tag]
     });
@@ -128,8 +125,7 @@ function RequestSlip({games, filters, tags, playerOptions, matches, onChange, on
                     <select value={filters.players ?? ""}
                             onChange={e => onChange({players: e.target.value === "" ? null : Number(e.target.value)})}>
                         <option value="">any</option>
-                        {playerOptions.map(n => <option key={n} value={n}
-                            disabled={filters.players !== n && !wouldMatch({players: n})}>{n}</option>)}
+                        {playerOptions.map(n => <option key={n} value={n}>{n}</option>)}
                     </select>
                 </label>
                 <label className="library-slip__field">
@@ -137,24 +133,18 @@ function RequestSlip({games, filters, tags, playerOptions, matches, onChange, on
                     <select value={filters.maxDuration ?? ""}
                             onChange={e => onChange({maxDuration: e.target.value === "" ? null : Number(e.target.value)})}>
                         <option value="">any</option>
-                        {DURATION_OPTIONS.map(d => <option key={d} value={d}
-                            disabled={filters.maxDuration !== d && !wouldMatch({maxDuration: d})}>≤ {d} min</option>)}
+                        {DURATION_OPTIONS.map(d => <option key={d} value={d}>≤ {d} min</option>)}
                     </select>
                 </label>
             </div>
             <fieldset className="library-slip__tags">
                 <legend>Kind (any of)</legend>
-                {tags.map(tag => {
-                    const checked = filters.tags.includes(tag);
-                    // Tags are "any of": a tag no game has (with the other choices) adds nothing.
-                    const disabled = !checked && !wouldMatch({tags: [tag]});
-                    return (
-                    <label key={tag} className={"library-slip__check" + (disabled ? " is-disabled" : "")}>
-                        <input type="checkbox" checked={checked} disabled={disabled} onChange={() => toggleTag(tag)}/>
+                {tags.map(tag => (
+                    <label key={tag} className="library-slip__check">
+                        <input type="checkbox" checked={filters.tags.includes(tag)} onChange={() => toggleTag(tag)}/>
                         <span>{tag}</span>
                     </label>
-                    );
-                })}
+                ))}
             </fieldset>
             <div className="library-slip__footer">
                 <span className="library-slip__count">{countLabel(matches)}</span>
@@ -227,7 +217,7 @@ function GameLibrary () {
 
             {openGame && <OpenBook game={openGame} onClose={() => setOpenGame(null)}/>}
             {slipOpen &&
-                <RequestSlip games={games} filters={filters} tags={tags} playerOptions={playerOptions}
+                <RequestSlip filters={filters} tags={tags} playerOptions={playerOptions}
                              matches={filteredGames.length}
                              onChange={changes => setFilters({...filters, ...changes})}
                              onClear={() => setFilters(EMPTY_FILTERS)}
