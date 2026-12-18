@@ -52,6 +52,8 @@ export interface Game {
     /** BoardGameGeek id, used to link to the game's page. */
     bggId?: number;
     route: string;
+    /** Added by hand in the Game Library (this browser only): players and time are unknown. */
+    custom?: boolean;
 }
 
 export function getGames() {
@@ -200,8 +202,8 @@ export function filterGamesInclusive(games: Game[], filters: GameFilters) {
     if (!active) return games;
     return games.filter(game =>
         (query !== "" && normalise(`${game.title} ${game.subtitle ?? ""}`).includes(query)) ||
-        (filters.players !== null && filters.players >= game.minPlayers && filters.players <= game.maxPlayers) ||
-        (filters.maxDuration !== null && game.averageDuration <= filters.maxDuration) ||
+        (filters.players !== null && !game.custom && filters.players >= game.minPlayers && filters.players <= game.maxPlayers) ||
+        (filters.maxDuration !== null && !game.custom && game.averageDuration <= filters.maxDuration) ||
         game.tags.some(tag => filters.tags.includes(tag)));
 }
 

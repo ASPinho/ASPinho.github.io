@@ -472,3 +472,49 @@
   .library-slip__tags { grid-template-columns: repeat(3, 1fr); gap: 4px var(--size-m); }
 }
 
+
+/*====== Adding and removing games ======*/
+
+.library-bar__actions {
+  display: inline-flex;
+  gap: var(--size-s);
+}
+
+.library-slip__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-m);
+}
+
+.library-slip__footer .library-slip__clear { margin-left: auto; }
+
+.library-slip__done:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Removing sits at the foot of the left page, in the red used for warnings on the Game Picker. */
+.library-book__remove {
+  margin-top: auto;
+  align-self: center;
+  font: inherit;
+  font-size: 12px;
+  line-height: var(--control-line-height);
+  color: #FF6B6B;
+  background: transparent;
+  border: dashed 1px #A81F1F;
+  border-radius: var(--app-border-radius);
+  padding: var(--size-xs) var(--size-m);
+  cursor: pointer;
+}
+
+.library-book__page--left .library-book__tags + .library-book__remove,
+.library-book__page--left .library-book__remove { margin-top: auto; }
+
+.library-book__page--left { gap: 0; }
+
+.library-book__remove.is-confirming {
+  color: var(--main-green-9);
+  background: #FF6B6B;
+  border: solid 1px #FF6B6B;
+}
