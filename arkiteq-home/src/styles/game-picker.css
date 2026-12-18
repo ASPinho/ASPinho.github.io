@@ -896,3 +896,8 @@
 }
 @media (max-width: 759px) and (orientation: portrait) { .picker-display__tags { left: 44px; right: 44px; } }
 @media (orientation: landscape) and (max-height: 500px) { .picker-display__tags { left: 44px; right: 44px; } }
+/* Portrait: the dashed separator sits above the button zone, not above the tag buttons. */
+@media (max-width: 759px) and (orientation: portrait) {
+  .picker-tags { border-top: 0; padding-top: 0; }
+  .picker-actions { border-top: 2px dashed var(--main-green-8); padding-top: 12px; }
+}
