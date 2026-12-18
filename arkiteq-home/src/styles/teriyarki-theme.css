@@ -59,7 +59,7 @@
 
   --app-border-radius: 3px;
   /* One border style for every panel and card (the retro console look). */
-  --app-border-width: 4px;
+  --app-border-width: 2px;
   --app-glow: inset 0 0 12px var(--main-green-1);
   --app-glow-strong: inset 0 0 16px var(--main-green-2), 0 0 12px var(--main-green-2);
   --view-width-padding: 720px;
