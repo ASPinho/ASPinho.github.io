@@ -1,6 +1,6 @@
 {
   "source": "BoardGameGeek XML API (https://boardgamegeek.com)",
-  "fetchedAt": "2026-12-18",
+  "fetchedAt": "2027-01-01",
   "games": {
     "2511": {
       "name": "Sherlock Holmes Consulting Detective: The Thames Murders & Other Cases",
@@ -20,7 +20,7 @@
       "bestPlayers": [
         4
       ],
-      "weight": 1.91
+      "weight": 1.92
     },
     "92415": {
       "name": "Skull",
@@ -166,7 +166,7 @@
       "bestPlayers": [
         3
       ],
-      "weight": 2.5
+      "weight": 2.49
     },
     "246150": {
       "name": "Arraial",
@@ -188,7 +188,7 @@
         6,
         7
       ],
-      "weight": 1.07
+      "weight": 1.06
     },
     "257283": {
       "name": "Tiny Epic Mechs",
@@ -209,7 +209,7 @@
       "bestPlayers": [
         3
       ],
-      "weight": 2.21
+      "weight": 2.2
     },
     "288679": {
       "name": "Ticket to Ride Map Collection 7: Japan & Italy",
@@ -282,7 +282,7 @@
       "bestPlayers": [
         3
       ],
-      "weight": 2.16
+      "weight": 2.15
     },
     "328479": {
       "name": "Living Forest",
@@ -323,7 +323,7 @@
       "bestPlayers": [
         2
       ],
-      "weight": 2.77
+      "weight": 2.78
     },
     "333539": {
       "name": "The Siege of Runedar",
@@ -451,7 +451,7 @@
         2,
         3
       ],
-      "weight": 2.6
+      "weight": 2.59
     },
     "364073": {
       "name": "Splendor Duel",
@@ -502,7 +502,7 @@
       "bestPlayers": [
         2
       ],
-      "weight": 2.21
+      "weight": 2.19
     },
     "390092": {
       "name": "Ticket to Ride Legacy: Legends of the West",
@@ -522,7 +522,7 @@
       "bestPlayers": [
         1
       ],
-      "weight": 3.33
+      "weight": 3.34
     },
     "404538": {
       "name": "Kinfire Delve: Scorn's Stockade",
@@ -542,7 +542,7 @@
       "bestPlayers": [
         3
       ],
-      "weight": 2.83
+      "weight": 2.84
     },
     "414317": {
       "name": "Harmonies",
@@ -553,7 +553,7 @@
         2,
         3
       ],
-      "weight": 2.01
+      "weight": 2.02
     },
     "420033": {
       "name": "Vantage",
@@ -564,7 +564,7 @@
         1,
         2
       ],
-      "weight": 2.35
+      "weight": 2.34
     },
     "421006": {
       "name": "The Lord of the Rings: Duel for Middle-earth",
@@ -594,7 +594,7 @@
       "bestPlayers": [
         2
       ],
-      "weight": 1.83
+      "weight": 1.81
     },
     "436217": {
       "name": "The Lord of the Rings: Fate of the Fellowship",
@@ -643,9 +643,10 @@
       "maxPlayers": 5,
       "playingTime": 20,
       "bestPlayers": [
+        3,
         4
       ],
-      "weight": 2.22
+      "weight": 2.2
     },
     "473161": {
       "name": "Buttons & Bugs: Pub Crawlers",
