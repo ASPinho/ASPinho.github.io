@@ -1,0 +1,81 @@
+/* Sign-in page. Reuses the colour tokens, .retro-console, .app-button and .link-button from the theme. */
+
+/* The body does not scroll, so this does: the phone keyboard leaves little room in landscape. */
+.login-page {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: var(--size-s) var(--size-s) var(--size-l);
+}
+
+.login-form {
+  width: 100%;
+  max-width: 380px;
+  box-sizing: border-box;
+  margin: auto;
+  padding: var(--size-l);
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-l);
+  font-size: var(--font-s);
+}
+
+.login-form h2 {
+  margin: 0;
+  font-size: var(--font-heading4);
+  line-height: 1.1;
+  color: var(--main-green-2);
+}
+
+.login-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-xs);
+  line-height: var(--control-line-height);
+}
+
+.login-form__field input {
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--main-green-0);
+  background-color: var(--page-bg);
+  border: solid var(--app-border-width) var(--main-green-7);
+  border-radius: var(--app-border-radius);
+  padding: 8px var(--size-m);
+  min-width: 0;
+}
+
+.login-form__field input:focus {
+  outline: none;
+  border-color: var(--main-green-2);
+}
+
+.login-form__message { line-height: 1.4; }
+.login-form__message--error { color: #FF6B6B; }
+
+.login-form__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--size-s) var(--size-l);
+}
+
+.login-form__links .link-button { margin-left: 0; }
+
+/* Phones in landscape: fields side by side, so the form fits without scrolling. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .login-form {
+    max-width: 620px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--size-m) var(--size-l);
+    padding: var(--size-m) var(--size-l);
+  }
+
+  .login-form h2,
+  .login-form__message { grid-column: 1 / -1; }
+
+  .login-form__links { align-items: center; }
+}
