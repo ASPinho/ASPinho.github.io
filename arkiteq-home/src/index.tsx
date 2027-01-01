@@ -8,6 +8,7 @@ import Portfolio from './routes/portfolio';
 import GameLibrary from "./routes/game-library";
 import GamePicker from "./routes/game-picker";
 import Ffg from "./routes/ffg";
+import Login from "./routes/login";
 
 const router = createBrowserRouter([
     {
@@ -21,6 +22,10 @@ const router = createBrowserRouter([
     {
         path: "ffg",
         element: <Ffg />
+    },
+    {
+        path: "login",
+        element: <Login />
     },
     {
         path: "resume",

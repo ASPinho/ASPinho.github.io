@@ -79,3 +79,6 @@
 
   .login-form__links { align-items: center; }
 }
+
+.login-page__loading { margin: auto; }
+.login-form__email { overflow-wrap: anywhere; }

@@ -1,11 +1,14 @@
 import React from "react";
 import {Link} from "react-router";
 import {getApps, getProfile} from "../scripts/portfolio";
+import {isLoginAvailable} from "../scripts/auth";
+import {useUser} from "../scripts/use-user";
 import "../styles/portfolio.css";
 
 function Portfolio() {
     const profile = getProfile();
     const apps = getApps();
+    const user = useUser();
 
     return (
         <div className="portfolio">
@@ -22,6 +25,11 @@ function Portfolio() {
                             {link.label}
                         </a>
                     ))}
+                    {isLoginAvailable() && (
+                        <Link to="/login" className="app-button app-button--secondary">
+                            {user ? "Account" : "Sign in"}
+                        </Link>
+                    )}
                 </nav>
             </header>
 
