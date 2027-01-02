@@ -1,28 +1,17 @@
 {
+  "id": "/exordium",
   "short_name": "Exordium",
   "name": "Exordium",
+  "description": "Playable prototype of a solo fantasy RPG",
   "icons": [
-    {
-      "src": "favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/x-icon"
-    },
-    {
-      "src": "logo192.png",
-      "type": "image/png",
-      "sizes": "192x192"
-    },
-    {
-      "src": "logo512.png",
-      "type": "image/png",
-      "sizes": "512x512"
-    }
+    {"src": "/exordium-192.png", "type": "image/png", "sizes": "192x192"},
+    {"src": "/exordium-512.png", "type": "image/png", "sizes": "512x512"},
+    {"src": "/exordium-maskable-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable"}
   ],
   "start_url": "/exordium",
+  "scope": "/exordium",
   "display": "standalone",
+  "orientation": "portrait",
   "theme_color": "#021410",
-  "background_color": "#021410",
-  "id": "/exordium",
-  "scope": "/",
-  "orientation": "portrait"
+  "background_color": "#021410"
 }
