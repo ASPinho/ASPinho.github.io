@@ -124,10 +124,10 @@ export function MapScreen({game, update, onBag, onShop}: MapScreenProps) {
         const height = mapRef.current.clientHeight;
         const top = square.offsetTop;
         const bottom = top + square.offsetHeight;
-        // When it is slightly too tall for both sides, it shrinks to fit the larger one instead of covering the square.
+        // When it is slightly too tall for both sides, its picture shrinks to fit the larger one. Rows are never cut for it.
         const space = Math.max(height - bottom - 22, top - 26);
         panel.style.maxHeight = "";
-        if (panel.offsetHeight > space && space >= 290) panel.style.maxHeight = `${space}px`;
+        if (panel.offsetHeight > space && panel.offsetHeight - space <= 42) panel.style.maxHeight = `${space}px`;
         const below = bottom + 16;
         const above = top - panel.offsetHeight - 20;
         const room = height - panel.offsetHeight - 6;
@@ -169,9 +169,11 @@ export function MapScreen({game, update, onBag, onShop}: MapScreenProps) {
                 const secure = game.secure.includes(sub.id);
                 const next = contested ? nextTrack(game, sub.id, plan.touched) : 0;
                 const bad = contested && !secure && next >= TRACK.end;
+                const difficulty = getDifficulty(sub.level, game.level);
                 return (
-                    <div key={sub.id} className={`exo-plate ${bad ? "bad" : ""}`} style={{left: `${map.plates[sub.id].x}%`, top: `${map.plates[sub.id].y}%`}}>
-                        <p><b>{sub.name}</b><span>LV {sub.level}</span></p>
+                    <div key={sub.id} role="group" aria-label={`${sub.name}, ${DIFFICULTY_NAMES[difficulty]}`}
+                         className={`exo-plate ${difficultyClass(difficulty)} ${bad ? "bad" : ""}`} style={{left: `${map.plates[sub.id].x}%`, top: `${map.plates[sub.id].y}%`}}>
+                        <p><b>{sub.name}</b></p>
                         {contested && <p>{secure ? <><Lights track={TRACK.start}/><em>Safe</em></>
                             : <><Lights track={game.track[sub.id]} next={next}/><em>{controlText(game.track[sub.id], next, game.lost[sub.id])}</em></>}</p>}
                     </div>

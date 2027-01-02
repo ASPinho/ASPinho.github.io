@@ -53,6 +53,8 @@ interface RowProps {
     cubes: number;
     planned: boolean;
     refusal: Refusal | null;
+    /** An empty row whose turn comes after the one before it. */
+    waiting?: boolean;
     difficulty?: Difficulty;
     onToggle: () => void;
 }
@@ -65,10 +67,10 @@ const REFUSALS: Record<Refusal, string> = {
 };
 
 /** One time you do the action. Tapping the row places its cubes, and tapping again takes them back. */
-function Row({title, detail, cubes, planned, refusal, difficulty, onToggle}: RowProps) {
+function Row({title, detail, cubes, planned, refusal, waiting = false, difficulty, onToggle}: RowProps) {
     return (
         <button type="button" className={`exo-row ${planned ? "on" : ""}`} aria-pressed={planned}
-                disabled={!planned && refusal !== null} onClick={onToggle}>
+                disabled={!planned && (waiting || refusal !== null)} onClick={onToggle}>
             <span>
                 <b>{title}</b>
                 <small>{detail}</small>
@@ -133,7 +135,7 @@ function RepeatRows({game, sub, kind, update}: {game: Game; sub: string; kind: "
             : `${gatherAmount(game, sub)} ${MATERIAL_NAMES[getSubzone(sub).material!]}, ${GATHER.xp} XP`;
         return <Row key={i} title={title} detail={`${ordinal(i)} ${kind === "grind" ? "fight" : "trip"}`}
                     cubes={kind === "grind" ? grindCubes(game, sub) : GATHER.cubes} planned={on}
-                    refusal={on ? null : refusal ?? (i > planned.length ? "closed" : null)}
+                    refusal={on ? null : refusal} waiting={i > planned.length}
                     onToggle={() => update(now => on ? removeAction(now, planned[i]) : addAction(now, action))}/>;
     }).filter((_, i) => i <= planned.length || refusal === null)}</>;
 }

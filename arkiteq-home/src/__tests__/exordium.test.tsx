@@ -40,6 +40,22 @@ describe("Exordium", () => {
         expect(screen.getByText("20/30")).toBeInTheDocument();
     });
 
+    it("shows how hard a subzone is for your level, not its number", () => {
+        render(<Exordium/>);
+        click("Start day 1");
+        expect(screen.getByRole("group", {name: "Meadow, Normal"})).toHaveTextContent(/^Meadow$/);
+    });
+
+    it("offers repeated fights one at a time, without calling the next ones closed", () => {
+        render(<Exordium/>);
+        click("Start day 1");
+        click(/Meadow: Grind/);
+        expect(row(/Second fight/)).toBeDisabled();
+        expect(screen.getByRole("dialog")).not.toHaveTextContent("Closed");
+        fireEvent.click(row(/First fight/));
+        expect(row(/Second fight/)).toBeEnabled();
+    });
+
     it("disables squares you have no cubes for", () => {
         render(<Exordium/>);
         click("Start day 1");
