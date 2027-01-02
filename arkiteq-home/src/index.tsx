@@ -23,6 +23,12 @@ const router = createBrowserRouter([
         element: <Ffg />
     },
     {
+        // Game prototype: not linked from the site, and only loaded when its page opens.
+        path: "exordium",
+        lazy: async () => ({Component: (await import("./routes/exordium")).default}),
+        HydrateFallback: () => null
+    },
+    {
         path: "resume",
         element: <Portfolio />
     },
