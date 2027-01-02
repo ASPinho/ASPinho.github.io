@@ -22,13 +22,13 @@ interface ZoneMap {
 export const MAPS: ZoneMap[] = [
     {
         image: zone1,
-        plates: {meadow: {x: 24, y: 50}},
+        plates: {meadow: {x: 25, y: 30}},
         squares: {
-            "meadow:main": {x: 14, y: 52, view: [40, 12]},
-            "meadow:side": {x: 31, y: 51, view: [34, 30]},
-            "meadow:grind": {x: 22, y: 64, view: [70, 78]},
+            "meadow:main": {x: 17.5, y: 31, view: [37, 15]},
+            "meadow:side": {x: 32.5, y: 30.2, view: [45, 60]},
+            "meadow:grind": {x: 25, y: 42.5, view: [20, 38]},
         },
-        exits: [{zone: 1, x: 76, y: 93.5}],
+        exits: [{zone: 1, x: 68, y: 94}],
     },
     {
         image: zone2,

@@ -124,10 +124,10 @@ export function MapScreen({game, update, onBag, onShop}: MapScreenProps) {
         const height = mapRef.current.clientHeight;
         const top = square.offsetTop;
         const bottom = top + square.offsetHeight;
-        // When it is slightly too tall for both sides, it shrinks to fit the larger one instead of covering the square.
+        // When it is slightly too tall for both sides, its picture shrinks to fit the larger one. Rows are never cut for it.
         const space = Math.max(height - bottom - 22, top - 26);
         panel.style.maxHeight = "";
-        if (panel.offsetHeight > space && space >= 290) panel.style.maxHeight = `${space}px`;
+        if (panel.offsetHeight > space && panel.offsetHeight - space <= 42) panel.style.maxHeight = `${space}px`;
         const below = bottom + 16;
         const above = top - panel.offsetHeight - 20;
         const room = height - panel.offsetHeight - 6;
