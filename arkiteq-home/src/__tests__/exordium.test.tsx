@@ -40,6 +40,12 @@ describe("Exordium", () => {
         expect(screen.getByText("20/30")).toBeInTheDocument();
     });
 
+    it("shows how hard a subzone is for your level, not its number", () => {
+        render(<Exordium/>);
+        click("Start day 1");
+        expect(screen.getByRole("group", {name: "Meadow, Normal"})).toHaveTextContent(/^Meadow$/);
+    });
+
     it("disables squares you have no cubes for", () => {
         render(<Exordium/>);
         click("Start day 1");
